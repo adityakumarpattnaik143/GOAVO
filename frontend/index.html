@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality Check Engine — Claim to Source Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="mono-label">REALITY CHECK ENGINE</span>
+        <span class="brand-sub mono-label">TINYFISH × PLAIN PYTHON × ADK</span>
+      </div>
+      <div class="topbar-right">
+        <a href="./presentation.html" target="_blank" class="nav-link mono-label">SLIDE DECK ↗</a>
+        <div class="env-pills" id="env-pills">
+          <span class="env-pill" id="pill-tinyfish">TINYFISH: …</span>
+          <span class="env-pill" id="pill-gemini">ENGINE: …</span>
+          <span class="env-pill" id="pill-langfuse">TRACE: …</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono-label">
+            <span class="pulse-dot"></span>
+            03 · FORENSIC CLAIM-TO-SOURCE ENGINE
+          </div>
+          <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+          <p class="subtitle">
+            Follow every repeating article back to the earliest primary record. Inspect exact word-level drift,
+            prune unverified links in deterministic Python, and flag what was rounded, changed, or misquoted.
+          </p>
+
+          <div class="preset-row">
+            <span class="mono-label preset-title">QUICK TRY:</span>
+            <button type="button" class="preset-chip" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
+            <button type="button" class="preset-chip" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
+            <button type="button" class="preset-chip" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry">
+          <div class="telemetry-card">
+            <div class="mono-label telemetry-kicker">VERDICT TAXONOMY</div>
+            <div class="taxonomy-stack">
+              <div class="tax-row"><span class="flag-tag flag-ORIGINAL">ORIGINAL</span><span>Earliest primary record</span></div>
+              <div class="tax-row"><span class="flag-tag flag-MATCHES">MATCHES</span><span>Faithful wording preserved</span></div>
+              <div class="tax-row"><span class="flag-tag flag-ROUNDED">ROUNDED</span><span>Numbers smoothed / widened</span></div>
+              <div class="tax-row"><span class="flag-tag flag-CHANGED">CHANGED</span><span>Scope or phrasing altered</span></div>
+              <div class="tax-row"><span class="flag-tag flag-MISQUOTED">MISQUOTED</span><span>Reversed or unsupported</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="claim-box">
+        <div class="claim-box-head">
+          <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
+          <span class="mono-label char-count" id="char-count">0 chars</span>
+        </div>
+        <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
+        <div class="claim-actions">
+          <div class="controls-left">
+            <label class="mono-label inline-field">
+              MAX SOURCES
+              <select id="target-rows">
+                <option value="4">4</option>
+                <option value="6" selected>6</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
+            <label class="mono-label inline-check">
+              <input type="checkbox" id="chk-auto-pdf" checked />
+              AUTO-SAVE PDF
+            </label>
+          </div>
+          <div class="controls-right">
+            <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
+            <button type="button" class="btn btn-primary" id="btn-run">
+              <span class="btn-dot"></span>
+              Trace Claim (TinyFish)
+            </button>
+          </div>
+        </div>
+        <div id="config-banner" class="banner hidden"></div>
+      </div>
+    </section>
+
+    <section class="pipeline-strip">
+      <div class="section-head">
+        <div class="pipeline-title">
+          <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <span class="mono-label status-badge" id="run-status">IDLE</span>
+      </div>
+
+      <div class="steps-grid" id="steps-grid">
+        <article class="step-card" data-step="01 Split">
+          <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Split</h3>
+          <p>Breaks pasted claim into atomic checkable statements.</p>
+        </article>
+        <article class="step-card" data-step="02 Ledger">
+          <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Ledger</h3>
+          <p>TinyFish Search + Fetch gathers repeating coverage.</p>
+        </article>
+        <article class="step-card" data-step="03 Trace">
+          <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Trace</h3>
+          <p>Finds earliest primary announcement, repo, or report.</p>
+        </article>
+        <article class="step-card" data-step="04 Verify">
+          <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Verify</h3>
+          <p>Plain Python verifies live links, exact quotes, &amp; dates.</p>
+        </article>
+        <article class="step-card" data-step="05 Verdict">
+          <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Verdict</h3>
+          <p>Rules matches, rounded, changed, misquoted, or none.</p>
+        </article>
+        <article class="step-card step-card-dark" data-step="06 Show">
+          <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Show</h3>
+          <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
+        </article>
+      </div>
+
+      <div id="live-logs" class="live-logs hidden"></div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">STATEMENTS</div>
+          <div class="kpi-value" id="kpi-statements">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">VERIFIED HOPS</div>
+          <div class="kpi-value" id="kpi-kept">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">DROPPED FAILURES</div>
+          <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">PIPELINE LATENCY</div>
+          <div class="kpi-value" id="kpi-latency">0 ms</div>
+        </div>
+      </div>
+
+      <div class="results-header">
+        <div>
+          <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
+          <h2 id="results-title">Statement Rulings</h2>
+        </div>
+        <div class="results-toolbar">
+          <div class="verdict-filters" id="verdict-filters">
+            <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+            <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
+            <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
+            <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
+            <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
+            <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
+            <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
+            <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
+        <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
+        <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+      </div>
+
+      <div id="verdicts-container" class="verdicts-container"></div>
+
+      <section class="trace-panel">
+        <div class="section-head">
+          <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
+          <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+        </div>
+        <div class="waterfall-list" id="waterfall-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

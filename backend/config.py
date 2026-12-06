@@ -1,0 +1,57 @@
+"""Configuration loading for the Reality Check Engine."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from dotenv import load_dotenv
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env", override=False)
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Application settings loaded from environment variables."""
+
+    tinyfish_api_key: str
+    tinyfish_base_url: str
+    gemini_api_key: str
+    gemini_model: str
+    langfuse_public_key: str
+    langfuse_secret_key: str
+    langfuse_host: str
+
+    @property
+    def has_tinyfish(self) -> bool:
+        return bool(self.tinyfish_api_key.strip())
+
+    @property
+    def has_gemini(self) -> bool:
+        return bool(self.gemini_api_key.strip())
+
+    @property
+    def has_langfuse(self) -> bool:
+        return bool(self.langfuse_public_key.strip() and self.langfuse_secret_key.strip())
+
+
+def get_settings() -> Settings:
+    """Read current settings from the environment and .env file."""
+    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+    if gemini_key and not os.getenv("GOOGLE_API_KEY"):
+        os.environ["GOOGLE_API_KEY"] = gemini_key
+    if gemini_key and not os.getenv("GEMINI_API_KEY"):
+        os.environ["GEMINI_API_KEY"] = gemini_key
+
+    return Settings(
+        tinyfish_api_key=os.getenv("TINYFISH_API_KEY", "").strip(),
+        tinyfish_base_url=os.getenv("TINYFISH_BASE_URL", "https://agent.tinyfish.ai").strip().rstrip("/"),
+        gemini_api_key=gemini_key.strip(),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash",
+        langfuse_public_key=os.getenv("LANGFUSE_PUBLIC_KEY", "").strip(),
+        langfuse_secret_key=os.getenv("LANGFUSE_SECRET_KEY", "").strip(),
+        langfuse_host=os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com").strip().rstrip("/"),
+    )

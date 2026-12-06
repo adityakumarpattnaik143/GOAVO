@@ -1,0 +1,8 @@
+# Trial Claims for Reality Check Engine
+# Paste any line below into http://127.0.0.1:3000 and click 'Trace Claim (TinyFish)'
+
+1. Mistral Vibe is an open-source coding agent for your terminal.
+2. OpenAI raised $122 billion to accelerate the next phase of AI.
+3. Python 3.14 was released with free-threaded support improvements.
+4. Microsoft Research Asia open-sourced Freehand, a bash-only agent harness under MIT license.
+5. Tech headlines claimed: "OpenAI's new benchmark model cut inference costs by 50% across every task and eliminated hallucinations."

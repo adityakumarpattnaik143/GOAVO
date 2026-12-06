@@ -1,0 +1,393 @@
+{
+  "run_id": "demo-2a09b837",
+  "claim": "Tech headlines claimed: \"OpenAI's new benchmark model cut inference costs by 50% across every task and eliminated hallucinations.\"",
+  "mode": "demo",
+  "created_at": "2026-12-06T07:32:49.203012+00:00",
+  "statements": [
+    {
+      "id": "s1",
+      "text": "OpenAI's benchmark cut inference costs by 50% across every task.",
+      "entities": [
+        "OpenAI"
+      ],
+      "numbers_or_dates": [
+        "50%"
+      ],
+      "key_quote": "cut inference costs by 50% across every task"
+    },
+    {
+      "id": "s2",
+      "text": "The release eliminated hallucinations.",
+      "entities": [
+        "OpenAI"
+      ],
+      "numbers_or_dates": [],
+      "key_quote": "eliminated hallucinations"
+    }
+  ],
+  "ledger_rows": [
+    {
+      "id": "s1-row-1",
+      "statement_id": "s1",
+      "publisher": "Daily Tech Wire",
+      "published_date": "2026-11-28",
+      "exact_wording": "cut inference costs by 50% across every task",
+      "url": "https://example.org/daily-tech-wire/cost-drop",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-2",
+      "statement_id": "s1",
+      "publisher": "AI Digest Weekly",
+      "published_date": "2026-11-26",
+      "exact_wording": "reduced batch-cached inference pricing by 47.3% on coding evals",
+      "url": "https://example.org/ai-digest/batch-evals",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-3",
+      "statement_id": "s1",
+      "publisher": "Broken Syndicate Mirror",
+      "published_date": "2026-11-20",
+      "exact_wording": "halved all AI compute bills overnight",
+      "url": "https://example.org/404-dead-mirror",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s2-row-1",
+      "statement_id": "s2",
+      "publisher": "Viral Thread Recap",
+      "published_date": "2026-11-29",
+      "exact_wording": "eliminated hallucinations completely",
+      "url": "https://example.org/viral-recap/no-hallucinations",
+      "source_kind": "repeat",
+      "notes": null
+    }
+  ],
+  "traces": [
+    {
+      "statement_id": "s1",
+      "primary_publisher": "Official Model Card & Pricing Addendum",
+      "primary_date": "2026-11-25",
+      "primary_quote": "Batch-cached requests showed up to 47.3% lower token cost on long-context coding tasks.",
+      "primary_url": "https://example.org/official/model-card-2026-11-25",
+      "chain_summary": "Traced from Daily Tech Wire (Nov 28) -> AI Digest Weekly (Nov 26) -> Official Model Card (Nov 25).",
+      "citations": [
+        "https://example.org/official/model-card-2026-11-25",
+        "https://example.org/ai-digest/batch-evals"
+      ],
+      "research_run_id": "demo-research-s1"
+    },
+    {
+      "statement_id": "s2",
+      "primary_publisher": "Official Model Card & Safety Eval",
+      "primary_date": "2026-11-25",
+      "primary_quote": "Factual error rates declined by 18% on SimpleQA, though unsupported claims still occur.",
+      "primary_url": "https://example.org/official/safety-eval-2026-11-25",
+      "chain_summary": "Traced viral claim back to Official Safety Eval (Nov 25), which explicitly notes hallucinations still occur.",
+      "citations": [
+        "https://example.org/official/safety-eval-2026-11-25"
+      ],
+      "research_run_id": "demo-research-s2"
+    }
+  ],
+  "verifications": [
+    {
+      "row_id": "s1-primary",
+      "statement_id": "s1",
+      "publisher": "Official Model Card & Pricing Addendum",
+      "published_date": "2026-11-25",
+      "exact_wording": "Batch-cached requests showed up to 47.3% lower token cost on long-context coding tasks.",
+      "url": "https://example.org/official/model-card-2026-11-25",
+      "is_primary": true,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-2",
+      "statement_id": "s1",
+      "publisher": "AI Digest Weekly",
+      "published_date": "2026-11-26",
+      "exact_wording": "reduced batch-cached inference pricing by 47.3% on coding evals",
+      "url": "https://example.org/ai-digest/batch-evals",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-1",
+      "statement_id": "s1",
+      "publisher": "Daily Tech Wire",
+      "published_date": "2026-11-28",
+      "exact_wording": "cut inference costs by 50% across every task",
+      "url": "https://example.org/daily-tech-wire/cost-drop",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-3",
+      "statement_id": "s1",
+      "publisher": "Broken Syndicate Mirror",
+      "published_date": "2026-11-20",
+      "exact_wording": "halved all AI compute bills overnight",
+      "url": "https://example.org/404-dead-mirror",
+      "is_primary": false,
+      "link_live": false,
+      "http_status": 404,
+      "quote_matched_exact": false,
+      "date_status": "out_of_order",
+      "date_in_order": false,
+      "kept": false,
+      "failure_reason": "Link returned HTTP 404; Date 2026-11-20 precedes primary source date 2026-11-25"
+    },
+    {
+      "row_id": "s2-primary",
+      "statement_id": "s2",
+      "publisher": "Official Model Card & Safety Eval",
+      "published_date": "2026-11-25",
+      "exact_wording": "Factual error rates declined by 18% on SimpleQA, though unsupported claims still occur.",
+      "url": "https://example.org/official/safety-eval-2026-11-25",
+      "is_primary": true,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s2-row-1",
+      "statement_id": "s2",
+      "publisher": "Viral Thread Recap",
+      "published_date": "2026-11-29",
+      "exact_wording": "eliminated hallucinations completely",
+      "url": "https://example.org/viral-recap/no-hallucinations",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    }
+  ],
+  "verdicts": [
+    {
+      "statement_id": "s1",
+      "statement": "OpenAI's benchmark cut inference costs by 50% across every task.",
+      "verdict": "ROUNDED",
+      "confidence": 0.92,
+      "summary": "Primary source reported up to 47.3% lower token cost on batch-cached coding tasks; later coverage rounded 47.3% to 50% and broadened scope to 'every task'.",
+      "diff_notes": [
+        "47.3% -> 50% (number rounded up in Nov 28 headline)",
+        "Scope shifted from 'batch-cached requests on long-context coding tasks' -> 'across every task'"
+      ],
+      "primary_source": {
+        "statement_id": "s1",
+        "primary_publisher": "Official Model Card & Pricing Addendum",
+        "primary_date": "2026-11-25",
+        "primary_quote": "Batch-cached requests showed up to 47.3% lower token cost on long-context coding tasks.",
+        "primary_url": "https://example.org/official/model-card-2026-11-25",
+        "chain_summary": "Traced from Daily Tech Wire (Nov 28) -> AI Digest Weekly (Nov 26) -> Official Model Card (Nov 25).",
+        "citations": [
+          "https://example.org/official/model-card-2026-11-25",
+          "https://example.org/ai-digest/batch-evals"
+        ],
+        "research_run_id": "demo-research-s1"
+      },
+      "timeline_steps": [
+        {
+          "order": 1,
+          "role": "primary_source",
+          "publisher": "Official Model Card & Pricing Addendum",
+          "published_date": "2026-11-25",
+          "exact_wording": "Batch-cached requests showed up to 47.3% lower token cost on long-context coding tasks.",
+          "url": "https://example.org/official/model-card-2026-11-25",
+          "shift_flag": "ORIGINAL",
+          "shift_note": "Earliest primary source"
+        },
+        {
+          "order": 2,
+          "role": "repeat_article",
+          "publisher": "AI Digest Weekly",
+          "published_date": "2026-11-26",
+          "exact_wording": "reduced batch-cached inference pricing by 47.3% on coding evals",
+          "url": "https://example.org/ai-digest/batch-evals",
+          "shift_flag": "MATCHES",
+          "shift_note": "Preserves 47.3% and batch-cached coding scope"
+        },
+        {
+          "order": 3,
+          "role": "repeat_article",
+          "publisher": "Daily Tech Wire",
+          "published_date": "2026-11-28",
+          "exact_wording": "cut inference costs by 50% across every task",
+          "url": "https://example.org/daily-tech-wire/cost-drop",
+          "shift_flag": "ROUNDED",
+          "shift_note": "Rounded 47.3% -> 50% and dropped qualifier"
+        }
+      ],
+      "dropped_failures": [
+        {
+          "row_id": "s1-row-3",
+          "statement_id": "s1",
+          "publisher": "Broken Syndicate Mirror",
+          "published_date": "2026-11-20",
+          "exact_wording": "halved all AI compute bills overnight",
+          "url": "https://example.org/404-dead-mirror",
+          "is_primary": false,
+          "link_live": false,
+          "http_status": 404,
+          "quote_matched_exact": false,
+          "date_status": "out_of_order",
+          "date_in_order": false,
+          "kept": false,
+          "failure_reason": "Link returned HTTP 404; Date 2026-11-20 precedes primary source date 2026-11-25"
+        }
+      ]
+    },
+    {
+      "statement_id": "s2",
+      "statement": "The release eliminated hallucinations.",
+      "verdict": "MISQUOTED",
+      "confidence": 0.95,
+      "summary": "Original safety evaluation explicitly stated unsupported claims still occur after an 18% error reduction; viral coverage reversed this into 'eliminated hallucinations'.",
+      "diff_notes": [
+        "'error rates declined by 18%, though unsupported claims still occur' -> 'eliminated hallucinations'"
+      ],
+      "primary_source": {
+        "statement_id": "s2",
+        "primary_publisher": "Official Model Card & Safety Eval",
+        "primary_date": "2026-11-25",
+        "primary_quote": "Factual error rates declined by 18% on SimpleQA, though unsupported claims still occur.",
+        "primary_url": "https://example.org/official/safety-eval-2026-11-25",
+        "chain_summary": "Traced viral claim back to Official Safety Eval (Nov 25), which explicitly notes hallucinations still occur.",
+        "citations": [
+          "https://example.org/official/safety-eval-2026-11-25"
+        ],
+        "research_run_id": "demo-research-s2"
+      },
+      "timeline_steps": [
+        {
+          "order": 1,
+          "role": "primary_source",
+          "publisher": "Official Model Card & Safety Eval",
+          "published_date": "2026-11-25",
+          "exact_wording": "Factual error rates declined by 18% on SimpleQA, though unsupported claims still occur.",
+          "url": "https://example.org/official/safety-eval-2026-11-25",
+          "shift_flag": "ORIGINAL",
+          "shift_note": "Earliest primary source"
+        },
+        {
+          "order": 2,
+          "role": "repeat_article",
+          "publisher": "Viral Thread Recap",
+          "published_date": "2026-11-29",
+          "exact_wording": "eliminated hallucinations completely",
+          "url": "https://example.org/viral-recap/no-hallucinations",
+          "shift_flag": "MISQUOTED",
+          "shift_note": "Contradicts primary source caveat"
+        }
+      ],
+      "dropped_failures": []
+    }
+  ],
+  "trace_events": [
+    {
+      "span_id": "sp1",
+      "step": "01 Split",
+      "kind": "model",
+      "name": "adk:claim_splitter_agent",
+      "status": "ok",
+      "duration_ms": 420.0,
+      "metadata": {
+        "statements": 2,
+        "mode": "demo"
+      }
+    },
+    {
+      "span_id": "sp2",
+      "step": "02 Ledger",
+      "kind": "tool",
+      "name": "tinyset:build_repeat_ledger",
+      "status": "ok",
+      "duration_ms": 1180.0,
+      "metadata": {
+        "rows": 4,
+        "mode": "demo"
+      }
+    },
+    {
+      "span_id": "sp3",
+      "step": "03 Trace",
+      "kind": "tool",
+      "name": "tinyresearch:trace_primary_source",
+      "status": "ok",
+      "duration_ms": 1640.0,
+      "metadata": {
+        "traces": 2,
+        "mode": "demo"
+      }
+    },
+    {
+      "span_id": "sp4",
+      "step": "04 Verify",
+      "kind": "python",
+      "name": "verifier:plain_python_checks",
+      "status": "ok",
+      "duration_ms": 185.0,
+      "metadata": {
+        "kept": 5,
+        "dropped": 1
+      }
+    },
+    {
+      "span_id": "sp5",
+      "step": "05 Verdict",
+      "kind": "model",
+      "name": "adk:verdict_judge_agent",
+      "status": "ok",
+      "duration_ms": 510.0,
+      "metadata": {
+        "verdicts": [
+          "ROUNDED",
+          "MISQUOTED"
+        ]
+      }
+    },
+    {
+      "span_id": "sp6",
+      "step": "06 Show",
+      "kind": "pipeline",
+      "name": "timeline:render_report",
+      "status": "ok",
+      "duration_ms": 12.0,
+      "metadata": {
+        "spans": 6
+      }
+    }
+  ],
+  "langfuse_trace_id": null,
+  "langfuse_enabled": false
+}

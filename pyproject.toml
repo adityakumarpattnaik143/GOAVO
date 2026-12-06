@@ -1,0 +1,10 @@
+[project]
+name = "reality-check-engine"
+version = "1.0.0"
+description = "Six-step claim-to-source tracing engine using Gemini ADK, TinyFish (TinySet & TinyResearch), Plain-Python verification, and Langfuse."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
