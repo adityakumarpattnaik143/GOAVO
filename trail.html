@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality Check Engine — Claim to Source Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --cream: #F4EFE6;
+  --cream-soft: #FAF7F2;
+  --ink: #111111;
+  --ink-muted: #55524D;
+  --orange: #FF5A1F;
+  --orange-glow: rgba(255, 90, 31, 0.22);
+  --black: #0B0B0D;
+  --panel-dark: #141418;
+  --lime: #E7FF7A;
+  --border: #191919;
+  --green: #178A4E;
+  --red: #D93025;
+  --amber: #C97A00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.45;
+  position: relative;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.mono-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 11, 13, 0.96);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  border-bottom: 1px solid #26262C;
+  padding: 12px 24px;
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--orange);
+  box-shadow: 0 0 12px var(--orange);
+  display: inline-block;
+}
+
+.brand-sub {
+  color: #8E8B84;
+  padding-left: 10px;
+  border-left: 1px solid #303038;
+}
+
+.topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-link {
+  color: var(--lime);
+  text-decoration: none;
+  padding: 5px 10px;
+  border: 1px solid rgba(231, 255, 122, 0.4);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.env-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.env-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1px solid #333;
+  color: #ccc;
+}
+
+.env-pill.ok {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.env-pill.warn {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(255, 90, 31, 0.22), transparent 38%),
+    radial-gradient(circle at 10% 90%, rgba(231, 255, 122, 0.08), transparent 36%),
+    var(--black);
+  color: var(--cream);
+  padding: 34px;
+  border: 1px solid var(--border);
+  box-shadow: 8px 8px 0 var(--orange);
+  margin-bottom: 30px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 920px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 4.8vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.accent-orange {
+  color: var(--orange);
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: #D2CDC4;
+  max-width: 680px;
+  font-size: 15.5px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.preset-title {
+  color: #8E8B84;
+}
+
+.preset-chip {
+  background: #1B1B21;
+  color: var(--cream);
+  border: 1px solid #353540;
+  padding: 5px 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.preset-chip:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.telemetry-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #2A2A32;
+  padding: 16px;
+}
+
+.telemetry-kicker {
+  color: #9A968E;
+  margin-bottom: 10px;
+}
+
+.taxonomy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tax-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #D5D0C7;
+}
+
+.claim-box {
+  background: #111115;
+  border: 1px solid #2D2D36;
+  padding: 16px;
+}
+
+.claim-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #9A968E;
+}
+
+.claim-box textarea {
+  width: 100%;
+  background: #18181E;
+  color: var(--cream);
+  border: 1px solid #383844;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.claim-box textarea:focus {
+  outline: 2px solid var(--orange);
+  border-color: var(--orange);
+}
+
+.claim-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.controls-left, .controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-field {
+  color: #D2CDC4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-field select {
+  background: #18181E;
+  color: var(--cream);
+  border: 1px solid #3A3A46;
+  padding: 6px 8px;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 16px;
+  border: 1px solid var(--cream);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--black);
+  border-color: var(--orange);
+  box-shadow: 0 0 18px var(--orange-glow);
+}
+
+.btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.btn-secondary {
+  background: var(--lime);
+  color: var(--black);
+  border-color: var(--lime);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border-color: #444;
+}
+
+.btn-dark-outline {
+  background: var(--cream-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+}
+
+.btn-pdf {
+  background: var(--orange);
+  color: var(--black);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+}
+
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #D2CDC4;
+  cursor: pointer;
+}
+
+.inline-check input {
+  accent-color: var(--orange);
+  width: 14px;
+  height: 14px;
+}
+
+.pdf-ready-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--black);
+  color: var(--lime);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.pdf-ready-bar a {
+  text-decoration: none;
+}
+
+.banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--orange);
+  background: #23150E;
+  color: #FFD5C4;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pipeline-strip {
+  background: var(--orange);
+  padding: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 6px 6px 0 var(--black);
+  margin-bottom: 30px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pipeline-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.progress-track {
+  flex: 1;
+  max-width: 320px;
+  height: 7px;
+  background: rgba(11, 11, 13, 0.25);
+  border: 1px solid var(--black);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--lime);
+  transition: width 0.25s ease;
+}
+
+.status-badge {
+  background: var(--black);
+  color: var(--lime);
+  padding: 4px 10px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step-card {
+  background: var(--cream-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.step-card-dark {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.step-card .step-num {
+  color: var(--orange);
+}
+
+.step-card-dark .step-num {
+  color: var(--lime);
+}
+
+.step-state {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.step-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 12.5px;
+  opacity: 0.88;
+}
+
+.step-card.active {
+  box-shadow: 0 0 0 3px var(--lime), 4px 4px 0 var(--black);
+  transform: translateY(-3px);
+}
+
+.step-card.active .step-state {
+  color: var(--orange);
+  opacity: 1;
+}
+
+.step-card.done {
+  box-shadow: inset 0 -4px 0 var(--green);
+}
+
+.step-card.done .step-state {
+  color: var(--green);
+  opacity: 1;
+}
+
+.live-logs {
+  margin-top: 14px;
+  background: var(--black);
+  color: #EAE4D9;
+  padding: 12px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 760px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi-card {
+  background: var(--black);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+}
+
+.kpi-label {
+  color: #9A968E;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+.kpi-value.kpi-warn {
+  color: var(--orange);
+}
+
+.results-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.results-header h2 {
+  margin: 4px 0 0;
+  font-size: 28px;
+}
+
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.verdict-filters, .export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  background: var(--cream-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--black);
+  color: var(--lime);
+}
+
+.flag-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.flag-ORIGINAL { background: var(--black); color: var(--cream); }
+.flag-MATCHES { background: #D9F7E4; color: #0D572C; }
+.flag-ROUNDED { background: var(--lime); color: var(--black); }
+.flag-CHANGED { background: #FFE5BA; color: #6B3E00; }
+.flag-MISQUOTED { background: #FFD6D3; color: #82130C; }
+.flag-NO_SOURCE_FOUND { background: #E2DFD7; color: #333; }
+
+.verdict-card {
+  background: var(--cream-soft);
+  border: 1px solid var(--border);
+  box-shadow: 5px 5px 0 var(--black);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.verdict-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid #D9D2C5;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.verdict-statement {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  max-width: 820px;
+}
+
+.verdict-summary {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Citation Flow Graph */
+.flow-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #EFE9DD;
+  border: 1px solid #CFC6B6;
+}
+
+.flow-pill {
+  flex: 0 0 auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  min-width: 150px;
+}
+
+.flow-pill.primary {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.flow-arrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  color: var(--orange);
+  flex: 0 0 auto;
+}
+
+.diff-list {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: #3B3833;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-node {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #C9C1B3;
+  padding: 14px 16px;
+}
+
+.timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+  border: 2px solid var(--black);
+}
+
+.timeline-node.primary::before {
+  background: var(--lime);
+}
+
+.node-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.node-quote {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-left: 3px solid var(--orange);
+  font-size: 14px;
+}
+
+.diff-added {
+  background: var(--lime);
+  color: var(--black);
+  padding: 1px 3px;
+  font-weight: 600;
+}
+
+.diff-num {
+  background: #FFD6D3;
+  color: #82130C;
+  padding: 1px 3px;
+  font-weight: 600;
+}
+
+.node-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.node-footer a {
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  word-break: break-all;
+}
+
+.dropped-box {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #FFF2F0;
+  border: 1px dashed #B94A48;
+  font-size: 13px;
+}
+
+.dropped-box ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+/* Execution Waterfall */
+.trace-panel {
+  background: var(--black);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  padding: 22px;
+}
+
+.waterfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wf-row {
+  display: grid;
+  grid-template-columns: 110px 210px 1fr 86px;
+  align-items: center;
+  gap: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  padding: 8px 10px;
+  background: var(--panel-dark);
+  border: 1px solid #262630;
+}
+
+@media (max-width: 780px) {
+  .wf-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.wf-bar-wrap {
+  height: 12px;
+  background: #23232B;
+  position: relative;
+  overflow: hidden;
+}
+
+.wf-bar {
+  height: 100%;
+  background: var(--orange);
+}
+
+.wf-bar.kind-python {
+  background: var(--lime);
+}
+
+.wf-bar.kind-model {
+  background: #6CD4FF;
+}
+
+.wf-bar.kind-pipeline {
+  background: #9B9890;
+}
+
+.wf-ms {
+  text-align: right;
+  color: var(--lime);
+}
+
+</style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="mono-label">REALITY CHECK ENGINE</span>
+        <span class="brand-sub mono-label">TINYFISH × PLAIN PYTHON × ADK</span>
+      </div>
+      <div class="topbar-right">
+        <a href="./presentation.html" target="_blank" class="nav-link mono-label">SLIDE DECK ↗</a>
+        <div class="env-pills" id="env-pills">
+          <span class="env-pill" id="pill-tinyfish">TINYFISH: …</span>
+          <span class="env-pill" id="pill-gemini">ENGINE: …</span>
+          <span class="env-pill" id="pill-langfuse">TRACE: …</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono-label">
+            <span class="pulse-dot"></span>
+            03 · FORENSIC CLAIM-TO-SOURCE ENGINE
+          </div>
+          <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+          <p class="subtitle">
+            Follow every repeating article back to the earliest primary record. Inspect exact word-level drift,
+            prune unverified links in deterministic Python, and flag what was rounded, changed, or misquoted.
+          </p>
+
+          <div class="preset-row">
+            <span class="mono-label preset-title">QUICK TRY:</span>
+            <button type="button" class="preset-chip" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
+            <button type="button" class="preset-chip" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
+            <button type="button" class="preset-chip" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry">
+          <div class="telemetry-card">
+            <div class="mono-label telemetry-kicker">VERDICT TAXONOMY</div>
+            <div class="taxonomy-stack">
+              <div class="tax-row"><span class="flag-tag flag-ORIGINAL">ORIGINAL</span><span>Earliest primary record</span></div>
+              <div class="tax-row"><span class="flag-tag flag-MATCHES">MATCHES</span><span>Faithful wording preserved</span></div>
+              <div class="tax-row"><span class="flag-tag flag-ROUNDED">ROUNDED</span><span>Numbers smoothed / widened</span></div>
+              <div class="tax-row"><span class="flag-tag flag-CHANGED">CHANGED</span><span>Scope or phrasing altered</span></div>
+              <div class="tax-row"><span class="flag-tag flag-MISQUOTED">MISQUOTED</span><span>Reversed or unsupported</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="claim-box">
+        <div class="claim-box-head">
+          <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
+          <span class="mono-label char-count" id="char-count">0 chars</span>
+        </div>
+        <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
+        <div class="claim-actions">
+          <div class="controls-left">
+            <label class="mono-label inline-field">
+              MAX SOURCES
+              <select id="target-rows">
+                <option value="4">4</option>
+                <option value="6" selected>6</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
+            <label class="mono-label inline-check">
+              <input type="checkbox" id="chk-auto-pdf" checked />
+              AUTO-SAVE PDF
+            </label>
+          </div>
+          <div class="controls-right">
+            <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
+            <button type="button" class="btn btn-primary" id="btn-run">
+              <span class="btn-dot"></span>
+              Trace Claim (TinyFish)
+            </button>
+          </div>
+        </div>
+        <div id="config-banner" class="banner hidden"></div>
+      </div>
+    </section>
+
+    <section class="pipeline-strip">
+      <div class="section-head">
+        <div class="pipeline-title">
+          <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <span class="mono-label status-badge" id="run-status">IDLE</span>
+      </div>
+
+      <div class="steps-grid" id="steps-grid">
+        <article class="step-card" data-step="01 Split">
+          <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Split</h3>
+          <p>Breaks pasted claim into atomic checkable statements.</p>
+        </article>
+        <article class="step-card" data-step="02 Ledger">
+          <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Ledger</h3>
+          <p>TinyFish Search + Fetch gathers repeating coverage.</p>
+        </article>
+        <article class="step-card" data-step="03 Trace">
+          <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Trace</h3>
+          <p>Finds earliest primary announcement, repo, or report.</p>
+        </article>
+        <article class="step-card" data-step="04 Verify">
+          <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Verify</h3>
+          <p>Plain Python verifies live links, exact quotes, &amp; dates.</p>
+        </article>
+        <article class="step-card" data-step="05 Verdict">
+          <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Verdict</h3>
+          <p>Rules matches, rounded, changed, misquoted, or none.</p>
+        </article>
+        <article class="step-card step-card-dark" data-step="06 Show">
+          <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
+          <h3>Show</h3>
+          <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
+        </article>
+      </div>
+
+      <div id="live-logs" class="live-logs hidden"></div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">STATEMENTS</div>
+          <div class="kpi-value" id="kpi-statements">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">VERIFIED HOPS</div>
+          <div class="kpi-value" id="kpi-kept">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">DROPPED FAILURES</div>
+          <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">PIPELINE LATENCY</div>
+          <div class="kpi-value" id="kpi-latency">0 ms</div>
+        </div>
+      </div>
+
+      <div class="results-header">
+        <div>
+          <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
+          <h2 id="results-title">Statement Rulings</h2>
+        </div>
+        <div class="results-toolbar">
+          <div class="verdict-filters" id="verdict-filters">
+            <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+            <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
+            <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
+            <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
+            <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
+            <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
+            <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
+            <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
+        <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
+        <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+      </div>
+
+      <div id="verdicts-container" class="verdicts-container"></div>
+
+      <section class="trace-panel">
+        <div class="section-head">
+          <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
+          <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+        </div>
+        <div class="waterfall-list" id="waterfall-list"></div>
+      </section>
+    </section>
+  </main>
+
+
+  <script>
+    const API_BASE =
+  window.location.port && window.location.port !== "8000"
+    ? `${window.location.protocol}//${window.location.hostname}:8000`
+    : "";
+
+const PIPELINE_ORDER = ["01 Split", "02 Ledger", "03 Trace", "04 Verify", "05 Verdict", "06 Show"];
+
+const claimInput = document.getElementById("claim-input");
+const charCount = document.getElementById("char-count");
+const targetRowsSelect = document.getElementById("target-rows");
+const btnSample = document.getElementById("btn-sample");
+const btnDemo = document.getElementById("btn-demo");
+const btnRun = document.getElementById("btn-run");
+const configBanner = document.getElementById("config-banner");
+const runStatus = document.getElementById("run-status");
+const progressFill = document.getElementById("progress-fill");
+const liveLogs = document.getElementById("live-logs");
+const resultsSection = document.getElementById("results-section");
+const verdictsContainer = document.getElementById("verdicts-container");
+const waterfallList = document.getElementById("waterfall-list");
+const langfuseBadge = document.getElementById("langfuse-badge");
+const btnExportJson = document.getElementById("btn-export-json");
+const btnExportMd = document.getElementById("btn-export-md");
+const btnExportPdf = document.getElementById("btn-export-pdf");
+const chkAutoPdf = document.getElementById("chk-auto-pdf");
+const pdfReadyBar = document.getElementById("pdf-ready-bar");
+const pdfReadyText = document.getElementById("pdf-ready-text");
+const pdfDownloadLink = document.getElementById("pdf-download-link");
+
+let sampleClaim = "";
+let tinyfishReady = false;
+let currentReport = null;
+let currentPdfUrl = null;
+let currentPdfFilename = "reality-check.pdf";
+let activeFilter = "ALL";
+
+function updateCharCount() {
+  charCount.textContent = `${claimInput.value.length} chars`;
+}
+
+async function loadHealth() {
+  try {
+    const res = await fetch(`${API_BASE}/api/health`);
+    const data = await res.json();
+    sampleClaim = data.sample_claim || "";
+    tinyfishReady = Boolean(data.tinyfish_configured);
+
+    setPill("pill-tinyfish", `TINYFISH: ${data.tinyfish_configured ? "READY" : "MISSING"}`, data.tinyfish_configured);
+    setPill(
+      "pill-gemini",
+      data.gemini_configured ? `ENGINE: ADK + TINYFISH` : "ENGINE: TINYFISH LIVE",
+      true
+    );
+    setPill("pill-langfuse", `TRACE: ${data.langfuse_configured ? "LANGFUSE" : "WATERFALL"}`, true);
+
+    if (!claimInput.value.trim() && sampleClaim) {
+      claimInput.value = sampleClaim;
+      updateCharCount();
+    }
+    if (!data.tinyfish_configured) {
+      showBanner("TINYFISH_API_KEY is missing in .env. Add it and restart the backend, or click 'Demo Mode'.");
+    } else {
+      hideBanner();
+    }
+  } catch (err) {
+    showBanner(`Failed to connect to backend (${API_BASE || window.location.origin}): ${err.message}`);
+  }
+}
+
+function setPill(id, text, ok) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.classList.remove("ok", "warn");
+  el.classList.add(ok ? "ok" : "warn");
+}
+
+function showBanner(msg) {
+  configBanner.textContent = msg;
+  configBanner.classList.remove("hidden");
+}
+
+function hideBanner() {
+  configBanner.classList.add("hidden");
+}
+
+function resetPipelineUI() {
+  document.querySelectorAll(".step-card").forEach((card) => {
+    card.classList.remove("active", "done");
+    const st = card.querySelector(".step-state");
+    if (st) st.textContent = "WAIT";
+  });
+  progressFill.style.width = "0%";
+  liveLogs.innerHTML = "";
+  liveLogs.classList.remove("hidden");
+}
+
+function appendLog(text) {
+  const line = document.createElement("div");
+  line.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+  liveLogs.appendChild(line);
+  liveLogs.scrollTop = liveLogs.scrollHeight;
+}
+
+function setStepState(stepName, state) {
+  const card = document.querySelector(`.step-card[data-step="${stepName}"]`);
+  if (!card) return;
+  card.classList.remove("active", "done");
+  const st = card.querySelector(".step-state");
+  if (state) {
+    card.classList.add(state);
+    if (st) st.textContent = state === "active" ? "RUN…" : "DONE";
+  }
+  const doneCount = document.querySelectorAll(".step-card.done").length;
+  const pct = Math.round((doneCount / PIPELINE_ORDER.length) * 100);
+  progressFill.style.width = `${pct}%`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function highlightWordDrift(primaryText, candidateText, isPrimary) {
+  if (isPrimary || !primaryText) {
+    return escapeHtml(candidateText);
+  }
+  const primaryTokens = new Set(
+    primaryText
+      .toLowerCase()
+      .replace(/[^\w.%-]+/g, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+  );
+  return candidateText
+    .split(/(\s+)/)
+    .map((tok) => {
+      if (/^\s+$/.test(tok)) return tok;
+      const clean = tok.toLowerCase().replace(/^[^\w.%-]+|[^\w.%-]+$/g, "");
+      if (!clean || primaryTokens.has(clean)) {
+        return escapeHtml(tok);
+      }
+      if (/\d/.test(clean)) {
+        return `<span class="diff-num" title="Number differs from primary source">${escapeHtml(tok)}</span>`;
+      }
+      return `<span class="diff-added" title="Wording introduced after primary source">${escapeHtml(tok)}</span>`;
+    })
+    .join("");
+}
+
+function renderKPIs(report) {
+  const verdicts = report.verdicts || [];
+  const keptCount = verdicts.reduce((acc, v) => acc + (v.timeline_steps || []).length, 0);
+  const droppedCount = verdicts.reduce((acc, v) => acc + (v.dropped_failures || []).length, 0);
+  const pipelineSpan = (report.trace_events || []).find((s) => s.step === "00 Pipeline");
+  const totalMs = pipelineSpan
+    ? pipelineSpan.duration_ms
+    : (report.trace_events || []).reduce((acc, s) => acc + (s.duration_ms || 0), 0);
+
+  document.getElementById("kpi-statements").textContent = String((report.statements || []).length);
+  document.getElementById("kpi-kept").textContent = String(keptCount);
+  document.getElementById("kpi-dropped").textContent = String(droppedCount);
+  document.getElementById("kpi-latency").textContent = `${Math.round(totalMs)} ms`;
+}
+
+function renderVerdicts(report) {
+  verdictsContainer.innerHTML = "";
+  const verdicts = (report.verdicts || []).filter(
+    (v) => activeFilter === "ALL" || v.verdict === activeFilter
+  );
+
+  if (!verdicts.length) {
+    verdictsContainer.innerHTML = `<div class="verdict-card"><div class="mono-label">No statements match filter "${escapeHtml(activeFilter)}".</div></div>`;
+    return;
+  }
+
+  verdicts.forEach((v) => {
+    const card = document.createElement("article");
+    card.className = "verdict-card";
+
+    const steps = v.timeline_steps || [];
+    const primaryStep = steps.find((s) => s.role === "primary_source") || steps[0];
+    const primaryQuote = primaryStep ? primaryStep.exact_wording : "";
+
+    const flowHtml = steps
+      .map((s, idx) => {
+        const pill = `
+          <div class="flow-pill ${s.role === "primary_source" ? "primary" : ""}">
+            <div class="mono-label">${s.role === "primary_source" ? "PRIMARY" : `HOP #${s.order}`}</div>
+            <div><strong>${escapeHtml(s.publisher)}</strong></div>
+            <div class="mono-label">${escapeHtml(s.published_date || "undated")} · ${escapeHtml(s.shift_flag)}</div>
+          </div>
+        `;
+        return idx < steps.length - 1 ? `${pill}<span class="flow-arrow">→</span>` : pill;
+      })
+      .join("");
+
+    const diffItems = (v.diff_notes || []).map((d) => `<li>${escapeHtml(d)}</li>`).join("");
+
+    const timelineHtml = steps
+      .map((step) => {
+        const isPrimary = step.role === "primary_source";
+        const highlighted = highlightWordDrift(primaryQuote, step.exact_wording, isPrimary);
+        return `
+          <div class="timeline-node ${isPrimary ? "primary" : ""}">
+            <div class="node-meta">
+              <div>
+                <span class="mono-label">${isPrimary ? "PRIMARY SOURCE" : `STEP #${step.order}`}</span>
+                <strong> · ${escapeHtml(step.publisher)}</strong>
+                ${step.published_date ? `<span class="mono-label"> (${escapeHtml(step.published_date)})</span>` : ""}
+              </div>
+              <span class="flag-tag flag-${escapeHtml(step.shift_flag)}">${escapeHtml(step.shift_flag)}</span>
+            </div>
+            <blockquote class="node-quote">“${highlighted}”</blockquote>
+            <div class="node-footer">
+              <span>${escapeHtml(step.shift_note || "")}</span>
+              <a href="${escapeHtml(step.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.url)}</a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const droppedHtml = (v.dropped_failures || []).length
+      ? `
+        <div class="dropped-box">
+          <div class="mono-label">04 VERIFY · DROPPED FAILURES (${v.dropped_failures.length})</div>
+          <ul>
+            ${v.dropped_failures
+              .map(
+                (f) =>
+                  `<li><strong>${escapeHtml(f.publisher)}</strong> (${escapeHtml(f.url)}): ${escapeHtml(
+                    f.failure_reason || "Failed check"
+                  )}</li>`
+              )
+              .join("")}
+          </ul>
+        </div>
+      `
+      : "";
+
+    card.innerHTML = `
+      <div class="verdict-top">
+        <div>
+          <div class="mono-label">STATEMENT ${escapeHtml(v.statement_id)}</div>
+          <div class="verdict-statement">${escapeHtml(v.statement)}</div>
+        </div>
+        <span class="flag-tag flag-${escapeHtml(v.verdict)}">${escapeHtml(v.verdict.replaceAll("_", " "))}</span>
+      </div>
+      <p class="verdict-summary">${escapeHtml(v.summary)}</p>
+      ${flowHtml ? `<div class="flow-strip">${flowHtml}</div>` : ""}
+      ${diffItems ? `<ul class="diff-list">${diffItems}</ul>` : ""}
+      <div class="timeline">${timelineHtml || "<div class='mono-label'>No verified timeline nodes.</div>"}</div>
+      ${droppedHtml}
+    `;
+    verdictsContainer.appendChild(card);
+  });
+}
+
+function renderWaterfall(report) {
+  waterfallList.innerHTML = "";
+  const spans = report.trace_events || [];
+  const maxMs = Math.max(...spans.map((s) => s.duration_ms || 1), 1);
+
+  spans.forEach((sp) => {
+    const pct = Math.max(4, Math.min(100, Math.round(((sp.duration_ms || 0) / maxMs) * 100)));
+    const row = document.createElement("div");
+    row.className = "wf-row";
+    row.innerHTML = `
+      <span>${escapeHtml(sp.step)}</span>
+      <span title="${escapeHtml(JSON.stringify(sp.metadata || {}))}">${escapeHtml(sp.name)}</span>
+      <div class="wf-bar-wrap">
+        <div class="wf-bar kind-${escapeHtml(sp.kind)}" style="width: ${pct}%"></div>
+      </div>
+      <span class="wf-ms">${escapeHtml(sp.duration_ms)} ms</span>
+    `;
+    waterfallList.appendChild(row);
+  });
+}
+
+function renderReport(report) {
+  currentReport = report;
+  activeFilter = "ALL";
+  document.querySelectorAll(".filter-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === "ALL");
+  });
+
+  resultsSection.classList.remove("hidden");
+  langfuseBadge.textContent = report.langfuse_enabled && report.langfuse_trace_id
+    ? `LANGFUSE TRACE: ${report.langfuse_trace_id}`
+    : `${report.mode.toUpperCase()} · ${(report.trace_events || []).length} SPANS`;
+
+  renderKPIs(report);
+  renderVerdicts(report);
+  renderWaterfall(report);
+  // standalone trail.html skips backend PDF fetch
+}
+
+async function preparePdfReport(report) {
+  if (currentPdfUrl) {
+    URL.revokeObjectURL(currentPdfUrl);
+    currentPdfUrl = null;
+  }
+  btnExportPdf.disabled = true;
+  pdfReadyBar.classList.remove("hidden");
+  pdfReadyText.textContent = "GENERATING PDF REPORT…";
+  pdfDownloadLink.classList.add("hidden");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/report/pdf`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(report),
+    });
+    if (!res.ok) {
+      throw new Error(`PDF generation failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    currentPdfUrl = URL.createObjectURL(blob);
+    currentPdfFilename = `reality-check-${report.run_id}.pdf`;
+
+    pdfDownloadLink.href = currentPdfUrl;
+    pdfDownloadLink.download = currentPdfFilename;
+    pdfDownloadLink.classList.remove("hidden");
+    pdfReadyText.textContent = `PDF READY · ${currentPdfFilename} (${Math.max(1, Math.round(blob.size / 1024))} KB)`;
+    btnExportPdf.disabled = false;
+
+    if (chkAutoPdf && chkAutoPdf.checked) {
+      triggerPdfDownload();
+    }
+  } catch (err) {
+    pdfReadyText.textContent = `PDF ERROR: ${err.message}`;
+  }
+}
+
+function triggerPdfDownload() {
+  if (!currentPdfUrl) return;
+  const a = document.createElement("a");
+  a.href = currentPdfUrl;
+  a.download = currentPdfFilename;
+  a.click();
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportMarkdown() {
+  if (!currentReport) return;
+  const lines = [
+    `# Reality Check Report (${currentReport.mode.toUpperCase()})`,
+    `**Claim:** ${currentReport.claim}`,
+    `**Run ID:** ${currentReport.run_id}`,
+    "",
+  ];
+  (currentReport.verdicts || []).forEach((v) => {
+    lines.push(`## [${v.verdict}] ${v.statement}`);
+    lines.push(v.summary, "");
+    (v.timeline_steps || []).forEach((s) => {
+      lines.push(`- **${s.publisher}** (${s.published_date || "undated"}) [${s.shift_flag}]: "${s.exact_wording}" — ${s.url}`);
+    });
+    lines.push("");
+  });
+  downloadFile(`reality-check-${currentReport.run_id}.md`, lines.join("\n"), "text/markdown");
+}
+
+async function runStream({ demo }) {
+  const claim = claimInput.value.trim();
+  if (!claim) {
+    showBanner("Paste a claim first.");
+    return;
+  }
+  if (!demo && !tinyfishReady) {
+    showBanner("TINYFISH_API_KEY is missing in .env. Add it or click 'Demo Mode'.");
+    return;
+  }
+
+  hideBanner();
+  resetPipelineUI();
+  btnDemo.disabled = true;
+  btnRun.disabled = true;
+  runStatus.textContent = demo ? "DEMO RUNNING…" : "TRACING LIVE…";
+  appendLog(demo ? "Starting 6-step demo timeline..." : "Starting live TinyFish Search + Fetch trace...");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/check/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        claim,
+        target_rows: Number(targetRowsSelect.value || 6),
+        demo,
+      }),
+    });
+
+    if (!res.ok || !res.body) {
+      throw new Error(`Request failed (${res.status})`);
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      const chunks = buffer.split("\n\n");
+      buffer = chunks.pop() || "";
+
+      for (const chunk of chunks) {
+        const line = chunk.split("\n").find((l) => l.startsWith("data:"));
+        if (!line) continue;
+        const evt = JSON.parse(line.slice(5).trim());
+
+        if (evt.type === "step_started") {
+          setStepState(evt.step, "active");
+          appendLog(`Started ${evt.step}`);
+        } else if (evt.type === "step_completed") {
+          setStepState(evt.step, "done");
+          appendLog(`Completed ${evt.step}`);
+        } else if (evt.type === "log") {
+          appendLog(`[${evt.step}] ${evt.message}`);
+        } else if (evt.type === "error") {
+          showBanner(evt.message);
+          appendLog(`ERROR: ${evt.message}`);
+          runStatus.textContent = "FAILED";
+        } else if (evt.type === "report") {
+          renderReport(evt.report);
+          progressFill.style.width = "100%";
+          runStatus.textContent = "COMPLETE";
+          appendLog("Timeline rendered.");
+        }
+      }
+    }
+  } catch (err) {
+    showBanner(err.message);
+    runStatus.textContent = "ERROR";
+  } finally {
+    btnDemo.disabled = false;
+    btnRun.disabled = false;
+  }
+}
+
+document.querySelectorAll(".preset-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    claimInput.value = chip.dataset.claim || "";
+    updateCharCount();
+  });
+});
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.filter || "ALL";
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    if (currentReport) renderVerdicts(currentReport);
+  });
+});
+
+claimInput.addEventListener("input", updateCharCount);
+btnSample.addEventListener("click", () => {
+  if (sampleClaim) {
+    claimInput.value = sampleClaim;
+    updateCharCount();
+  }
+});
+btnDemo.addEventListener("click", () => runStream({ demo: true }));
+btnRun.addEventListener("click", () => runStream({ demo: false }));
+btnExportJson.addEventListener("click", () => {
+  if (currentReport) {
+    downloadFile(
+      `reality-check-${currentReport.run_id}.json`,
+      JSON.stringify(currentReport, null, 2),
+      "application/json"
+    );
+  }
+});
+btnExportMd.addEventListener("click", exportMarkdown);
+btnExportPdf.addEventListener("click", triggerPdfDownload);
+
+// standalone trail.html skips auto health poll
+
+    (function hydrateStandaloneTrail() {
+      const report = {"run_id": "93bd251c40ac", "claim": "Mistral Vibe is an open-source coding agent for your terminal.", "mode": "live", "created_at": "2026-12-06T08:00:43.792385+00:00", "statements": [{"id": "s1", "text": "Mistral Vibe is an open-source coding agent for your terminal.", "entities": ["Mistral", "Vibe"], "numbers_or_dates": [], "key_quote": "Mistral Vibe is an open-source coding agent for your terminal."}], "ledger_rows": [{"id": "s1-row-1", "statement_id": "s1", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "source_kind": "repeat", "notes": null}, {"id": "s1-row-2", "statement_id": "s1", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-3", "statement_id": "s1", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-4", "statement_id": "s1", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "source_kind": "repeat", "notes": null}], "traces": [{"statement_id": "s1", "primary_publisher": "mistralvibe.net", "primary_date": "2025-12-11", "primary_quote": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "primary_url": "https://mistralvibe.net/", "chain_summary": "Traced 9 TinyFish sources; earliest dated candidate is mistralvibe.net (2025-12-11).", "citations": ["https://mistralvibe.net/", "https://mistral.ai/en/news/mistral-vibe-2-0", "https://mistral.ai/news/mistral-vibe-2-0/", "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5", "https://pypi.org/project/mistral-vibe/", "https://docs.mistral.ai/vibe"], "research_run_id": null}], "verifications": [{"row_id": "s1-primary", "statement_id": "s1", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "is_primary": true, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-1", "statement_id": "s1", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "unknown", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-2", "statement_id": "s1", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-4", "statement_id": "s1", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}], "verdicts": [{"statement_id": "s1", "statement": "Mistral Vibe is an open-source coding agent for your terminal.", "verdict": "MISQUOTED", "confidence": 0.82, "summary": "Compared 4 TinyFish-verified sources; earliest is mistralvibe.net.", "diff_notes": ["mistral.ai: Very low wording overlap with primary source", "pypi.org: Partially reworded compared to primary source", "github.com: Partially reworded compared to primary source"], "primary_source": {"statement_id": "s1", "primary_publisher": "mistralvibe.net", "primary_date": "2025-12-11", "primary_quote": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "primary_url": "https://mistralvibe.net/", "chain_summary": "Traced 9 TinyFish sources; earliest dated candidate is mistralvibe.net (2025-12-11).", "citations": ["https://mistralvibe.net/", "https://mistral.ai/en/news/mistral-vibe-2-0", "https://mistral.ai/news/mistral-vibe-2-0/", "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5", "https://pypi.org/project/mistral-vibe/", "https://docs.mistral.ai/vibe"], "research_run_id": null}, "timeline_steps": [{"order": 1, "role": "primary_source", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "shift_flag": "ORIGINAL", "shift_note": "Earliest verified source"}, {"order": 2, "role": "repeat_article", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "shift_flag": "MISQUOTED", "shift_note": "Very low wording overlap with primary source"}, {"order": 3, "role": "repeat_article", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "shift_flag": "CHANGED", "shift_note": "Partially reworded compared to primary source"}, {"order": 4, "role": "repeat_article", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "shift_flag": "CHANGED", "shift_note": "Partially reworded compared to primary source"}], "dropped_failures": []}], "trace_events": [{"span_id": "0ee59f6663d4", "step": "01 Split", "kind": "python", "name": "python:split_claim_simple", "status": "ok", "duration_ms": 0.55, "metadata": {"statement_count": 1}}, {"span_id": "ff31217c9de8", "step": "02 Ledger", "kind": "tool", "name": "tinyfish:search_and_fetch_ledger", "status": "ok", "duration_ms": 2687.94, "metadata": {"statement_id": "s1", "row_count": 4}}, {"span_id": "abe0919898a5", "step": "03 Trace", "kind": "tool", "name": "tinyfish:trace_primary_source", "status": "ok", "duration_ms": 1654.95, "metadata": {"statement_id": "s1", "citations": 6}}, {"span_id": "6974aab6866f", "step": "04 Verify", "kind": "python", "name": "verifier:plain_python", "status": "ok", "duration_ms": 5.22, "metadata": {"statement_id": "s1", "kept": 4, "dropped": 0}}, {"span_id": "69702ec3ac7b", "step": "05 Verdict", "kind": "python", "name": "python:rule_verdict_simple", "status": "ok", "duration_ms": 0.38, "metadata": {"statement_id": "s1", "verdict": "MISQUOTED"}}, {"span_id": "03950ca87415", "step": "06 Show", "kind": "pipeline", "name": "timeline:assemble_report", "status": "ok", "duration_ms": 0.0, "metadata": {}}, {"span_id": "0610d9484d0a", "step": "00 Pipeline", "kind": "pipeline", "name": "reality_check_run", "status": "ok", "duration_ms": 4349.44, "metadata": {"claim_len": 62}}], "langfuse_trace_id": null, "langfuse_enabled": false};
+      claimInput.value = report.claim;
+      updateCharCount();
+      hideBanner();
+      setPill("pill-tinyfish", "TINYFISH: READY", true);
+      setPill("pill-gemini", "ENGINE: TINYFISH LIVE", true);
+      setPill("pill-langfuse", "TRACE: WATERFALL", true);
+      document.querySelectorAll(".step-card").forEach((c) => {
+        c.classList.add("done");
+        const st = c.querySelector(".step-state");
+        if (st) st.textContent = "DONE";
+      });
+      progressFill.style.width = "100%";
+      runStatus.textContent = "COMPLETE";
+      renderReport(report);
+    })();
+  </script>
+</body>
+</html>
