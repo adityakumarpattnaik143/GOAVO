@@ -1,47 +1,27 @@
 # Steps To Do — Reality Check Engine Checklist
 
-Use this checklist to set up, start, test, and export reports from the Reality Check Engine.
-
 ## 1. Environment & Dependencies
-- [ ] Open PowerShell in `c:\Users\DELL\Downloads\GOAVO`
-- [ ] Confirm `.venv` exists (or create it: `python -m venv .venv`)
-- [ ] Install dependencies if needed:
-  ```powershell
-  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-  ```
-- [ ] Verify `.env` has `TINYFISH_API_KEY` set (`GEMINI_API_KEY` and `LANGFUSE_*` are optional)
+- [x] `.venv` installed (`requirements.txt` including `langfuse==5.3.0`, `fpdf2`, `edge-tts`, `python-pptx`, `fastapi`)
+- [x] `.env` configured with `TINYFISH_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL="https://us.cloud.langfuse.com"`
 
-## 2. Run Automated Tests
-- [ ] Run pytest to verify all checks pass:
-  ```powershell
-  .\.venv\Scripts\pytest.exe -v
-  ```
+## 2. Automated Tests
+- [x] Run `.\.venv\Scripts\pytest.exe -v` (**20 / 20 passed**)
 
-## 3. Start Backend & Frontend in Separate Terminals
-- [ ] **Terminal 1 (Backend on port 8000)**:
-  ```powershell
-  cd c:\Users\DELL\Downloads\GOAVO
-  .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
-  ```
-- [ ] **Terminal 2 (Frontend on port 3000)**:
-  ```powershell
-  cd c:\Users\DELL\Downloads\GOAVO
-  .\.venv\Scripts\python.exe -m http.server 3000 --bind 127.0.0.1 --directory frontend
-  ```
+## 3. Servers Running
+- [x] Backend FastAPI (`127.0.0.1:8000`): `.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000`
+- [x] Frontend UI (`127.0.0.1:3000`): `.\.venv\Scripts\python.exe -m http.server 3000 --bind 127.0.0.1 --directory frontend`
 
-## 4. Test With Trial Claims & Download PDF
-- [ ] Open **http://127.0.0.1:3000** in your browser
-- [ ] Check the top bar shows `TINYFISH: READY` and `ENGINE: TINYFISH LIVE`
-- [ ] Click **Demo Mode** once to see the 6-step timeline + auto-generated PDF download
-- [ ] Copy any claim from `trial/trial_claims.txt` (or click a **Quick Try** chip) and click **Trace Claim (TinyFish)**
-- [ ] Review the generated PDF (`reality-check-<run_id>.pdf`), Citation Flow Graph, Word-Drift Timeline, Dropped Failures, and Span Waterfall
-- [ ] Optionally export **MD** or **JSON** from the toolbar
+## 4. Admin & User Walkthrough
+- [x] Sign in as **`admin`** (`Admin@12345`) to inspect Admin Console privileges (create/edit/search/dropdown/delete users & view user audit checks)
+- [x] Provisioned user **`Adityakumar`** (`Aditya WIPRO`, `adityawipro.com`, password `user@123`)
+- [x] Run live TinyFish + Langfuse v5 trace on *"Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."*
+- [x] Inspect Langfuse Cloud trace (`https://us.cloud.langfuse.com`) via **OPEN IN LANGFUSE ↗** and click waterfall spans to inspect JSON inputs/outputs
+- [x] Download Signed PDF from **My Dashboard** (`Aditya WIPRO` signature + timestamp + `Logged in as Adityakumar`)
 
-## 5. Review Presentation & Trial Artifacts
-- [ ] Open PowerPoint deck: `Reality_Check_Engine.pptx`
-- [ ] Open web slide deck: **http://127.0.0.1:3000/presentation.html**
-- [ ] Inspect sample outputs in `trial/`:
-  - `trial/trial_claims.txt`
-  - `trial/sample_audit_trail.json`
-  - `trial/sample_audit_trail.md`
-  - `trial/sample_audit_trail.pdf`
+## 5. Review All Deliverables
+- [x] Obsidian Dark-Glass Web Studio: `http://127.0.0.1:3000`
+- [x] Interactive 10-Slide Deck: `http://127.0.0.1:3000/presentation.html`
+- [x] PowerPoint Deck: `Reality_Check_Engine.pptx`
+- [x] Standalone HTML Trail: `trail.html`
+- [x] Narrated 1080p Demo Video: `demo_video.mp4`
+- [x] Trial JSON/MD/PDF reports in `trial/`

@@ -9,32 +9,94 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --cream: #F4EFE6;
-  --cream-soft: #FAF7F2;
-  --ink: #111111;
-  --ink-muted: #55524D;
+  --bg-obsidian: #08090D;
+  --bg-elevated: rgba(17, 19, 27, 0.84);
+  --bg-card: rgba(21, 23, 33, 0.78);
+  --bg-card-hover: rgba(28, 31, 44, 0.9);
+  --bg-inset: #101219;
+  --cream: #F5F1E8;
+  --cream-soft: #161822;
+  --ink: #F5F1E8;
+  --ink-muted: #9E9B93;
   --orange: #FF5A1F;
-  --orange-glow: rgba(255, 90, 31, 0.22);
-  --black: #0B0B0D;
-  --panel-dark: #141418;
-  --lime: #E7FF7A;
-  --border: #191919;
-  --green: #178A4E;
-  --red: #D93025;
-  --amber: #C97A00;
+  --orange-bright: #FF7A45;
+  --orange-glow: rgba(255, 90, 31, 0.28);
+  --black: #0B0C11;
+  --panel-dark: #11131B;
+  --lime: #D9FF66;
+  --lime-glow: rgba(217, 255, 102, 0.22);
+  --cyan: #5CE1E6;
+  --purple: #B892FF;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --green: #2AD17B;
+  --red: #FF4D4D;
+  --amber: #FFB547;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  background: var(--cream);
+  background: var(--bg-obsidian);
   color: var(--ink);
-  line-height: 1.45;
+  line-height: 1.5;
   position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0B0C11; }
+::-webkit-scrollbar-thumb { background: #2A2D3B; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+/* Scroll Progress Ribbon */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 90;
+  background: linear-gradient(90deg, var(--orange), var(--lime), var(--cyan));
+  box-shadow: 0 0 14px var(--orange-glow);
+  transition: width 0.12s linear;
+  pointer-events: none;
+}
+
+/* Layered Aurora + Grid + Canvas Atmosphere */
+.ambient-auroras {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(640px circle at 14% 18%, rgba(255, 90, 31, 0.14), transparent 60%),
+    radial-gradient(560px circle at 86% 12%, rgba(92, 225, 230, 0.11), transparent 62%),
+    radial-gradient(700px circle at 52% 88%, rgba(217, 255, 102, 0.08), transparent 60%);
+  filter: blur(42px);
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
 }
 
 .bg-grid {
@@ -43,11 +105,179 @@ body {
   pointer-events: none;
   z-index: 0;
   background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 35%, black 35%, transparent 92%);
 }
 
+/* Keyframes Choreography */
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2.5%, 2%, 0) scale(1.04); }
+  100% { transform: translate3d(2.5%, -1.5%, 0) scale(1.02); }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes rowSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panelExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scanBeam {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 255, 102, 0.6); }
+  60% { opacity: 0.72; transform: scale(1.1); box-shadow: 0 0 0 8px rgba(217, 255, 102, 0); }
+}
+
+@keyframes orbitGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 90, 31, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+  50% { box-shadow: 0 0 32px rgba(255, 90, 31, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+}
+
+@keyframes rippleExpand {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+  to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+
+@keyframes flowArrowPulse {
+  0%, 100% { transform: translateX(0); opacity: 0.75; }
+  50% { transform: translateX(4px); opacity: 1; color: var(--lime); }
+}
+
+.app-view:not(.hidden),
+.login-shell:not(.hidden) {
+  animation: viewEnter 0.52s var(--spring) both;
+}
+
+/* Interactive Spotlight & 3D Surface System */
+.kpi-card,
+.verdict-card,
+.step-card,
+.telemetry-card,
+.login-hero,
+.login-card,
+.hero,
+.card-box,
+.table-card,
+.trace-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.36s var(--spring),
+    box-shadow 0.36s var(--spring),
+    border-color 0.28s ease,
+    background 0.28s ease;
+}
+
+.kpi-card::after,
+.verdict-card::after,
+.step-card::after,
+.telemetry-card::after,
+.login-hero::after,
+.login-card::after,
+.card-box::after,
+.table-card::after,
+.trace-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 90, 31, 0.14),
+    rgba(217, 255, 102, 0.05) 35%,
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.kpi-card:hover::after,
+.verdict-card:hover::after,
+.step-card:hover::after,
+.telemetry-card:hover::after,
+.login-hero:hover::after,
+.login-card:hover::after,
+.card-box:hover::after,
+.table-card:hover::after,
+.trace-panel:hover::after {
+  opacity: 1;
+}
+
+.kpi-card > *,
+.verdict-card > *,
+.step-card > *,
+.telemetry-card > *,
+.login-hero > *,
+.login-card > *,
+.card-box > *,
+.table-card > *,
+.trace-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Labels */
 .mono-label {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 11px;
@@ -56,25 +286,33 @@ body {
   text-transform: uppercase;
 }
 
+/* Top Sticky Navigation */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(11, 11, 13, 0.96);
-  backdrop-filter: blur(8px);
+  z-index: 40;
+  background: rgba(9, 10, 15, 0.78);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   color: var(--cream);
-  border-bottom: 1px solid #26262C;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   padding: 12px 24px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.topbar.scrolled {
+  background: rgba(9, 10, 15, 0.92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
 }
 
 .topbar-inner {
-  max-width: 1220px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand {
@@ -84,103 +322,334 @@ body {
 }
 
 .brand-mark {
-  width: 14px;
-  height: 14px;
-  background: var(--orange);
-  box-shadow: 0 0 12px var(--orange);
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--orange), var(--lime));
+  box-shadow: 0 0 16px var(--orange);
   display: inline-block;
+  animation: pulse 2.8s infinite;
 }
 
 .brand-sub {
-  color: #8E8B84;
+  color: var(--ink-muted);
   padding-left: 10px;
-  border-left: 1px solid #303038;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Morphic Sliding Nav Pill */
+.nav-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.nav-glider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--orange), #FF7A2F);
+  box-shadow: 0 4px 18px var(--orange-glow);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 0.42s var(--bounce),
+    width 0.38s var(--bounce),
+    opacity 0.2s ease;
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: #C7C3B9;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.24s ease, transform 0.18s var(--spring);
+}
+
+.tab-btn:hover {
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  color: #08090D;
 }
 
 .topbar-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-link {
   color: var(--lime);
   text-decoration: none;
-  padding: 5px 10px;
-  border: 1px solid rgba(231, 255, 122, 0.4);
-  transition: background 0.15s ease, color 0.15s ease;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 255, 102, 0.32);
+  background: rgba(217, 255, 102, 0.06);
+  transition: all 0.25s var(--spring);
 }
 
 .nav-link:hover {
   background: var(--lime);
   color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--lime-glow);
 }
 
 .env-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .env-pill {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  padding: 4px 8px;
-  border: 1px solid #333;
-  color: #ccc;
+  font-size: 10.5px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #CFCAC0;
+  transition: all 0.3s ease;
 }
 
 .env-pill.ok {
-  border-color: var(--lime);
+  border-color: rgba(217, 255, 102, 0.45);
+  background: rgba(217, 255, 102, 0.08);
   color: var(--lime);
 }
 
 .env-pill.warn {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: rgba(255, 90, 31, 0.5);
+  background: rgba(255, 90, 31, 0.1);
+  color: var(--orange-bright);
+}
+
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--lime);
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: all 0.22s var(--spring);
+}
+
+.btn-logout:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-1px);
 }
 
 .container {
   position: relative;
   z-index: 1;
-  max-width: 1220px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 24px 72px;
+  padding: 30px 24px 80px;
 }
 
-.hero {
+.hidden {
+  display: none !important;
+}
+
+/* Login View */
+.login-shell {
+  padding: 28px 0;
+}
+
+.login-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .login-grid { grid-template-columns: 1fr; }
+}
+
+.login-hero {
   background:
-    radial-gradient(circle at 88% 14%, rgba(255, 90, 31, 0.22), transparent 38%),
-    radial-gradient(circle at 10% 90%, rgba(231, 255, 122, 0.08), transparent 36%),
-    var(--black);
+    radial-gradient(circle at 88% 14%, rgba(255, 90, 31, 0.22), transparent 44%),
+    radial-gradient(circle at 12% 92%, rgba(92, 225, 230, 0.1), transparent 40%),
+    var(--bg-elevated);
+  color: var(--cream);
+  padding: 36px;
+}
+
+.login-hero h1 {
+  font-size: clamp(32px, 4.2vw, 50px);
+  margin: 0 0 14px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.cred-box {
+  margin-top: 24px;
+  background: rgba(10, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cred-head {
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cred-chip {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 11px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  animation: cardReveal 0.48s var(--spring) calc(var(--stagger, 0) * 70ms) both;
+  transition: transform 0.24s var(--bounce), border-color 0.22s ease, background 0.22s ease, box-shadow 0.24s ease;
+}
+
+.cred-chip:hover {
+  border-color: var(--lime);
+  background: rgba(217, 255, 102, 0.08);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.cred-chip:active {
+  transform: scale(0.98);
+}
+
+.login-card {
+  background: var(--bg-elevated);
   color: var(--cream);
   padding: 34px;
-  border: 1px solid var(--border);
-  box-shadow: 8px 8px 0 var(--orange);
-  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+}
+
+.login-card h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.field-group,
+.field-group-light {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group span,
+.field-group-light span {
+  color: var(--ink-muted);
+}
+
+.field-group input,
+.field-group-light input,
+.field-group-light select {
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--bg-inset);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.field-group input:focus,
+.field-group-light input:focus,
+.field-group-light select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.2);
+  background: #141722;
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Checker Hero */
+.hero {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(255, 90, 31, 0.2), transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(217, 255, 102, 0.08), transparent 40%),
+    var(--bg-elevated);
+  color: var(--cream);
+  padding: 34px;
+  margin-bottom: 28px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
   gap: 24px;
   align-items: start;
   margin-bottom: 24px;
 }
 
 @media (max-width: 920px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
+  .hero-grid { grid-template-columns: 1fr; }
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--lime);
-  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(217, 255, 102, 0.08);
+  border: 1px solid rgba(217, 255, 102, 0.24);
+  margin-bottom: 14px;
 }
 
 .pulse-dot {
@@ -191,25 +660,23 @@ body {
   animation: pulse 2s infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
-}
-
 .hero h1 {
   margin: 0 0 12px;
   font-size: clamp(34px, 4.8vw, 54px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
 }
 
 .accent-orange {
-  color: var(--orange);
+  background: linear-gradient(120deg, var(--orange), #FF9B42);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .subtitle {
   margin: 0 0 18px;
-  color: #D2CDC4;
+  color: #C7C3B9;
   max-width: 680px;
   font-size: 15.5px;
 }
@@ -222,40 +689,43 @@ body {
 }
 
 .preset-title {
-  color: #8E8B84;
+  color: var(--ink-muted);
 }
 
 .preset-chip {
-  background: #1B1B21;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--cream);
-  border: 1px solid #353540;
-  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 99px;
+  padding: 6px 12px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  animation: cardReveal 0.45s var(--spring) calc(var(--stagger, 0) * 65ms) both;
+  transition: transform 0.24s var(--bounce), border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
 }
 
 .preset-chip:hover {
   border-color: var(--lime);
   color: var(--lime);
+  background: rgba(217, 255, 102, 0.08);
+  transform: translateY(-2px);
 }
 
 .telemetry-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid #2A2A32;
-  padding: 16px;
+  background: rgba(12, 13, 19, 0.72);
+  padding: 18px;
 }
 
 .telemetry-kicker {
-  color: #9A968E;
-  margin-bottom: 10px;
+  color: var(--cyan);
+  margin-bottom: 12px;
 }
 
 .taxonomy-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .tax-row {
@@ -265,12 +735,26 @@ body {
   gap: 10px;
   font-size: 12.5px;
   color: #D5D0C7;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tax-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .claim-box {
-  background: #111115;
-  border: 1px solid #2D2D36;
-  padding: 16px;
+  background: rgba(11, 12, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.claim-box:focus-within {
+  border-color: rgba(255, 90, 31, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.14);
 }
 
 .claim-box-head {
@@ -278,23 +762,26 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  color: #9A968E;
+  color: var(--ink-muted);
 }
 
 .claim-box textarea {
   width: 100%;
-  background: #18181E;
+  background: rgba(20, 22, 31, 0.9);
   color: var(--cream);
-  border: 1px solid #383844;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
   padding: 14px 16px;
   font-family: inherit;
   font-size: 15px;
   resize: vertical;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .claim-box textarea:focus {
-  outline: 2px solid var(--orange);
+  outline: none;
   border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18);
 }
 
 .claim-actions {
@@ -306,7 +793,8 @@ body {
   gap: 12px;
 }
 
-.controls-left, .controls-right {
+.controls-left,
+.controls-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -321,75 +809,12 @@ body {
 }
 
 .inline-field select {
-  background: #18181E;
+  background: #171923;
   color: var(--cream);
-  border: 1px solid #3A3A46;
-  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 7px;
+  padding: 6px 9px;
   font-family: "IBM Plex Mono", monospace;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 10px 16px;
-  border: 1px solid var(--cream);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.btn-primary {
-  background: var(--orange);
-  color: var(--black);
-  border-color: var(--orange);
-  box-shadow: 0 0 18px var(--orange-glow);
-}
-
-.btn-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--black);
-}
-
-.btn-secondary {
-  background: var(--lime);
-  color: var(--black);
-  border-color: var(--lime);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--cream);
-  border-color: #444;
-}
-
-.btn-dark-outline {
-  background: var(--cream-soft);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  padding: 7px 12px;
-}
-
-.btn-pdf {
-  background: var(--orange);
-  color: var(--black);
-  border: 1px solid var(--border);
-  padding: 7px 14px;
 }
 
 .inline-check {
@@ -406,42 +831,161 @@ body {
   height: 14px;
 }
 
-.pdf-ready-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+/* Pro Kinetic Buttons with Sheen + Click Ripple */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: var(--black);
-  color: var(--lime);
-  border: 1px solid var(--border);
-  padding: 12px 16px;
-  margin-bottom: 18px;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 17px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--bounce),
+    box-shadow 0.26s var(--spring),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    opacity 0.18s ease;
 }
 
-.pdf-ready-bar a {
-  text-decoration: none;
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -110%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s var(--spring);
+  pointer-events: none;
+}
+
+.btn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.btn-ripple {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: rippleExpand 0.58s var(--spring) forwards;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), #FF7828);
+  color: #08090D;
+  border-color: var(--orange-bright);
+  animation: orbitGlow 3.2s ease-in-out infinite;
+}
+
+.btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #08090D;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--lime), #B7F040);
+  color: #08090D;
+  border-color: var(--lime);
+  box-shadow: 0 6px 18px var(--lime-glow);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--cream);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.btn-dark-outline {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 13px;
+}
+
+.btn-dark-outline:hover:not(:disabled) {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.btn-pdf {
+  background: linear-gradient(135deg, var(--orange), #FF7828);
+  color: #08090D;
+  border: 1px solid var(--orange-bright);
+  padding: 7px 14px;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #E23D3D, #B81F1F);
+  color: #FFFFFF;
+  border-color: #FF6B6B;
 }
 
 .banner {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--orange);
-  background: #23150E;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 90, 31, 0.55);
+  background: rgba(255, 90, 31, 0.14);
   color: #FFD5C4;
   font-size: 13px;
+  animation: panelExpand 0.28s var(--spring) both;
 }
 
-.hidden {
-  display: none !important;
-}
-
+/* 6-Step Forensic Pipeline Strip */
 .pipeline-strip {
-  background: var(--orange);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 90, 31, 0.14), rgba(18, 20, 29, 0.92) 48%, rgba(217, 255, 102, 0.08));
   padding: 24px;
-  border: 1px solid var(--border);
-  box-shadow: 6px 6px 0 var(--black);
-  margin-bottom: 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 90, 31, 0.35);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  margin-bottom: 28px;
+}
+
+.pipeline-strip.is-running::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 31, 0.12), rgba(217, 255, 102, 0.12), transparent);
+  animation: scanBeam 2.1s linear infinite;
+  pointer-events: none;
 }
 
 .section-head {
@@ -450,7 +994,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .pipeline-title {
@@ -462,94 +1006,129 @@ body {
 
 .progress-track {
   flex: 1;
-  max-width: 320px;
-  height: 7px;
-  background: rgba(11, 11, 13, 0.25);
-  border: 1px solid var(--black);
+  max-width: 340px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--lime);
-  transition: width 0.25s ease;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--orange), var(--lime), var(--cyan));
+  box-shadow: 0 0 12px var(--lime-glow);
+  transition: width 0.45s var(--spring);
+}
+
+.pipeline-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-pill {
+  background: rgba(9, 10, 15, 0.85);
+  color: var(--cream);
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .status-badge {
   background: var(--black);
   color: var(--lime);
-  padding: 4px 10px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(217, 255, 102, 0.35);
 }
 
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: 11px;
 }
 
-@media (max-width: 960px) {
-  .steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 1020px) {
+  .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .step-card {
-  background: var(--cream-soft);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  padding: 14px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: rgba(19, 21, 30, 0.86);
+  color: var(--cream);
+  padding: 15px;
+  border-radius: 12px;
+  animation: cardReveal 0.46s var(--spring) calc(var(--stagger, 0) * 60ms) both;
 }
 
 .step-card-dark {
-  background: var(--black);
-  color: var(--cream);
+  background: linear-gradient(155deg, rgba(255, 90, 31, 0.16), rgba(14, 15, 22, 0.94));
+  border-color: rgba(255, 90, 31, 0.32);
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
 }
 
 .step-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .step-card .step-num {
   color: var(--orange);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 90, 31, 0.12);
 }
 
 .step-card-dark .step-num {
   color: var(--lime);
+  background: rgba(217, 255, 102, 0.12);
 }
 
 .step-state {
   font-size: 10px;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .step-card h3 {
   margin: 0 0 6px;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .step-card p {
   margin: 0;
-  font-size: 12.5px;
-  opacity: 0.88;
+  font-size: 12.2px;
+  color: #B4B0A6;
 }
 
 .step-card.active {
-  box-shadow: 0 0 0 3px var(--lime), 4px 4px 0 var(--black);
-  transform: translateY(-3px);
+  border-color: var(--lime);
+  background: linear-gradient(115deg, rgba(22, 24, 34, 0.95) 25%, rgba(217, 255, 102, 0.15) 50%, rgba(22, 24, 34, 0.95) 75%);
+  background-size: 220% 100%;
+  animation: shimmerSweep 1.5s linear infinite;
+  box-shadow: 0 0 0 1px var(--lime), 0 12px 26px rgba(217, 255, 102, 0.18);
+  transform: translateY(-5px);
 }
 
 .step-card.active .step-state {
-  color: var(--orange);
+  color: var(--lime);
   opacity: 1;
 }
 
 .step-card.done {
-  box-shadow: inset 0 -4px 0 var(--green);
+  border-color: rgba(42, 209, 123, 0.55);
+  box-shadow: inset 0 -3px 0 var(--green), 0 10px 24px rgba(0, 0, 0, 0.32);
 }
 
 .step-card.done .step-state {
@@ -559,51 +1138,58 @@ body {
 
 .live-logs {
   margin-top: 14px;
-  background: var(--black);
-  color: #EAE4D9;
+  background: rgba(7, 8, 12, 0.92);
+  color: #DFDBD0;
   padding: 12px 14px;
+  border-radius: 10px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
-  max-height: 150px;
+  max-height: 155px;
   overflow-y: auto;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: panelExpand 0.3s var(--spring) both;
 }
 
+/* KPI Grid */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
 @media (max-width: 760px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .kpi-card {
-  background: var(--black);
-  color: var(--cream);
-  border: 1px solid var(--border);
-  padding: 16px 18px;
+  background: var(--bg-card);
+  padding: 18px 20px;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 90, 31, 0.6);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 90, 31, 0.14);
 }
 
 .kpi-label {
-  color: #9A968E;
-  margin-bottom: 6px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
 }
 
 .kpi-value {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   color: var(--lime);
+  letter-spacing: -0.02em;
 }
 
 .kpi-value.kpi-warn {
-  color: var(--orange);
+  color: var(--orange-bright);
 }
 
+/* Results Toolbar & Verdict Cards */
 .results-header {
   display: flex;
   flex-wrap: wrap;
@@ -625,7 +1211,8 @@ body {
   gap: 12px;
 }
 
-.verdict-filters, .export-actions {
+.verdict-filters,
+.export-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -635,41 +1222,75 @@ body {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 600;
-  padding: 6px 10px;
-  background: var(--cream-soft);
-  color: var(--ink);
-  border: 1px solid var(--border);
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
+  transition: all 0.24s var(--bounce);
+}
+
+.filter-btn:hover {
+  border-color: var(--lime);
+  transform: translateY(-2px);
 }
 
 .filter-btn.active {
-  background: var(--black);
+  background: var(--lime);
+  color: #08090D;
+  border-color: var(--lime);
+  box-shadow: 0 4px 14px var(--lime-glow);
+}
+
+.pdf-ready-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(217, 255, 102, 0.08);
   color: var(--lime);
+  border-radius: 12px;
+  border: 1px solid rgba(217, 255, 102, 0.35);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  animation: panelExpand 0.35s var(--spring) both;
+}
+
+.pdf-ready-bar a {
+  text-decoration: none;
 }
 
 .flag-tag {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   padding: 4px 9px;
-  border: 1px solid var(--border);
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  display: inline-block;
 }
 
-.flag-ORIGINAL { background: var(--black); color: var(--cream); }
-.flag-MATCHES { background: #D9F7E4; color: #0D572C; }
-.flag-ROUNDED { background: var(--lime); color: var(--black); }
-.flag-CHANGED { background: #FFE5BA; color: #6B3E00; }
-.flag-MISQUOTED { background: #FFD6D3; color: #82130C; }
-.flag-NO_SOURCE_FOUND { background: #E2DFD7; color: #333; }
+.flag-ORIGINAL { background: rgba(255, 255, 255, 0.09); color: var(--cream); }
+.flag-MATCHES { background: rgba(42, 209, 123, 0.18); color: #7CF5B2; border-color: rgba(42, 209, 123, 0.45); }
+.flag-ROUNDED { background: rgba(217, 255, 102, 0.2); color: var(--lime); border-color: rgba(217, 255, 102, 0.5); }
+.flag-CHANGED { background: rgba(255, 181, 71, 0.2); color: #FFD186; border-color: rgba(255, 181, 71, 0.48); }
+.flag-MISQUOTED { background: rgba(255, 77, 77, 0.2); color: #FF9999; border-color: rgba(255, 77, 77, 0.5); }
+.flag-NO_SOURCE_FOUND { background: rgba(158, 155, 147, 0.18); color: #D4D1C8; }
 
 .verdict-card {
-  background: var(--cream-soft);
-  border: 1px solid var(--border);
-  box-shadow: 5px 5px 0 var(--black);
-  padding: 24px;
+  background: var(--bg-elevated);
+  color: var(--cream);
+  padding: 26px;
   margin-bottom: 24px;
+  animation: cardReveal 0.52s var(--spring) both;
+}
+
+.verdict-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .verdict-top {
@@ -678,7 +1299,7 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  border-bottom: 1px solid #D9D2C5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 14px;
   margin-bottom: 16px;
 }
@@ -691,12 +1312,89 @@ body {
 }
 
 .verdict-summary {
-  margin: 0 0 14px;
-  color: var(--ink);
+  margin: 0 0 16px;
+  color: #D2CEC4;
   font-size: 15px;
 }
 
-/* Citation Flow Graph */
+.verdict-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.conf-ring-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conf-ring {
+  transform: rotate(-90deg);
+  width: 56px;
+  height: 56px;
+}
+
+.conf-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 5;
+}
+
+.conf-ring-fg {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s var(--spring);
+}
+
+.conf-ring-text {
+  position: absolute;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.compare-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 720px) {
+  .compare-split { grid-template-columns: 1fr; }
+}
+
+.compare-pane {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.25s var(--spring), border-color 0.25s ease;
+}
+
+.compare-pane:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.compare-pane.primary-pane {
+  background: rgba(217, 255, 102, 0.06);
+  border-color: rgba(217, 255, 102, 0.3);
+}
+
+.compare-pane p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--cream);
+}
+
 .flow-strip {
   display: flex;
   align-items: center;
@@ -704,21 +1402,30 @@ body {
   overflow-x: auto;
   padding: 12px;
   margin-bottom: 16px;
-  background: #EFE9DD;
-  border: 1px solid #CFC6B6;
+  border-radius: 10px;
+  background: rgba(10, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .flow-pill {
   flex: 0 0 auto;
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  padding: 8px 10px;
-  min-width: 150px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 9px 12px;
+  min-width: 154px;
+  animation: rowSlide 0.45s var(--spring) calc(var(--flow-idx, 0) * 70ms) both;
+  transition: transform 0.22s var(--bounce), border-color 0.22s ease;
+}
+
+.flow-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
 }
 
 .flow-pill.primary {
-  background: var(--black);
-  color: var(--cream);
+  background: rgba(217, 255, 102, 0.08);
+  border-color: rgba(217, 255, 102, 0.38);
 }
 
 .flow-arrow {
@@ -726,6 +1433,7 @@ body {
   font-weight: 700;
   color: var(--orange);
   flex: 0 0 auto;
+  animation: flowArrowPulse 1.9s ease-in-out infinite;
 }
 
 .diff-list {
@@ -733,13 +1441,13 @@ body {
   padding-left: 18px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12.5px;
-  color: #3B3833;
+  color: #C7C3B9;
 }
 
 .timeline {
   position: relative;
-  padding-left: 24px;
-  border-left: 2px solid var(--border);
+  padding-left: 26px;
+  border-left: 2px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -747,24 +1455,36 @@ body {
 
 .timeline-node {
   position: relative;
-  background: #FFFFFF;
-  border: 1px solid #C9C1B3;
-  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 15px 17px;
+  animation: cardReveal 0.45s var(--spring) calc(var(--stagger, 0) * 85ms) both;
+  transition: transform 0.28s var(--spring), border-color 0.24s ease, background 0.24s ease;
+}
+
+.timeline-node:hover {
+  transform: translateX(6px);
+  border-color: var(--orange);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .timeline-node::before {
   content: "";
   position: absolute;
-  left: -31px;
-  top: 18px;
+  left: -34px;
+  top: 19px;
   width: 12px;
   height: 12px;
+  border-radius: 50%;
   background: var(--orange);
-  border: 2px solid var(--black);
+  border: 2px solid var(--bg-obsidian);
+  box-shadow: 0 0 10px var(--orange-glow);
 }
 
 .timeline-node.primary::before {
   background: var(--lime);
+  box-shadow: 0 0 12px var(--lime-glow);
 }
 
 .node-meta {
@@ -777,24 +1497,28 @@ body {
 }
 
 .node-quote {
-  margin: 0 0 8px;
+  margin: 0 0 9px;
   padding: 10px 12px;
-  background: var(--cream);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.32);
   border-left: 3px solid var(--orange);
   font-size: 14px;
+  color: var(--cream);
 }
 
 .diff-added {
   background: var(--lime);
-  color: var(--black);
-  padding: 1px 3px;
+  color: #08090D;
+  padding: 1px 4px;
+  border-radius: 3px;
   font-weight: 600;
 }
 
 .diff-num {
-  background: #FFD6D3;
-  color: #82130C;
-  padding: 1px 3px;
+  background: rgba(255, 77, 77, 0.26);
+  color: #FFB2B2;
+  padding: 1px 4px;
+  border-radius: 3px;
   font-weight: 600;
 }
 
@@ -808,16 +1532,18 @@ body {
 }
 
 .node-footer a {
-  color: var(--ink);
+  color: var(--cyan);
   font-family: "IBM Plex Mono", monospace;
   word-break: break-all;
 }
 
 .dropped-box {
   margin-top: 18px;
-  padding: 12px 14px;
-  background: #FFF2F0;
-  border: 1px dashed #B94A48;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: rgba(255, 77, 77, 0.08);
+  border: 1px dashed rgba(255, 77, 77, 0.45);
+  color: #FFD1D1;
   font-size: 13px;
 }
 
@@ -826,265 +1552,980 @@ body {
   padding-left: 18px;
 }
 
-/* Execution Waterfall */
+/* Trace Panel & Animated Waterfall */
 .trace-panel {
-  background: var(--black);
+  background: var(--bg-elevated);
   color: var(--cream);
-  border: 1px solid var(--border);
   padding: 22px;
 }
 
 .waterfall-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .wf-row {
   display: grid;
-  grid-template-columns: 110px 210px 1fr 86px;
+  grid-template-columns: 112px 230px 1fr 86px;
   align-items: center;
   gap: 12px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
-  padding: 8px 10px;
-  background: var(--panel-dark);
-  border: 1px solid #262630;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  animation: rowSlide 0.36s var(--spring) calc(var(--row-idx, 0) * 45ms) both;
+}
+
+.wf-row-clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--spring);
+}
+
+.wf-row-clickable:hover,
+.wf-row-clickable.selected {
+  border-color: var(--orange);
+  background: rgba(255, 90, 31, 0.1);
+  transform: translateX(4px);
 }
 
 @media (max-width: 780px) {
-  .wf-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+  .wf-row { grid-template-columns: 1fr; gap: 6px; }
 }
 
 .wf-bar-wrap {
-  height: 12px;
-  background: #23232B;
-  position: relative;
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
 }
 
 .wf-bar {
   height: 100%;
+  width: 0%;
+  border-radius: 99px;
   background: var(--orange);
+  transition: width 0.85s var(--spring);
 }
 
-.wf-bar.kind-python {
-  background: var(--lime);
-}
+.wf-bar.kind-python,
+.wf-bar.kind-retriever { background: var(--lime); }
 
-.wf-bar.kind-model {
-  background: #6CD4FF;
-}
+.wf-bar.kind-model,
+.wf-bar.kind-agent,
+.wf-bar.kind-generation { background: var(--cyan); }
 
-.wf-bar.kind-pipeline {
-  background: #9B9890;
-}
+.wf-bar.kind-guardrail { background: var(--amber); }
+.wf-bar.kind-evaluator { background: var(--purple); }
+.wf-bar.kind-pipeline,
+.wf-bar.kind-chain { background: #9B9890; }
 
 .wf-ms {
   text-align: right;
   color: var(--lime);
 }
 
+.section-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.langfuse-link {
+  color: var(--lime);
+  text-decoration: none;
+  border-radius: 7px;
+  border: 1px solid rgba(217, 255, 102, 0.48);
+  background: rgba(217, 255, 102, 0.07);
+  padding: 4px 10px;
+  transition: all 0.24s var(--bounce);
+}
+
+.langfuse-link:hover {
+  background: var(--lime);
+  color: #08090D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--lime-glow);
+}
+
+.trace-io:not(.hidden) {
+  animation: panelExpand 0.28s var(--spring) both;
+}
+
+.trace-io {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #08090D;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #D9D6CE;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Dashboard, Traces, Admin Views */
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel-header h2 {
+  margin: 4px 0;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+.muted-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 20, 28, 0.9);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.16);
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.table-card,
+.card-box {
+  background: var(--bg-elevated);
+  color: var(--cream);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.data-table th {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.data-table tbody tr {
+  cursor: pointer;
+  animation: rowSlide 0.34s var(--spring) calc(var(--row-idx, 0) * 35ms) both;
+  transition: background 0.2s ease, transform 0.2s var(--spring);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 90, 31, 0.09);
+}
+
+.traces-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .traces-split { grid-template-columns: 1fr; }
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .admin-grid { grid-template-columns: 1fr; }
+}
+
+.admin-search-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-search-controls input,
+.admin-search-controls select {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--bg-inset);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.admin-user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.admin-user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--cream);
+  cursor: pointer;
+  animation: rowSlide 0.34s var(--spring) calc(var(--row-idx, 0) * 35ms) both;
+  transition: transform 0.22s var(--spring), border-color 0.22s ease, background 0.22s ease;
+}
+
+.admin-user-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-user-item.selected {
+  border: 1.5px solid var(--orange);
+  background: rgba(255, 90, 31, 0.12);
+}
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+
+.form-actions-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Toast Notifications */
+.toast-stack {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.toast {
+  background: rgba(14, 15, 22, 0.94);
+  backdrop-filter: blur(16px);
+  color: var(--cream);
+  border-radius: 10px;
+  border: 1px solid rgba(217, 255, 102, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 90, 31, 0.22);
+  padding: 12px 16px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  animation: viewEnter 0.34s var(--bounce) both;
+}
+
+.toast.toast-error {
+  border-color: rgba(255, 77, 77, 0.65);
+  color: #FFD6D3;
+}
+
+/* Flagship Conic Rim Glow & Micro-Motion Layer */
+@property --rim-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rimSpin {
+  from { --rim-angle: 0deg; }
+  to { --rim-angle: 360deg; }
+}
+
+@keyframes flashHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(217, 255, 102, 0.55); border-color: var(--lime); }
+  100% { box-shadow: 0 0 0 14px rgba(217, 255, 102, 0); }
+}
+
+.hero,
+.login-hero,
+.telemetry-card,
+.verdict-card {
+  background-clip: padding-box;
+}
+
+.hero::before,
+.login-hero::before,
+.telemetry-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--rim-angle),
+    transparent 0deg,
+    rgba(255, 90, 31, 0.55) 60deg,
+    rgba(217, 255, 102, 0.48) 120deg,
+    transparent 180deg,
+    rgba(92, 225, 230, 0.45) 260deg,
+    transparent 340deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: rimSpin 10s linear infinite;
+  z-index: 1;
+}
+
+.cred-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.cred-chip-accent {
+  border-color: rgba(255, 90, 31, 0.52);
+  background: linear-gradient(135deg, rgba(255, 90, 31, 0.16), rgba(217, 255, 102, 0.08));
+}
+
+.cred-chip-accent .mono-label {
+  color: var(--lime);
+}
+
+.verdict-card {
+  animation-delay: calc(var(--card-idx, 0) * 90ms);
+}
+
+.claim-box.flash-glow {
+  animation: flashHighlight 0.65s var(--spring);
+}
+
+.preset-chip.selected-chip {
+  border-color: var(--lime);
+  background: rgba(217, 255, 102, 0.16);
+  color: var(--lime);
+  box-shadow: 0 0 14px var(--lime-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-auroras" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark"></span>
         <span class="mono-label">REALITY CHECK ENGINE</span>
-        <span class="brand-sub mono-label">TINYFISH × PLAIN PYTHON × ADK</span>
+        <span class="brand-sub mono-label">TINYFISH × LANGFUSE × RBAC</span>
       </div>
+
+      <nav class="nav-tabs hidden" id="nav-tabs">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
+        <button type="button" class="tab-btn active" data-view="checker">Fact Checker</button>
+        <button type="button" class="tab-btn" data-view="dashboard">My Dashboard</button>
+        <button type="button" class="tab-btn" data-view="traces">Langfuse Traces</button>
+        <button type="button" class="tab-btn admin-only hidden" data-view="admin" id="tab-admin">Admin Console</button>
+      </nav>
+
       <div class="topbar-right">
-        <a href="./presentation.html" target="_blank" class="nav-link mono-label">SLIDE DECK ↗</a>
+        <a href="./presentation.html" target="_blank" class="nav-link mono-label">DECK ↗</a>
         <div class="env-pills" id="env-pills">
           <span class="env-pill" id="pill-tinyfish">TINYFISH: …</span>
-          <span class="env-pill" id="pill-gemini">ENGINE: …</span>
           <span class="env-pill" id="pill-langfuse">TRACE: …</span>
+        </div>
+        <div class="user-badge hidden" id="user-badge">
+          <span class="mono-label" id="logged-in-label">LOGGED IN AS —</span>
+          <button type="button" class="btn-logout mono-label" id="btn-logout">Sign Out</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow mono-label">
-            <span class="pulse-dot"></span>
-            03 · FORENSIC CLAIM-TO-SOURCE ENGINE
-          </div>
-          <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="login-shell">
+      <div class="login-grid">
+        <div class="login-hero">
+          <div class="eyebrow mono-label"><span class="pulse-dot"></span> SECURE ACCESS · USER &amp; ADMIN PORTAL</div>
+          <h1>Sign in to trace claims &amp; audit trails.</h1>
           <p class="subtitle">
-            Follow every repeating article back to the earliest primary record. Inspect exact word-level drift,
-            prune unverified links in deterministic Python, and flag what was rounded, changed, or misquoted.
+            Log in with a <strong>User account</strong> to run TinyFish fact checks, track every fact performed on your personal dashboard, and download signed PDF dossiers — or sign in as <strong>Admin</strong> to manage all users and inspect system-wide Langfuse traces.
           </p>
 
-          <div class="preset-row">
-            <span class="mono-label preset-title">QUICK TRY:</span>
-            <button type="button" class="preset-chip" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
-            <button type="button" class="preset-chip" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
-            <button type="button" class="preset-chip" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
-          </div>
-        </div>
-
-        <aside class="hero-telemetry">
-          <div class="telemetry-card">
-            <div class="mono-label telemetry-kicker">VERDICT TAXONOMY</div>
-            <div class="taxonomy-stack">
-              <div class="tax-row"><span class="flag-tag flag-ORIGINAL">ORIGINAL</span><span>Earliest primary record</span></div>
-              <div class="tax-row"><span class="flag-tag flag-MATCHES">MATCHES</span><span>Faithful wording preserved</span></div>
-              <div class="tax-row"><span class="flag-tag flag-ROUNDED">ROUNDED</span><span>Numbers smoothed / widened</span></div>
-              <div class="tax-row"><span class="flag-tag flag-CHANGED">CHANGED</span><span>Scope or phrasing altered</span></div>
-              <div class="tax-row"><span class="flag-tag flag-MISQUOTED">MISQUOTED</span><span>Reversed or unsupported</span></div>
+          <div class="cred-box">
+            <div class="mono-label cred-head">QUICK-FILL DEMO CREDENTIALS</div>
+            <div class="cred-grid">
+              <button type="button" class="cred-chip" style="--stagger:0" data-user="admin" data-pass="Admin@12345">
+                <span class="mono-label">ADMIN · FULL PRIVILEGES</span>
+                <strong>admin</strong> / Admin@12345
+              </button>
+              <button type="button" class="cred-chip cred-chip-accent" style="--stagger:1" data-user="Adityakumar" data-pass="user@123">
+                <span class="mono-label">ADITYA WIPRO</span>
+                <strong>Adityakumar</strong> / user@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:2" data-user="aditya" data-pass="Aditya@123">
+                <span class="mono-label">USER #1</span>
+                <strong>aditya</strong> / Aditya@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:3" data-user="priya" data-pass="Priya@123">
+                <span class="mono-label">USER #2</span>
+                <strong>priya</strong> / Priya@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:4" data-user="rohan" data-pass="Rohan@123">
+                <span class="mono-label">USER #3</span>
+                <strong>rohan</strong> / Rohan@123
+              </button>
             </div>
           </div>
-        </aside>
-      </div>
+        </div>
 
-      <div class="claim-box">
-        <div class="claim-box-head">
-          <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
-          <span class="mono-label char-count" id="char-count">0 chars</span>
-        </div>
-        <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
-        <div class="claim-actions">
-          <div class="controls-left">
-            <label class="mono-label inline-field">
-              MAX SOURCES
-              <select id="target-rows">
-                <option value="4">4</option>
-                <option value="6" selected>6</option>
-                <option value="8">8</option>
-                <option value="10">10</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
-            <label class="mono-label inline-check">
-              <input type="checkbox" id="chk-auto-pdf" checked />
-              AUTO-SAVE PDF
-            </label>
-          </div>
-          <div class="controls-right">
-            <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
-            <button type="button" class="btn btn-primary" id="btn-run">
-              <span class="btn-dot"></span>
-              Trace Claim (TinyFish)
-            </button>
-          </div>
-        </div>
-        <div id="config-banner" class="banner hidden"></div>
+        <form id="login-form" class="login-card">
+          <div class="mono-label" style="color: var(--orange); margin-bottom: 8px;">ACCOUNT SIGN IN</div>
+          <h2>Enter Credentials</h2>
+          <label class="field-group">
+            <span class="mono-label">USERNAME</span>
+            <input type="text" id="login-username" required placeholder="e.g. aditya or admin" />
+          </label>
+          <label class="field-group">
+            <span class="mono-label">PASSWORD</span>
+            <input type="password" id="login-password" required placeholder="Enter password" />
+          </label>
+          <div id="login-error" class="banner hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-login-submit">Sign In</button>
+        </form>
       </div>
     </section>
 
-    <section class="pipeline-strip">
-      <div class="section-head">
-        <div class="pipeline-title">
-          <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="progress-fill"></div>
+    <!-- VIEW 1: FACT CHECKER -->
+    <section id="view-checker" class="app-view hidden">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow mono-label">
+              <span class="pulse-dot"></span>
+              03 · FORENSIC CLAIM-TO-SOURCE ENGINE
+            </div>
+            <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+            <p class="subtitle">
+              Every fact check you run is saved to your personal dashboard and traced in the Langfuse span explorer,
+              with one-click signed PDF generation.
+            </p>
+
+            <div class="preset-row">
+              <span class="mono-label preset-title">QUICK TRY:</span>
+              <button type="button" class="preset-chip" style="--stagger:0" data-claim="Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.">Odisha 1936 Statehood</button>
+              <button type="button" class="preset-chip" style="--stagger:1" data-claim="brahmapur is just renamed from berhampur">Brahmapur / Berhampur</button>
+              <button type="button" class="preset-chip" style="--stagger:2" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
+              <button type="button" class="preset-chip" style="--stagger:3" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
+              <button type="button" class="preset-chip" style="--stagger:4" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry">
+            <div class="telemetry-card">
+              <div class="mono-label telemetry-kicker">SESSION ATTRIBUTION</div>
+              <div class="taxonomy-stack">
+                <div class="tax-row"><span class="mono-label">ANALYST</span><strong id="hero-analyst-name">—</strong></div>
+                <div class="tax-row"><span class="mono-label">LOGGED IN AS</span><strong id="hero-analyst-user">—</strong></div>
+                <div class="tax-row"><span class="mono-label">FACTS RUN</span><strong id="hero-analyst-count">0</strong></div>
+                <div class="tax-row"><span class="flag-tag flag-ROUNDED">AUTO-SAVED</span><span>Synced to Dashboard &amp; Traces</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="claim-box">
+          <div class="claim-box-head">
+            <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
+            <span class="mono-label char-count" id="char-count">0 chars</span>
+          </div>
+          <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
+          <div class="claim-actions">
+            <div class="controls-left">
+              <label class="mono-label inline-field">
+                MAX SOURCES
+                <select id="target-rows">
+                  <option value="4">4</option>
+                  <option value="6" selected>6</option>
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
+              <label class="mono-label inline-check">
+                <input type="checkbox" id="chk-auto-pdf" checked />
+                AUTO-SAVE PDF
+              </label>
+            </div>
+            <div class="controls-right">
+              <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
+              <button type="button" class="btn btn-primary" id="btn-run">
+                <span class="btn-dot"></span>
+                Trace Claim (TinyFish)
+              </button>
+            </div>
+          </div>
+          <div id="config-banner" class="banner hidden"></div>
+        </div>
+      </section>
+
+      <section class="pipeline-strip">
+        <div class="section-head">
+          <div class="pipeline-title">
+            <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="pipeline-right">
+            <span class="mono-label timer-pill" id="run-timer">0.00s</span>
+            <span class="mono-label status-badge" id="run-status">IDLE</span>
           </div>
         </div>
-        <span class="mono-label status-badge" id="run-status">IDLE</span>
-      </div>
 
-      <div class="steps-grid" id="steps-grid">
-        <article class="step-card" data-step="01 Split">
-          <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Split</h3>
-          <p>Breaks pasted claim into atomic checkable statements.</p>
-        </article>
-        <article class="step-card" data-step="02 Ledger">
-          <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Ledger</h3>
-          <p>TinyFish Search + Fetch gathers repeating coverage.</p>
-        </article>
-        <article class="step-card" data-step="03 Trace">
-          <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Trace</h3>
-          <p>Finds earliest primary announcement, repo, or report.</p>
-        </article>
-        <article class="step-card" data-step="04 Verify">
-          <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Verify</h3>
-          <p>Plain Python verifies live links, exact quotes, &amp; dates.</p>
-        </article>
-        <article class="step-card" data-step="05 Verdict">
-          <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Verdict</h3>
-          <p>Rules matches, rounded, changed, misquoted, or none.</p>
-        </article>
-        <article class="step-card step-card-dark" data-step="06 Show">
-          <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Show</h3>
-          <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
-        </article>
-      </div>
+        <div class="steps-grid" id="steps-grid">
+          <article class="step-card" style="--stagger:0" data-step="01 Split">
+            <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Split</h3>
+            <p>Breaks pasted claim into atomic checkable statements.</p>
+          </article>
+          <article class="step-card" style="--stagger:1" data-step="02 Ledger">
+            <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Ledger</h3>
+            <p>TinyFish Search + Fetch gathers repeating coverage.</p>
+          </article>
+          <article class="step-card" style="--stagger:2" data-step="03 Trace">
+            <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Trace</h3>
+            <p>Finds earliest primary announcement, repo, or report.</p>
+          </article>
+          <article class="step-card" style="--stagger:3" data-step="04 Verify">
+            <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Verify</h3>
+            <p>Plain Python checks live links, exact quotes, &amp; dates.</p>
+          </article>
+          <article class="step-card" style="--stagger:4" data-step="05 Verdict">
+            <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Verdict</h3>
+            <p>Rules matches, rounded, changed, misquoted, or none.</p>
+          </article>
+          <article class="step-card step-card-dark" style="--stagger:5" data-step="06 Show">
+            <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Show</h3>
+            <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
+          </article>
+        </div>
 
-      <div id="live-logs" class="live-logs hidden"></div>
+        <div id="live-logs" class="live-logs hidden"></div>
+      </section>
+
+      <section id="results-section" class="results-section hidden">
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">STATEMENTS</div>
+            <div class="kpi-value" id="kpi-statements">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">VERIFIED HOPS</div>
+            <div class="kpi-value" id="kpi-kept">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">DROPPED FAILURES</div>
+            <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">PIPELINE LATENCY</div>
+            <div class="kpi-value" id="kpi-latency">0 ms</div>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <div>
+            <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
+            <h2 id="results-title">Statement Rulings</h2>
+          </div>
+          <div class="results-toolbar">
+            <div class="verdict-filters" id="verdict-filters">
+              <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+              <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
+              <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
+              <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
+              <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
+              <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
+              <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
+              <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
+          <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
+          <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+        </div>
+
+        <div id="verdicts-container" class="verdicts-container"></div>
+
+        <section class="trace-panel">
+          <div class="section-head">
+            <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
+            <div class="section-head-actions">
+              <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+              <a id="langfuse-open-link" class="langfuse-link mono-label hidden" href="#" target="_blank" rel="noopener noreferrer">OPEN IN LANGFUSE ↗</a>
+            </div>
+          </div>
+          <div class="waterfall-list" id="waterfall-list"></div>
+          <pre id="checker-span-io" class="trace-io hidden"></pre>
+        </section>
+      </section>
     </section>
 
-    <section id="results-section" class="results-section hidden">
-      <div class="kpi-grid" id="kpi-grid">
+    <!-- VIEW 2: USER DASHBOARD -->
+    <section id="view-dashboard" class="app-view hidden">
+      <div class="panel-header">
+        <div>
+          <div class="mono-label" style="color: var(--orange)">USER DASHBOARD · PERSONAL FACT-CHECK ARCHIVE</div>
+          <h2 id="dash-heading">My Fact-Check Activity</h2>
+          <p class="muted-note" id="dash-identity-line">Signed in as —</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" id="btn-dash-pdf">Download Signed List PDF</button>
+          <button type="button" class="btn btn-dark-outline" id="btn-dash-refresh">Refresh</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="mono-label kpi-label">STATEMENTS</div>
-          <div class="kpi-value" id="kpi-statements">0</div>
+          <div class="mono-label kpi-label">TOTAL FACTS PERFORMED</div>
+          <div class="kpi-value" id="dash-total-facts">0</div>
         </div>
         <div class="kpi-card">
           <div class="mono-label kpi-label">VERIFIED HOPS</div>
-          <div class="kpi-value" id="kpi-kept">0</div>
+          <div class="kpi-value" id="dash-total-hops">0</div>
         </div>
         <div class="kpi-card">
           <div class="mono-label kpi-label">DROPPED FAILURES</div>
-          <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+          <div class="kpi-value kpi-warn" id="dash-total-dropped">0</div>
         </div>
         <div class="kpi-card">
-          <div class="mono-label kpi-label">PIPELINE LATENCY</div>
-          <div class="kpi-value" id="kpi-latency">0 ms</div>
+          <div class="mono-label kpi-label">AVG LATENCY</div>
+          <div class="kpi-value" id="dash-avg-latency">0 ms</div>
         </div>
       </div>
 
-      <div class="results-header">
+      <div class="filter-bar">
+        <input type="text" id="dash-search" placeholder="Filter your performed claims..." />
+        <select id="dash-verdict-filter">
+          <option value="">All Verdicts</option>
+          <option value="MATCHES">MATCHES</option>
+          <option value="ROUNDED">ROUNDED</option>
+          <option value="CHANGED">CHANGED</option>
+          <option value="MISQUOTED">MISQUOTED</option>
+          <option value="NO_SOURCE_FOUND">NO_SOURCE_FOUND</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>CLAIM</th>
+              <th>VERDICT</th>
+              <th>MODE</th>
+              <th>HOPS / DROPPED</th>
+              <th>LATENCY</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LANGFUSE & OBSERVABILITY TRACE EXPLORER -->
+    <section id="view-traces" class="app-view hidden">
+      <div class="panel-header">
         <div>
-          <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
-          <h2 id="results-title">Statement Rulings</h2>
+          <div class="mono-label" style="color: var(--orange)">LANGFUSE-STYLE OBSERVABILITY · SPANS &amp; TELEMETRY</div>
+          <h2>Trace Explorer</h2>
+          <p class="muted-note" id="lf-status-line">Inspect model, TinyFish tool, and Python verification spans across runs.</p>
         </div>
-        <div class="results-toolbar">
-          <div class="verdict-filters" id="verdict-filters">
-            <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
-            <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
-            <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
-            <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
-            <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
-            <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
-          </div>
-          <div class="export-actions">
-            <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
-            <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
-            <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
-          </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-dark-outline" id="btn-traces-refresh">Refresh Traces</button>
         </div>
       </div>
 
-      <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
-        <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
-        <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">TOTAL TRACES</div>
+          <div class="kpi-value" id="tr-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">TOTAL SPANS</div>
+          <div class="kpi-value" id="tr-spans">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">ERROR SPANS</div>
+          <div class="kpi-value kpi-warn" id="tr-errors">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">AVG TRACE LATENCY</div>
+          <div class="kpi-value" id="tr-avg-ms">0 ms</div>
+        </div>
       </div>
 
-      <div id="verdicts-container" class="verdicts-container"></div>
-
-      <section class="trace-panel">
-        <div class="section-head">
-          <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
-          <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+      <div class="traces-split">
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>RUN ID</th>
+                <th>USER</th>
+                <th>CLAIM</th>
+                <th>VERDICT</th>
+                <th>LATENCY</th>
+              </tr>
+            </thead>
+            <tbody id="traces-tbody"></tbody>
+          </table>
         </div>
-        <div class="waterfall-list" id="waterfall-list"></div>
-      </section>
+
+        <div class="trace-panel" id="trace-inspector">
+          <div class="section-head">
+            <span class="mono-label">SPAN WATERFALL INSPECTOR</span>
+            <div class="section-head-actions">
+              <span class="mono-label" id="trace-inspector-id">SELECT A TRACE</span>
+              <a id="trace-inspector-link" class="langfuse-link mono-label hidden" href="#" target="_blank" rel="noopener noreferrer">OPEN IN LANGFUSE ↗</a>
+            </div>
+          </div>
+          <div class="waterfall-list" id="trace-inspector-waterfall"></div>
+          <pre id="trace-span-io" class="trace-io hidden"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN CONSOLE -->
+    <section id="view-admin" class="app-view hidden">
+      <div class="panel-header">
+        <div>
+          <div class="mono-label" style="color: var(--orange)">ADMINISTRATOR CONSOLE · RBAC USER MANAGEMENT</div>
+          <h2>Manage Users &amp; Audit Activity</h2>
+          <p class="muted-note">Search or pick any user from the dropdown, click to view/edit/delete details, or create new accounts.</p>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Left column: Search, Dropdown, User List & Create Form -->
+        <div class="admin-col">
+          <div class="card-box">
+            <div class="mono-label" style="margin-bottom: 10px;">SEARCH &amp; SELECT USER</div>
+            <div class="admin-search-controls">
+              <input type="text" id="admin-search-input" placeholder="Search username, full name, or email..." />
+              <select id="admin-user-dropdown">
+                <option value="">-- Jump to user via dropdown --</option>
+              </select>
+            </div>
+            <div id="admin-user-list" class="admin-user-list"></div>
+          </div>
+
+          <form id="admin-create-form" class="card-box">
+            <div class="mono-label" style="color: var(--orange); margin-bottom: 10px;">+ CREATE NEW USER</div>
+            <div class="form-grid-2">
+              <label class="field-group-light">
+                <span class="mono-label">USERNAME</span>
+                <input type="text" id="new-username" required placeholder="e.g. meera" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">FULL NAME</span>
+                <input type="text" id="new-fullname" required placeholder="e.g. Meera Nair" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">EMAIL</span>
+                <input type="text" id="new-email" required placeholder="adityawipro.com or user@domain.com" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PASSWORD</span>
+                <input type="password" id="new-password" required placeholder="Min 4 chars" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">ROLE</span>
+                <select id="new-role">
+                  <option value="user" selected>user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PDF SIGNATURE</span>
+                <input type="text" id="new-signature" placeholder="Optional (defaults to name)" />
+              </label>
+            </div>
+            <div id="admin-create-msg" class="mono-label" style="margin: 8px 0;"></div>
+            <button type="submit" class="btn btn-primary">Create User</button>
+          </form>
+        </div>
+
+        <!-- Right column: Selected User Details + Edit/Delete + Checks -->
+        <div class="admin-col">
+          <div id="admin-detail-empty" class="card-box">
+            <div class="mono-label">SELECT A USER FROM THE SEARCH LIST OR DROPDOWN TO VIEW, EDIT, OR DELETE.</div>
+          </div>
+
+          <div id="admin-detail-panel" class="card-box hidden">
+            <div class="detail-top">
+              <div>
+                <div class="mono-label" style="color: var(--orange)">USER RECORD #<span id="edit-user-id"></span></div>
+                <h3 id="edit-user-title" style="margin: 4px 0;">—</h3>
+              </div>
+              <span class="flag-tag flag-ROUNDED" id="edit-user-checks-badge">0 FACTS</span>
+            </div>
+
+            <form id="admin-edit-form" class="form-grid-2">
+              <label class="field-group-light">
+                <span class="mono-label">FULL NAME</span>
+                <input type="text" id="edit-fullname" required />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">EMAIL</span>
+                <input type="text" id="edit-email" required />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">ROLE</span>
+                <select id="edit-role">
+                  <option value="user">user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">STATUS</span>
+                <select id="edit-active">
+                  <option value="true">Active</option>
+                  <option value="false">Disabled</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PDF SIGNATURE TEXT</span>
+                <input type="text" id="edit-signature" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">RESET PASSWORD (OPTIONAL)</span>
+                <input type="password" id="edit-password" placeholder="Leave blank to keep" />
+              </label>
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-danger" id="btn-admin-delete">Delete User</button>
+              </div>
+            </form>
+            <div id="admin-edit-msg" class="mono-label" style="margin-top: 8px;"></div>
+
+            <div style="margin-top: 20px;">
+              <div class="mono-label" style="margin-bottom: 8px;">USER'S PERFORMED FACT CHECKS</div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>CLAIM</th>
+                      <th>VERDICT</th>
+                      <th>LATENCY</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-user-checks-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1096,7 +2537,22 @@ body {
     : "";
 
 const PIPELINE_ORDER = ["01 Split", "02 Ledger", "03 Trace", "04 Verify", "05 Verdict", "06 Show"];
+const TOKEN_KEY = "rce_access_token";
 
+// Navigation & Auth DOM
+const navTabs = document.getElementById("nav-tabs");
+const tabAdmin = document.getElementById("tab-admin");
+const userBadge = document.getElementById("user-badge");
+const loggedInLabel = document.getElementById("logged-in-label");
+const btnLogout = document.getElementById("btn-logout");
+
+const viewLogin = document.getElementById("view-login");
+const loginForm = document.getElementById("login-form");
+const loginUsername = document.getElementById("login-username");
+const loginPassword = document.getElementById("login-password");
+const loginError = document.getElementById("login-error");
+
+// Fact Checker DOM
 const claimInput = document.getElementById("claim-input");
 const charCount = document.getElementById("char-count");
 const targetRowsSelect = document.getElementById("target-rows");
@@ -1111,6 +2567,8 @@ const resultsSection = document.getElementById("results-section");
 const verdictsContainer = document.getElementById("verdicts-container");
 const waterfallList = document.getElementById("waterfall-list");
 const langfuseBadge = document.getElementById("langfuse-badge");
+const langfuseOpenLink = document.getElementById("langfuse-open-link");
+const checkerSpanIo = document.getElementById("checker-span-io");
 const btnExportJson = document.getElementById("btn-export-json");
 const btnExportMd = document.getElementById("btn-export-md");
 const btnExportPdf = document.getElementById("btn-export-pdf");
@@ -1119,44 +2577,257 @@ const pdfReadyBar = document.getElementById("pdf-ready-bar");
 const pdfReadyText = document.getElementById("pdf-ready-text");
 const pdfDownloadLink = document.getElementById("pdf-download-link");
 
+// Dashboard DOM
+const dashHeading = document.getElementById("dash-heading");
+const dashIdentityLine = document.getElementById("dash-identity-line");
+const dashSearch = document.getElementById("dash-search");
+const dashVerdictFilter = document.getElementById("dash-verdict-filter");
+const dashTbody = document.getElementById("dash-tbody");
+const btnDashPdf = document.getElementById("btn-dash-pdf");
+const btnDashRefresh = document.getElementById("btn-dash-refresh");
+
+// Traces DOM
+const lfStatusLine = document.getElementById("lf-status-line");
+const tracesTbody = document.getElementById("traces-tbody");
+const traceInspectorId = document.getElementById("trace-inspector-id");
+const traceInspectorLink = document.getElementById("trace-inspector-link");
+const traceInspectorWaterfall = document.getElementById("trace-inspector-waterfall");
+const traceSpanIo = document.getElementById("trace-span-io");
+const btnTracesRefresh = document.getElementById("btn-traces-refresh");
+
+// Admin DOM
+const adminSearchInput = document.getElementById("admin-search-input");
+const adminUserDropdown = document.getElementById("admin-user-dropdown");
+const adminUserList = document.getElementById("admin-user-list");
+const adminCreateForm = document.getElementById("admin-create-form");
+const adminCreateMsg = document.getElementById("admin-create-msg");
+const adminDetailEmpty = document.getElementById("admin-detail-empty");
+const adminDetailPanel = document.getElementById("admin-detail-panel");
+const adminEditForm = document.getElementById("admin-edit-form");
+const adminEditMsg = document.getElementById("admin-edit-msg");
+const btnAdminDelete = document.getElementById("btn-admin-delete");
+const adminUserChecksTbody = document.getElementById("admin-user-checks-tbody");
+const runTimerEl = document.getElementById("run-timer");
+const toastStack = document.getElementById("toast-stack");
+
 let sampleClaim = "";
 let tinyfishReady = false;
 let currentReport = null;
 let currentPdfUrl = null;
 let currentPdfFilename = "reality-check.pdf";
 let activeFilter = "ALL";
+let currentUser = null;
+let selectedAdminUserId = null;
+let isTracingLive = false;
+let timerHandle = null;
 
-function updateCharCount() {
-  charCount.textContent = `${claimInput.value.length} chars`;
+const navGlider = document.getElementById("nav-glider");
+const pipelineStripEl = document.querySelector(".pipeline-strip");
+const scrollProgressEl = document.getElementById("scroll-progress");
+const topbarEl = document.querySelector(".topbar");
+
+function animateCounter(el, targetValue, suffix = "", duration = 680) {
+  if (!el) return;
+  const target = Math.max(0, Number(targetValue) || 0);
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    const current = Math.round(target * eased);
+    el.textContent = `${current}${suffix}`;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }
 
-async function loadHealth() {
-  try {
-    const res = await fetch(`${API_BASE}/api/health`);
-    const data = await res.json();
-    sampleClaim = data.sample_claim || "";
-    tinyfishReady = Boolean(data.tinyfish_configured);
-
-    setPill("pill-tinyfish", `TINYFISH: ${data.tinyfish_configured ? "READY" : "MISSING"}`, data.tinyfish_configured);
-    setPill(
-      "pill-gemini",
-      data.gemini_configured ? `ENGINE: ADK + TINYFISH` : "ENGINE: TINYFISH LIVE",
-      true
-    );
-    setPill("pill-langfuse", `TRACE: ${data.langfuse_configured ? "LANGFUSE" : "WATERFALL"}`, true);
-
-    if (!claimInput.value.trim() && sampleClaim) {
-      claimInput.value = sampleClaim;
-      updateCharCount();
-    }
-    if (!data.tinyfish_configured) {
-      showBanner("TINYFISH_API_KEY is missing in .env. Add it and restart the backend, or click 'Demo Mode'.");
-    } else {
-      hideBanner();
-    }
-  } catch (err) {
-    showBanner(`Failed to connect to backend (${API_BASE || window.location.origin}): ${err.message}`);
+function updateNavGlider() {
+  if (!navGlider || !navTabs || navTabs.classList.contains("hidden")) return;
+  const activeBtn = navTabs.querySelector(".tab-btn.active:not(.hidden)");
+  if (!activeBtn) {
+    navGlider.style.opacity = "0";
+    return;
   }
+  navGlider.style.opacity = "1";
+  navGlider.style.width = `${activeBtn.offsetWidth}px`;
+  navGlider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+}
+
+function initScrollProgress() {
+  const onScroll = () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    if (scrollProgressEl) scrollProgressEl.style.width = `${pct.toFixed(1)}%`;
+    if (topbarEl) topbarEl.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+function attachSpotlightAndTilt() {
+  const surfaceSel = ".kpi-card, .verdict-card, .step-card, .telemetry-card, .login-hero, .login-card, .hero, .card-box, .table-card, .trace-panel";
+  const tiltSel = ".kpi-card, .step-card, .telemetry-card";
+
+  document.addEventListener("pointermove", (e) => {
+    const surface = e.target.closest?.(surfaceSel);
+    if (!surface) return;
+    const rect = surface.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    surface.style.setProperty("--mx", `${x}px`);
+    surface.style.setProperty("--my", `${y}px`);
+
+    if (surface.matches(tiltSel) && rect.width > 0 && rect.height > 0) {
+      const rx = ((y / rect.height) - 0.5) * -5;
+      const ry = ((x / rect.width) - 0.5) * 6;
+      surface.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    }
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    const surface = e.target.closest?.(tiltSel);
+    if (surface && !surface.contains(e.relatedTarget)) {
+      surface.style.transform = "";
+    }
+  });
+}
+
+function attachButtonRipples() {
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest?.(".btn, .cred-chip, .preset-chip, .filter-btn");
+    if (!btn || btn.disabled) return;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "btn-ripple";
+    ripple.style.left = `${e.clientX - rect.left}px`;
+    ripple.style.top = `${e.clientY - rect.top}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+  });
+}
+
+function showToast(message, isError = false) {
+  if (!toastStack) return;
+  const el = document.createElement("div");
+  el.className = `toast ${isError ? "toast-error" : ""}`;
+  el.textContent = message;
+  toastStack.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(8px)";
+    el.style.transition = "all 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, 3400);
+}
+
+function startRunTimer() {
+  const startedAt = performance.now();
+  isTracingLive = true;
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = setInterval(() => {
+    if (runTimerEl) {
+      runTimerEl.textContent = `${((performance.now() - startedAt) / 1000).toFixed(2)}s`;
+    }
+  }, 50);
+}
+
+function stopRunTimer() {
+  isTracingLive = false;
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+}
+
+function initAmbientCanvas() {
+  const canvas = document.getElementById("ambient-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener("resize", resize);
+
+  const nodes = Array.from({ length: 34 }, (_, idx) => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: 1.5 + Math.random() * 2.2,
+    tint: idx % 3 === 0 ? "ember" : idx % 3 === 1 ? "lime" : "cyan",
+  }));
+
+  const pointer = { x: -9999, y: -9999 };
+  window.addEventListener("pointermove", (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  }, { passive: true });
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const speedMult = isTracingLive ? 2.8 : 1.0;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx * speedMult;
+      a.y += a.vy * speedMult;
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+      const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+      if (pd < 180) {
+        ctx.strokeStyle = `rgba(217, 255, 102, ${((1 - pd / 180) * 0.28).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(pointer.x, pointer.y);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = isTracingLive
+        ? "rgba(255, 90, 31, 0.72)"
+        : a.tint === "ember"
+          ? "rgba(255, 90, 31, 0.42)"
+          : a.tint === "lime"
+            ? "rgba(217, 255, 102, 0.36)"
+            : "rgba(92, 225, 230, 0.34)";
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 165) {
+          const alpha = ((1 - dist / 165) * (isTracingLive ? 0.24 : 0.11)).toFixed(3);
+          ctx.strokeStyle = isTracingLive ? `rgba(255, 90, 31, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function authHeaders(extra = {}) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  return token ? { ...extra, Authorization: `Bearer ${token}` } : extra;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 function setPill(id, text, ok) {
@@ -1174,6 +2845,111 @@ function showBanner(msg) {
 function hideBanner() {
   configBanner.classList.add("hidden");
 }
+
+function updateCharCount() {
+  charCount.textContent = `${claimInput.value.length} chars`;
+}
+
+function switchView(viewName) {
+  document.querySelectorAll(".app-view").forEach((v) => v.classList.add("hidden"));
+  document.getElementById(`view-${viewName}`)?.classList.remove("hidden");
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === viewName);
+  });
+
+  if (viewName === "dashboard") loadDashboard();
+  if (viewName === "traces") loadTraces();
+  if (viewName === "admin") loadAdminUsers();
+  requestAnimationFrame(updateNavGlider);
+}
+
+function applyAuthUI(user, totalChecks = 0) {
+  currentUser = user;
+  if (!user) {
+    viewLogin.classList.remove("hidden");
+    navTabs.classList.add("hidden");
+    userBadge.classList.add("hidden");
+    document.querySelectorAll(".app-view").forEach((v) => v.classList.add("hidden"));
+    return;
+  }
+
+  viewLogin.classList.add("hidden");
+  navTabs.classList.remove("hidden");
+  userBadge.classList.remove("hidden");
+  loggedInLabel.textContent = `LOGGED IN AS ${user.username.toUpperCase()} (${user.role.toUpperCase()})`;
+  tabAdmin.classList.toggle("hidden", user.role !== "admin");
+
+  document.getElementById("hero-analyst-name").textContent = user.full_name;
+  document.getElementById("hero-analyst-user").textContent = user.username;
+  animateCounter(document.getElementById("hero-analyst-count"), totalChecks);
+  switchView("checker");
+  requestAnimationFrame(updateNavGlider);
+}
+
+async function initSession() {
+  try {
+    const res = await fetch(`${API_BASE}/api/health`);
+    const data = await res.json();
+    sampleClaim = data.sample_claim || "";
+    tinyfishReady = Boolean(data.tinyfish_configured);
+    setPill("pill-tinyfish", `TINYFISH: ${data.tinyfish_configured ? "READY" : "MISSING"}`, data.tinyfish_configured);
+    setPill("pill-langfuse", `LANGFUSE: ${data.langfuse_configured ? "CONNECTED" : "LOCAL"}`, Boolean(data.langfuse_configured));
+
+    if (!claimInput.value.trim() && sampleClaim) {
+      claimInput.value = sampleClaim;
+      updateCharCount();
+    }
+  } catch (err) {
+    showBanner(`Backend unreachable: ${err.message}`);
+  }
+
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    applyAuthUI(null);
+    return;
+  }
+  try {
+    const meRes = await fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() });
+    if (!meRes.ok) {
+      localStorage.removeItem(TOKEN_KEY);
+      applyAuthUI(null);
+      return;
+    }
+    const meData = await meRes.json();
+    applyAuthUI(meData.user, meData.total_checks);
+  } catch {
+    applyAuthUI(null);
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  loginError.classList.add("hidden");
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: loginUsername.value.trim(),
+        password: loginPassword.value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || "Login failed");
+    }
+    localStorage.setItem(TOKEN_KEY, data.access_token);
+    const meRes = await fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() });
+    const meData = await meRes.json();
+    applyAuthUI(meData.user, meData.total_checks);
+    showToast(`Signed in as ${meData.user.username} (${meData.user.role})`);
+  } catch (err) {
+    loginError.textContent = err.message;
+    loginError.classList.remove("hidden");
+  }
+}
+
+// ── Pipeline & Timeline Rendering ───────────────────────────────────────────
 
 function resetPipelineUI() {
   document.querySelectorAll(".step-card").forEach((card) => {
@@ -1203,41 +2979,22 @@ function setStepState(stepName, state) {
     if (st) st.textContent = state === "active" ? "RUN…" : "DONE";
   }
   const doneCount = document.querySelectorAll(".step-card.done").length;
-  const pct = Math.round((doneCount / PIPELINE_ORDER.length) * 100);
-  progressFill.style.width = `${pct}%`;
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+  progressFill.style.width = `${Math.round((doneCount / PIPELINE_ORDER.length) * 100)}%`;
 }
 
 function highlightWordDrift(primaryText, candidateText, isPrimary) {
-  if (isPrimary || !primaryText) {
-    return escapeHtml(candidateText);
-  }
+  if (isPrimary || !primaryText) return escapeHtml(candidateText);
   const primaryTokens = new Set(
-    primaryText
-      .toLowerCase()
-      .replace(/[^\w.%-]+/g, " ")
-      .split(/\s+/)
-      .filter(Boolean)
+    primaryText.toLowerCase().replace(/[^\w.%-]+/g, " ").split(/\s+/).filter(Boolean)
   );
   return candidateText
     .split(/(\s+)/)
     .map((tok) => {
       if (/^\s+$/.test(tok)) return tok;
       const clean = tok.toLowerCase().replace(/^[^\w.%-]+|[^\w.%-]+$/g, "");
-      if (!clean || primaryTokens.has(clean)) {
-        return escapeHtml(tok);
-      }
-      if (/\d/.test(clean)) {
-        return `<span class="diff-num" title="Number differs from primary source">${escapeHtml(tok)}</span>`;
-      }
-      return `<span class="diff-added" title="Wording introduced after primary source">${escapeHtml(tok)}</span>`;
+      if (!clean || primaryTokens.has(clean)) return escapeHtml(tok);
+      if (/\d/.test(clean)) return `<span class="diff-num">${escapeHtml(tok)}</span>`;
+      return `<span class="diff-added">${escapeHtml(tok)}</span>`;
     })
     .join("");
 }
@@ -1251,10 +3008,10 @@ function renderKPIs(report) {
     ? pipelineSpan.duration_ms
     : (report.trace_events || []).reduce((acc, s) => acc + (s.duration_ms || 0), 0);
 
-  document.getElementById("kpi-statements").textContent = String((report.statements || []).length);
-  document.getElementById("kpi-kept").textContent = String(keptCount);
-  document.getElementById("kpi-dropped").textContent = String(droppedCount);
-  document.getElementById("kpi-latency").textContent = `${Math.round(totalMs)} ms`;
+  animateCounter(document.getElementById("kpi-statements"), (report.statements || []).length);
+  animateCounter(document.getElementById("kpi-kept"), keptCount);
+  animateCounter(document.getElementById("kpi-dropped"), droppedCount);
+  animateCounter(document.getElementById("kpi-latency"), Math.round(totalMs), " ms");
 }
 
 function renderVerdicts(report) {
@@ -1264,13 +3021,14 @@ function renderVerdicts(report) {
   );
 
   if (!verdicts.length) {
-    verdictsContainer.innerHTML = `<div class="verdict-card"><div class="mono-label">No statements match filter "${escapeHtml(activeFilter)}".</div></div>`;
+    verdictsContainer.innerHTML = `<div class="verdict-card"><div class="mono-label">No statements match "${escapeHtml(activeFilter)}".</div></div>`;
     return;
   }
 
-  verdicts.forEach((v) => {
+  verdicts.forEach((v, cardIdx) => {
     const card = document.createElement("article");
     card.className = "verdict-card";
+    card.style.setProperty("--card-idx", String(cardIdx));
 
     const steps = v.timeline_steps || [];
     const primaryStep = steps.find((s) => s.role === "primary_source") || steps[0];
@@ -1279,7 +3037,7 @@ function renderVerdicts(report) {
     const flowHtml = steps
       .map((s, idx) => {
         const pill = `
-          <div class="flow-pill ${s.role === "primary_source" ? "primary" : ""}">
+          <div class="flow-pill ${s.role === "primary_source" ? "primary" : ""}" style="--flow-idx: ${idx}">
             <div class="mono-label">${s.role === "primary_source" ? "PRIMARY" : `HOP #${s.order}`}</div>
             <div><strong>${escapeHtml(s.publisher)}</strong></div>
             <div class="mono-label">${escapeHtml(s.published_date || "undated")} · ${escapeHtml(s.shift_flag)}</div>
@@ -1292,11 +3050,11 @@ function renderVerdicts(report) {
     const diffItems = (v.diff_notes || []).map((d) => `<li>${escapeHtml(d)}</li>`).join("");
 
     const timelineHtml = steps
-      .map((step) => {
+      .map((step, sIdx) => {
         const isPrimary = step.role === "primary_source";
         const highlighted = highlightWordDrift(primaryQuote, step.exact_wording, isPrimary);
         return `
-          <div class="timeline-node ${isPrimary ? "primary" : ""}">
+          <div class="timeline-node ${isPrimary ? "primary" : ""}" style="--stagger: ${sIdx}">
             <div class="node-meta">
               <div>
                 <span class="mono-label">${isPrimary ? "PRIMARY SOURCE" : `STEP #${step.order}`}</span>
@@ -1314,6 +3072,24 @@ function renderVerdicts(report) {
         `;
       })
       .join("");
+
+    const confPct = Math.round((v.confidence ?? 0.85) * 100);
+    const circ = 138.23;
+    const dashOffset = (circ * (1 - confPct / 100)).toFixed(2);
+    const compareHtml = primaryStep
+      ? `
+        <div class="compare-split">
+          <div class="compare-pane primary-pane">
+            <div class="mono-label" style="color: var(--lime)">EARLIEST PRIMARY RECORD (${escapeHtml(primaryStep.publisher)})</div>
+            <p>“${escapeHtml(primaryStep.exact_wording)}”</p>
+          </div>
+          <div class="compare-pane">
+            <div class="mono-label" style="color: var(--orange)">TESTED CLAIM</div>
+            <p>“${escapeHtml(v.statement)}”</p>
+          </div>
+        </div>
+      `
+      : "";
 
     const droppedHtml = (v.dropped_failures || []).length
       ? `
@@ -1339,9 +3115,19 @@ function renderVerdicts(report) {
           <div class="mono-label">STATEMENT ${escapeHtml(v.statement_id)}</div>
           <div class="verdict-statement">${escapeHtml(v.statement)}</div>
         </div>
-        <span class="flag-tag flag-${escapeHtml(v.verdict)}">${escapeHtml(v.verdict.replaceAll("_", " "))}</span>
+        <div class="verdict-right">
+          <div class="conf-ring-wrap" title="Confidence ${confPct}%">
+            <svg class="conf-ring" viewBox="0 0 54 54">
+              <circle class="conf-ring-bg" cx="27" cy="27" r="22"></circle>
+              <circle class="conf-ring-fg" cx="27" cy="27" r="22" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" data-target-offset="${dashOffset}"></circle>
+            </svg>
+            <span class="conf-ring-text">${confPct}%</span>
+          </div>
+          <span class="flag-tag flag-${escapeHtml(v.verdict)}">${escapeHtml(v.verdict.replaceAll("_", " "))}</span>
+        </div>
       </div>
       <p class="verdict-summary">${escapeHtml(v.summary)}</p>
+      ${compareHtml}
       ${flowHtml ? `<div class="flow-strip">${flowHtml}</div>` : ""}
       ${diffItems ? `<ul class="diff-list">${diffItems}</ul>` : ""}
       <div class="timeline">${timelineHtml || "<div class='mono-label'>No verified timeline nodes.</div>"}</div>
@@ -1349,30 +3135,84 @@ function renderVerdicts(report) {
     `;
     verdictsContainer.appendChild(card);
   });
-}
 
-function renderWaterfall(report) {
-  waterfallList.innerHTML = "";
-  const spans = report.trace_events || [];
-  const maxMs = Math.max(...spans.map((s) => s.duration_ms || 1), 1);
-
-  spans.forEach((sp) => {
-    const pct = Math.max(4, Math.min(100, Math.round(((sp.duration_ms || 0) / maxMs) * 100)));
-    const row = document.createElement("div");
-    row.className = "wf-row";
-    row.innerHTML = `
-      <span>${escapeHtml(sp.step)}</span>
-      <span title="${escapeHtml(JSON.stringify(sp.metadata || {}))}">${escapeHtml(sp.name)}</span>
-      <div class="wf-bar-wrap">
-        <div class="wf-bar kind-${escapeHtml(sp.kind)}" style="width: ${pct}%"></div>
-      </div>
-      <span class="wf-ms">${escapeHtml(sp.duration_ms)} ms</span>
-    `;
-    waterfallList.appendChild(row);
+  requestAnimationFrame(() => {
+    verdictsContainer.querySelectorAll(".conf-ring-fg[data-target-offset]").forEach((ring) => {
+      ring.style.strokeDashoffset = ring.dataset.targetOffset;
+    });
   });
 }
 
-function renderReport(report) {
+function setLangfuseLink(linkEl, item, langfuseHost = "") {
+  if (!linkEl) return;
+  const traceId = item?.langfuse_trace_id;
+  const baseHost = String(langfuseHost || "").replace(/\/+$/, "");
+  const url = item?.langfuse_trace_url || (traceId && baseHost ? `${baseHost}/trace/${traceId}` : "");
+  if (url) {
+    linkEl.href = url;
+    linkEl.classList.remove("hidden");
+  } else {
+    linkEl.removeAttribute("href");
+    linkEl.classList.add("hidden");
+  }
+}
+
+function renderWaterfallInto(containerEl, spans, ioEl = null) {
+  containerEl.innerHTML = "";
+  if (ioEl) {
+    ioEl.textContent = "";
+    ioEl.classList.add("hidden");
+  }
+  const list = spans || [];
+  const maxMs = Math.max(...list.map((s) => s.duration_ms || 1), 1);
+
+  list.forEach((sp, idx) => {
+    const pct = Math.max(4, Math.min(100, Math.round(((sp.duration_ms || 0) / maxMs) * 100)));
+    const row = document.createElement("div");
+    row.className = ioEl ? "wf-row wf-row-clickable" : "wf-row";
+    row.style.setProperty("--row-idx", String(idx));
+    row.innerHTML = `
+      <span>${escapeHtml(sp.step)}</span>
+      <span title="${escapeHtml(JSON.stringify(sp.metadata || {}))}">${escapeHtml(sp.name)} · <small>${escapeHtml(sp.kind || "span")}</small></span>
+      <div class="wf-bar-wrap">
+        <div class="wf-bar kind-${escapeHtml(sp.kind)}" data-target-pct="${pct}%" style="width: 0%"></div>
+      </div>
+      <span class="wf-ms">${escapeHtml(sp.duration_ms)} ms</span>
+    `;
+    if (ioEl) {
+      row.addEventListener("click", () => {
+        containerEl.querySelectorAll(".wf-row-clickable").forEach((r) => r.classList.remove("selected"));
+        row.classList.add("selected");
+        ioEl.textContent = JSON.stringify(
+          {
+            span_id: sp.span_id,
+            step: sp.step,
+            kind: sp.kind,
+            name: sp.name,
+            status: sp.status,
+            duration_ms: sp.duration_ms,
+            input: sp.input_data || {},
+            output: sp.output_data || {},
+            metadata: sp.metadata || {},
+          },
+          null,
+          2
+        );
+        ioEl.classList.remove("hidden");
+      });
+    }
+    containerEl.appendChild(row);
+  });
+
+  requestAnimationFrame(() => {
+    containerEl.querySelectorAll(".wf-bar[data-target-pct]").forEach((bar, idx) => {
+      bar.style.transitionDelay = `${idx * 45}ms`;
+      bar.style.width = bar.dataset.targetPct;
+    });
+  });
+}
+
+function renderReport(report, { skipPdfAuto = false } = {}) {
   currentReport = report;
   activeFilter = "ALL";
   document.querySelectorAll(".filter-btn").forEach((b) => {
@@ -1383,32 +3223,31 @@ function renderReport(report) {
   langfuseBadge.textContent = report.langfuse_enabled && report.langfuse_trace_id
     ? `LANGFUSE TRACE: ${report.langfuse_trace_id}`
     : `${report.mode.toUpperCase()} · ${(report.trace_events || []).length} SPANS`;
+  setLangfuseLink(langfuseOpenLink, report);
 
   renderKPIs(report);
   renderVerdicts(report);
-  renderWaterfall(report);
-  // standalone trail.html skips backend PDF fetch
+  renderWaterfallInto(waterfallList, report.trace_events || [], checkerSpanIo);
+  preparePdfReport(report, { autoDownload: !skipPdfAuto && chkAutoPdf?.checked });
 }
 
-async function preparePdfReport(report) {
+async function preparePdfReport(report, { autoDownload = false } = {}) {
   if (currentPdfUrl) {
     URL.revokeObjectURL(currentPdfUrl);
     currentPdfUrl = null;
   }
   btnExportPdf.disabled = true;
   pdfReadyBar.classList.remove("hidden");
-  pdfReadyText.textContent = "GENERATING PDF REPORT…";
+  pdfReadyText.textContent = "GENERATING SIGNED PDF REPORT…";
   pdfDownloadLink.classList.add("hidden");
 
   try {
     const res = await fetch(`${API_BASE}/api/report/pdf`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify(report),
     });
-    if (!res.ok) {
-      throw new Error(`PDF generation failed (${res.status})`);
-    }
+    if (!res.ok) throw new Error(`PDF generation failed (${res.status})`);
     const blob = await res.blob();
     currentPdfUrl = URL.createObjectURL(blob);
     currentPdfFilename = `reality-check-${report.run_id}.pdf`;
@@ -1419,9 +3258,7 @@ async function preparePdfReport(report) {
     pdfReadyText.textContent = `PDF READY · ${currentPdfFilename} (${Math.max(1, Math.round(blob.size / 1024))} KB)`;
     btnExportPdf.disabled = false;
 
-    if (chkAutoPdf && chkAutoPdf.checked) {
-      triggerPdfDownload();
-    }
+    if (autoDownload) triggerPdfDownload();
   } catch (err) {
     pdfReadyText.textContent = `PDF ERROR: ${err.message}`;
   }
@@ -1445,25 +3282,6 @@ function downloadFile(filename, content, mime) {
   URL.revokeObjectURL(url);
 }
 
-function exportMarkdown() {
-  if (!currentReport) return;
-  const lines = [
-    `# Reality Check Report (${currentReport.mode.toUpperCase()})`,
-    `**Claim:** ${currentReport.claim}`,
-    `**Run ID:** ${currentReport.run_id}`,
-    "",
-  ];
-  (currentReport.verdicts || []).forEach((v) => {
-    lines.push(`## [${v.verdict}] ${v.statement}`);
-    lines.push(v.summary, "");
-    (v.timeline_steps || []).forEach((s) => {
-      lines.push(`- **${s.publisher}** (${s.published_date || "undated"}) [${s.shift_flag}]: "${s.exact_wording}" — ${s.url}`);
-    });
-    lines.push("");
-  });
-  downloadFile(`reality-check-${currentReport.run_id}.md`, lines.join("\n"), "text/markdown");
-}
-
 async function runStream({ demo }) {
   const claim = claimInput.value.trim();
   if (!claim) {
@@ -1477,6 +3295,8 @@ async function runStream({ demo }) {
 
   hideBanner();
   resetPipelineUI();
+  startRunTimer();
+  if (pipelineStripEl) pipelineStripEl.classList.add("is-running");
   btnDemo.disabled = true;
   btnRun.disabled = true;
   runStatus.textContent = demo ? "DEMO RUNNING…" : "TRACING LIVE…";
@@ -1485,7 +3305,7 @@ async function runStream({ demo }) {
   try {
     const res = await fetch(`${API_BASE}/api/check/stream`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
         claim,
         target_rows: Number(targetRowsSelect.value || 6),
@@ -1493,9 +3313,7 @@ async function runStream({ demo }) {
       }),
     });
 
-    if (!res.ok || !res.body) {
-      throw new Error(`Request failed (${res.status})`);
-    }
+    if (!res.ok || !res.body) throw new Error(`Request failed (${res.status})`);
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -1530,23 +3348,342 @@ async function runStream({ demo }) {
           renderReport(evt.report);
           progressFill.style.width = "100%";
           runStatus.textContent = "COMPLETE";
-          appendLog("Timeline rendered.");
+          appendLog("Timeline rendered & saved to dashboard.");
+          refreshFactCount();
         }
       }
     }
   } catch (err) {
     showBanner(err.message);
+    showToast(err.message, true);
     runStatus.textContent = "ERROR";
   } finally {
+    stopRunTimer();
+    if (pipelineStripEl) pipelineStripEl.classList.remove("is-running");
     btnDemo.disabled = false;
     btnRun.disabled = false;
   }
 }
 
+async function refreshFactCount() {
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() });
+    if (res.ok) {
+      const data = await res.json();
+      document.getElementById("hero-analyst-count").textContent = String(data.total_checks);
+    }
+  } catch {}
+}
+
+// ── User Dashboard ──────────────────────────────────────────────────────────
+
+async function loadDashboard() {
+  const q = encodeURIComponent(dashSearch.value.trim());
+  const v = encodeURIComponent(dashVerdictFilter.value);
+  const res = await fetch(`${API_BASE}/api/dashboard?q=${q}&verdict=${v}`, { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+
+  dashHeading.textContent = `${data.user.full_name}'s Fact-Check Dashboard`;
+  dashIdentityLine.textContent = `Logged in as: ${data.user.username} (${data.user.role})  |  Signature: ${data.user.signature_text}`;
+  animateCounter(document.getElementById("dash-total-facts"), data.stats.total_facts);
+  animateCounter(document.getElementById("dash-total-hops"), data.stats.verified_hops);
+  animateCounter(document.getElementById("dash-total-dropped"), data.stats.dropped_failures);
+  animateCounter(document.getElementById("dash-avg-latency"), data.stats.avg_latency_ms, " ms");
+  animateCounter(document.getElementById("hero-analyst-count"), data.stats.total_facts);
+
+  dashTbody.innerHTML = "";
+  if (!data.checks.length) {
+    dashTbody.innerHTML = `<tr><td colspan="7" class="mono-label">No fact checks recorded yet.</td></tr>`;
+    return;
+  }
+
+  data.checks.forEach((chk, idx) => {
+    const tr = document.createElement("tr");
+    tr.style.setProperty("--row-idx", String(idx));
+    tr.innerHTML = `
+      <td class="mono-label">${escapeHtml((chk.created_at || "").slice(0, 19).replace("T", " "))}</td>
+      <td>${escapeHtml(chk.claim)}</td>
+      <td><span class="flag-tag flag-${escapeHtml(chk.primary_verdict)}">${escapeHtml(chk.primary_verdict.replaceAll("_", " "))}</span></td>
+      <td class="mono-label">${escapeHtml(chk.mode)}</td>
+      <td class="mono-label">${chk.verified_hops} / ${chk.dropped_failures}</td>
+      <td class="mono-label">${chk.latency_ms} ms</td>
+      <td><button type="button" class="btn btn-dark-outline">Open Timeline</button></td>
+    `;
+    tr.addEventListener("click", () => openSavedReport(chk.run_id));
+    dashTbody.appendChild(tr);
+  });
+}
+
+async function openSavedReport(runId) {
+  const res = await fetch(`${API_BASE}/api/dashboard/checks/${encodeURIComponent(runId)}`, {
+    headers: authHeaders(),
+  });
+  if (!res.ok) return;
+  const report = await res.json();
+  switchView("checker");
+  claimInput.value = report.claim || "";
+  updateCharCount();
+  document.querySelectorAll(".step-card").forEach((c) => {
+    c.classList.add("done");
+    const st = c.querySelector(".step-state");
+    if (st) st.textContent = "DONE";
+  });
+  progressFill.style.width = "100%";
+  runStatus.textContent = "LOADED";
+  renderReport(report, { skipPdfAuto: true });
+}
+
+async function downloadDashboardPdf() {
+  btnDashPdf.disabled = true;
+  btnDashPdf.textContent = "Generating PDF…";
+  try {
+    const res = await fetch(`${API_BASE}/api/dashboard/pdf`, {
+      method: "POST",
+      headers: authHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        query: dashSearch.value.trim(),
+        verdict: dashVerdictFilter.value,
+      }),
+    });
+    if (!res.ok) throw new Error("Failed to generate summary PDF");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `fact-checks-${currentUser?.username || "user"}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } finally {
+    btnDashPdf.disabled = false;
+    btnDashPdf.textContent = "Download Signed List PDF";
+  }
+}
+
+// ── Langfuse & Observability Trace Explorer ─────────────────────────────────
+
+async function loadTraces() {
+  const res = await fetch(`${API_BASE}/api/traces`, { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+
+  lfStatusLine.textContent = data.langfuse_configured
+    ? `Langfuse remote connected (${data.langfuse_host}) + local SQLite span mirror.`
+    : "Local Langfuse-compatible span store active (add LANGFUSE_PUBLIC_KEY & LANGFUSE_SECRET_KEY in .env to stream remotely).";
+
+  animateCounter(document.getElementById("tr-total"), data.summary.total_traces);
+  animateCounter(document.getElementById("tr-spans"), data.summary.total_spans);
+  animateCounter(document.getElementById("tr-errors"), data.summary.error_spans);
+  animateCounter(document.getElementById("tr-avg-ms"), data.summary.avg_trace_ms, " ms");
+
+  setLangfuseLink(traceInspectorLink, null);
+  tracesTbody.innerHTML = "";
+  (data.traces || []).forEach((trItem, idx) => {
+    const tr = document.createElement("tr");
+    tr.style.setProperty("--row-idx", String(idx));
+    tr.innerHTML = `
+      <td class="mono-label">${escapeHtml(trItem.run_id)}</td>
+      <td class="mono-label">${escapeHtml(trItem.username)}</td>
+      <td>${escapeHtml(trItem.claim.slice(0, 75))}${trItem.claim.length > 75 ? "…" : ""}</td>
+      <td><span class="flag-tag flag-${escapeHtml(trItem.primary_verdict)}">${escapeHtml(trItem.primary_verdict)}</span></td>
+      <td class="mono-label">${trItem.latency_ms} ms</td>
+    `;
+    const selectTrace = () => {
+      traceInspectorId.textContent = `${trItem.run_id} · ${trItem.username}`;
+      setLangfuseLink(traceInspectorLink, trItem, data.langfuse_host);
+      renderWaterfallInto(traceInspectorWaterfall, trItem.trace_events || [], traceSpanIo);
+    };
+    tr.addEventListener("click", selectTrace);
+    tracesTbody.appendChild(tr);
+    if (idx === 0) selectTrace();
+  });
+}
+
+// ── Admin Console ───────────────────────────────────────────────────────────
+
+async function loadAdminUsers() {
+  const q = encodeURIComponent(adminSearchInput.value.trim());
+  const res = await fetch(`${API_BASE}/api/admin/users?q=${q}`, { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+
+  adminUserDropdown.innerHTML = `<option value="">-- Select a user (${data.users.length}) --</option>`;
+  adminUserList.innerHTML = "";
+
+  data.users.forEach((u, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(u.id);
+    opt.textContent = `${u.full_name} (@${u.username}) [${u.role}] — ${u.total_checks} facts`;
+    if (u.id === selectedAdminUserId) opt.selected = true;
+    adminUserDropdown.appendChild(opt);
+
+    const item = document.createElement("div");
+    item.className = `admin-user-item ${u.id === selectedAdminUserId ? "selected" : ""}`;
+    item.style.setProperty("--row-idx", String(idx));
+    item.innerHTML = `
+      <div>
+        <strong>${escapeHtml(u.full_name)}</strong>
+        <span class="mono-label"> (@${escapeHtml(u.username)})</span>
+        <div class="mono-label" style="color: var(--ink-muted)">${escapeHtml(u.email)} · ${u.is_active ? "ACTIVE" : "DISABLED"}</div>
+      </div>
+      <div style="text-align:right">
+        <span class="flag-tag ${u.role === "admin" ? "flag-ORIGINAL" : "flag-ROUNDED"}">${escapeHtml(u.role)}</span>
+        <div class="mono-label" style="margin-top:4px">${u.total_checks} facts</div>
+      </div>
+    `;
+    item.addEventListener("click", () => selectAdminUser(u.id));
+    adminUserList.appendChild(item);
+  });
+}
+
+async function selectAdminUser(userId) {
+  if (!userId) return;
+  selectedAdminUserId = Number(userId);
+  adminEditMsg.textContent = "";
+
+  const res = await fetch(`${API_BASE}/api/admin/users/${selectedAdminUserId}`, { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+  const u = data.user;
+
+  adminDetailEmpty.classList.add("hidden");
+  adminDetailPanel.classList.remove("hidden");
+  document.getElementById("edit-user-id").textContent = String(u.id);
+  document.getElementById("edit-user-title").textContent = `${u.full_name} (@${u.username})`;
+  document.getElementById("edit-user-checks-badge").textContent = `${data.total_checks} FACTS`;
+
+  document.getElementById("edit-fullname").value = u.full_name;
+  document.getElementById("edit-email").value = u.email;
+  document.getElementById("edit-role").value = u.role;
+  document.getElementById("edit-active").value = u.is_active ? "true" : "false";
+  document.getElementById("edit-signature").value = u.signature_text || "";
+  document.getElementById("edit-password").value = "";
+
+  adminUserChecksTbody.innerHTML = "";
+  if (!data.checks.length) {
+    adminUserChecksTbody.innerHTML = `<tr><td colspan="4" class="mono-label">No checks performed yet.</td></tr>`;
+  } else {
+    data.checks.forEach((c) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="mono-label">${escapeHtml((c.created_at || "").slice(0, 19).replace("T", " "))}</td>
+        <td>${escapeHtml(c.claim)}</td>
+        <td><span class="flag-tag flag-${escapeHtml(c.primary_verdict)}">${escapeHtml(c.primary_verdict)}</span></td>
+        <td class="mono-label">${c.latency_ms} ms</td>
+      `;
+      tr.addEventListener("click", () => openSavedReport(c.run_id));
+      adminUserChecksTbody.appendChild(tr);
+    });
+  }
+  loadAdminUsers();
+}
+
+async function handleAdminCreate(e) {
+  e.preventDefault();
+  adminCreateMsg.textContent = "";
+  const payload = {
+    username: document.getElementById("new-username").value.trim(),
+    full_name: document.getElementById("new-fullname").value.trim(),
+    email: document.getElementById("new-email").value.trim(),
+    password: document.getElementById("new-password").value,
+    role: document.getElementById("new-role").value,
+    signature_text: document.getElementById("new-signature").value.trim() || null,
+  };
+  const res = await fetch(`${API_BASE}/api/admin/users`, {
+    method: "POST",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    adminCreateMsg.textContent = `ERROR: ${data.detail || "Could not create user"}`;
+    return;
+  }
+  adminCreateForm.reset();
+  adminCreateMsg.textContent = `CREATED @${data.user.username}`;
+  showToast(`Created user @${data.user.username}`);
+  await selectAdminUser(data.user.id);
+}
+
+async function handleAdminEdit(e) {
+  e.preventDefault();
+  if (!selectedAdminUserId) return;
+  const payload = {
+    full_name: document.getElementById("edit-fullname").value.trim(),
+    email: document.getElementById("edit-email").value.trim(),
+    role: document.getElementById("edit-role").value,
+    is_active: document.getElementById("edit-active").value === "true",
+    signature_text: document.getElementById("edit-signature").value.trim(),
+  };
+  const pw = document.getElementById("edit-password").value;
+  if (pw) payload.password = pw;
+
+  const res = await fetch(`${API_BASE}/api/admin/users/${selectedAdminUserId}`, {
+    method: "PATCH",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    adminEditMsg.textContent = `ERROR: ${data.detail || "Update failed"}`;
+    return;
+  }
+  adminEditMsg.textContent = `SAVED CHANGES FOR @${data.user.username}`;
+  showToast(`Updated @${data.user.username}`);
+  await selectAdminUser(selectedAdminUserId);
+}
+
+async function handleAdminDelete() {
+  if (!selectedAdminUserId) return;
+  const res = await fetch(`${API_BASE}/api/admin/users/${selectedAdminUserId}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    adminEditMsg.textContent = `ERROR: ${data.detail || "Delete failed"}`;
+    return;
+  }
+  selectedAdminUserId = null;
+  adminDetailPanel.classList.add("hidden");
+  adminDetailEmpty.classList.remove("hidden");
+  showToast("User deleted");
+  await loadAdminUsers();
+}
+
+// ── Event Listeners ─────────────────────────────────────────────────────────
+
+loginForm.addEventListener("submit", handleLogin);
+document.querySelectorAll(".cred-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    loginUsername.value = chip.dataset.user || "";
+    loginPassword.value = chip.dataset.pass || "";
+    showToast(`Quick-filled @${chip.dataset.user || "user"}`);
+    document.getElementById("btn-login-submit")?.focus();
+  });
+});
+
+btnLogout.addEventListener("click", () => {
+  localStorage.removeItem(TOKEN_KEY);
+  applyAuthUI(null);
+});
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
 document.querySelectorAll(".preset-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
+    document.querySelectorAll(".preset-chip").forEach((c) => c.classList.remove("selected-chip"));
+    chip.classList.add("selected-chip");
     claimInput.value = chip.dataset.claim || "";
     updateCharCount();
+    const box = document.querySelector(".claim-box");
+    if (box) {
+      box.classList.remove("flash-glow");
+      void box.offsetWidth;
+      box.classList.add("flash-glow");
+    }
   });
 });
 
@@ -1567,28 +3704,53 @@ btnSample.addEventListener("click", () => {
 });
 btnDemo.addEventListener("click", () => runStream({ demo: true }));
 btnRun.addEventListener("click", () => runStream({ demo: false }));
+btnExportPdf.addEventListener("click", triggerPdfDownload);
 btnExportJson.addEventListener("click", () => {
   if (currentReport) {
-    downloadFile(
-      `reality-check-${currentReport.run_id}.json`,
-      JSON.stringify(currentReport, null, 2),
-      "application/json"
-    );
+    downloadFile(`reality-check-${currentReport.run_id}.json`, JSON.stringify(currentReport, null, 2), "application/json");
   }
 });
-btnExportMd.addEventListener("click", exportMarkdown);
-btnExportPdf.addEventListener("click", triggerPdfDownload);
+btnExportMd.addEventListener("click", () => {
+  if (!currentReport) return;
+  const lines = [`# Reality Check Report (${currentReport.mode.toUpperCase()})`, `**Claim:** ${currentReport.claim}`, ""];
+  (currentReport.verdicts || []).forEach((v) => {
+    lines.push(`## [${v.verdict}] ${v.statement}`, v.summary, "");
+    (v.timeline_steps || []).forEach((s) => lines.push(`- **${s.publisher}** (${s.published_date || "undated"}) [${s.shift_flag}]: "${s.exact_wording}" — ${s.url}`));
+    lines.push("");
+  });
+  downloadFile(`reality-check-${currentReport.run_id}.md`, lines.join("\n"), "text/markdown");
+});
 
-// standalone trail.html skips auto health poll
+dashSearch.addEventListener("input", loadDashboard);
+dashVerdictFilter.addEventListener("change", loadDashboard);
+btnDashRefresh.addEventListener("click", loadDashboard);
+btnDashPdf.addEventListener("click", downloadDashboardPdf);
+btnTracesRefresh.addEventListener("click", loadTraces);
+
+adminSearchInput.addEventListener("input", loadAdminUsers);
+adminUserDropdown.addEventListener("change", () => {
+  if (adminUserDropdown.value) selectAdminUser(adminUserDropdown.value);
+});
+adminCreateForm.addEventListener("submit", handleAdminCreate);
+adminEditForm.addEventListener("submit", handleAdminEdit);
+btnAdminDelete.addEventListener("click", handleAdminDelete);
+
+window.addEventListener("resize", () => requestAnimationFrame(updateNavGlider));
+
+initScrollProgress();
+attachSpotlightAndTilt();
+attachButtonRipples();
+initAmbientCanvas();
+// standalone trail.html skips live session auth poll
 
     (function hydrateStandaloneTrail() {
-      const report = {"run_id": "93bd251c40ac", "claim": "Mistral Vibe is an open-source coding agent for your terminal.", "mode": "live", "created_at": "2026-12-06T08:00:43.792385+00:00", "statements": [{"id": "s1", "text": "Mistral Vibe is an open-source coding agent for your terminal.", "entities": ["Mistral", "Vibe"], "numbers_or_dates": [], "key_quote": "Mistral Vibe is an open-source coding agent for your terminal."}], "ledger_rows": [{"id": "s1-row-1", "statement_id": "s1", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "source_kind": "repeat", "notes": null}, {"id": "s1-row-2", "statement_id": "s1", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-3", "statement_id": "s1", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-4", "statement_id": "s1", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "source_kind": "repeat", "notes": null}], "traces": [{"statement_id": "s1", "primary_publisher": "mistralvibe.net", "primary_date": "2025-12-11", "primary_quote": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "primary_url": "https://mistralvibe.net/", "chain_summary": "Traced 9 TinyFish sources; earliest dated candidate is mistralvibe.net (2025-12-11).", "citations": ["https://mistralvibe.net/", "https://mistral.ai/en/news/mistral-vibe-2-0", "https://mistral.ai/news/mistral-vibe-2-0/", "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5", "https://pypi.org/project/mistral-vibe/", "https://docs.mistral.ai/vibe"], "research_run_id": null}], "verifications": [{"row_id": "s1-primary", "statement_id": "s1", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "is_primary": true, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-1", "statement_id": "s1", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "unknown", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-2", "statement_id": "s1", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-4", "statement_id": "s1", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}], "verdicts": [{"statement_id": "s1", "statement": "Mistral Vibe is an open-source coding agent for your terminal.", "verdict": "MISQUOTED", "confidence": 0.82, "summary": "Compared 4 TinyFish-verified sources; earliest is mistralvibe.net.", "diff_notes": ["mistral.ai: Very low wording overlap with primary source", "pypi.org: Partially reworded compared to primary source", "github.com: Partially reworded compared to primary source"], "primary_source": {"statement_id": "s1", "primary_publisher": "mistralvibe.net", "primary_date": "2025-12-11", "primary_quote": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "primary_url": "https://mistralvibe.net/", "chain_summary": "Traced 9 TinyFish sources; earliest dated candidate is mistralvibe.net (2025-12-11).", "citations": ["https://mistralvibe.net/", "https://mistral.ai/en/news/mistral-vibe-2-0", "https://mistral.ai/news/mistral-vibe-2-0/", "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5", "https://pypi.org/project/mistral-vibe/", "https://docs.mistral.ai/vibe"], "research_run_id": null}, "timeline_steps": [{"order": 1, "role": "primary_source", "publisher": "mistralvibe.net", "published_date": "2025-12-11", "exact_wording": "**MistralVibe** is an open-source CLI agent that orchestrates complex changes across your entire codebase.", "url": "https://mistralvibe.net/", "shift_flag": "ORIGINAL", "shift_note": "Earliest verified source"}, {"order": 2, "role": "repeat_article", "publisher": "mistral.ai", "published_date": "2026-01-27", "exact_wording": "January 27, 2026 By Mistral Back to Blog 3 min read Share this post Copy url to clipboardCopied Today, we're releasing Mistral Vibe 2.0\u2014a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family.", "url": "https://mistral.ai/news/mistral-vibe-2-0/", "shift_flag": "MISQUOTED", "shift_note": "Very low wording overlap with primary source"}, {"order": 3, "role": "repeat_article", "publisher": "pypi.org", "published_date": "2026-12-01", "exact_wording": "# mistral-vibe 3.2.0 Minimal CLI coding agent by Mistral pip install mistral-vibe # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://pypi.org/project/mistral-vibe/", "shift_flag": "CHANGED", "shift_note": "Partially reworded compared to primary source"}, {"order": 4, "role": "repeat_article", "publisher": "github.com", "published_date": null, "exact_wording": "BranchesTags ## Repository files navigation # Mistral Vibe ``` \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588 \u2588\u2588 \u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 ``` Mistral Vibe is an open-source coding agent for your terminal.", "url": "https://github.com/mistralai/mistral-vibe", "shift_flag": "CHANGED", "shift_note": "Partially reworded compared to primary source"}], "dropped_failures": []}], "trace_events": [{"span_id": "0ee59f6663d4", "step": "01 Split", "kind": "python", "name": "python:split_claim_simple", "status": "ok", "duration_ms": 0.55, "metadata": {"statement_count": 1}}, {"span_id": "ff31217c9de8", "step": "02 Ledger", "kind": "tool", "name": "tinyfish:search_and_fetch_ledger", "status": "ok", "duration_ms": 2687.94, "metadata": {"statement_id": "s1", "row_count": 4}}, {"span_id": "abe0919898a5", "step": "03 Trace", "kind": "tool", "name": "tinyfish:trace_primary_source", "status": "ok", "duration_ms": 1654.95, "metadata": {"statement_id": "s1", "citations": 6}}, {"span_id": "6974aab6866f", "step": "04 Verify", "kind": "python", "name": "verifier:plain_python", "status": "ok", "duration_ms": 5.22, "metadata": {"statement_id": "s1", "kept": 4, "dropped": 0}}, {"span_id": "69702ec3ac7b", "step": "05 Verdict", "kind": "python", "name": "python:rule_verdict_simple", "status": "ok", "duration_ms": 0.38, "metadata": {"statement_id": "s1", "verdict": "MISQUOTED"}}, {"span_id": "03950ca87415", "step": "06 Show", "kind": "pipeline", "name": "timeline:assemble_report", "status": "ok", "duration_ms": 0.0, "metadata": {}}, {"span_id": "0610d9484d0a", "step": "00 Pipeline", "kind": "pipeline", "name": "reality_check_run", "status": "ok", "duration_ms": 4349.44, "metadata": {"claim_len": 62}}], "langfuse_trace_id": null, "langfuse_enabled": false};
+      const report = {"run_id": "afe08677e9fd", "claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "mode": "live", "created_at": "2026-12-06T16:55:13.571270+00:00", "statements": [{"id": "s1", "text": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "entities": ["Odisha"], "numbers_or_dates": ["1", "1936"], "key_quote": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."}], "ledger_rows": [{"id": "s1-row-1", "statement_id": "s1", "publisher": "impriindia.com", "published_date": "2025-04-04", "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.", "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-2", "statement_id": "s1", "publisher": "indianexpress.com", "published_date": "2026-04-01", "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.", "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-3", "statement_id": "s1", "publisher": "testbook.com", "published_date": null, "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.", "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26", "source_kind": "repeat", "notes": null}, {"id": "s1-row-5", "statement_id": "s1", "publisher": "rcscomp.odisha.gov.in", "published_date": null, "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.", "url": "https://rcscomp.odisha.gov.in/", "source_kind": "repeat", "notes": null}, {"id": "s1-row-6", "statement_id": "s1", "publisher": "indiastatestory.in", "published_date": "2024-10-14", "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.", "url": "https://www.indiastatestory.in/post/the-story-of-odisha", "source_kind": "repeat", "notes": null}], "traces": [{"statement_id": "s1", "primary_publisher": "historyofodisha.in", "primary_date": "2024-02-28", "primary_quote": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.", "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/", "chain_summary": "Traced 6 on-topic TinyFish sources; primary candidate is historyofodisha.in (2024-02-28).", "citations": ["https://historyofodisha.in/creation-of-separate-province-of-odisha/", "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "https://www.indiastatestory.in/post/the-story-of-odisha", "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/", "https://rcscomp.odisha.gov.in/", "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"], "research_run_id": null}], "verifications": [{"row_id": "s1-primary", "statement_id": "s1", "publisher": "historyofodisha.in", "published_date": "2024-02-28", "exact_wording": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.", "url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/", "is_primary": true, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-1", "statement_id": "s1", "publisher": "impriindia.com", "published_date": "2025-04-04", "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.", "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-2", "statement_id": "s1", "publisher": "indianexpress.com", "published_date": "2026-04-01", "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.", "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": false, "date_status": "in_order", "date_in_order": true, "kept": false, "failure_reason": "Quote not found word-for-word on page"}, {"row_id": "s1-row-3", "statement_id": "s1", "publisher": "testbook.com", "published_date": null, "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.", "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": false, "date_status": "unknown", "date_in_order": true, "kept": false, "failure_reason": "Quote not found word-for-word on page"}, {"row_id": "s1-row-5", "statement_id": "s1", "publisher": "rcscomp.odisha.gov.in", "published_date": null, "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.", "url": "https://rcscomp.odisha.gov.in/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "unknown", "date_in_order": true, "kept": true, "failure_reason": null}, {"row_id": "s1-row-6", "statement_id": "s1", "publisher": "indiastatestory.in", "published_date": "2024-10-14", "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.", "url": "https://www.indiastatestory.in/post/the-story-of-odisha", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": true, "date_status": "in_order", "date_in_order": true, "kept": true, "failure_reason": null}], "verdicts": [{"statement_id": "s1", "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "verdict": "CHANGED", "confidence": 0.82, "summary": "Compared 4 TinyFish-verified sources; earliest is historyofodisha.in.", "diff_notes": ["impriindia.com: Partially reworded compared to primary source"], "primary_source": {"statement_id": "s1", "primary_publisher": "historyofodisha.in", "primary_date": "2024-02-28", "primary_quote": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.", "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/", "chain_summary": "Traced 6 on-topic TinyFish sources; primary candidate is historyofodisha.in (2024-02-28).", "citations": ["https://historyofodisha.in/creation-of-separate-province-of-odisha/", "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "https://www.indiastatestory.in/post/the-story-of-odisha", "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/", "https://rcscomp.odisha.gov.in/", "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"], "research_run_id": null}, "timeline_steps": [{"order": 1, "role": "primary_source", "publisher": "historyofodisha.in", "published_date": "2024-02-28", "exact_wording": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.", "url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/", "shift_flag": "ORIGINAL", "shift_note": "Earliest verified source"}, {"order": 2, "role": "repeat_article", "publisher": "indiastatestory.in", "published_date": "2024-10-14", "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.", "url": "https://www.indiastatestory.in/post/the-story-of-odisha", "shift_flag": "MATCHES", "shift_note": "Consistent with primary source facts"}, {"order": 3, "role": "repeat_article", "publisher": "impriindia.com", "published_date": "2025-04-04", "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.", "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "shift_flag": "CHANGED", "shift_note": "Partially reworded compared to primary source"}, {"order": 4, "role": "repeat_article", "publisher": "rcscomp.odisha.gov.in", "published_date": null, "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.", "url": "https://rcscomp.odisha.gov.in/", "shift_flag": "MATCHES", "shift_note": "Consistent with primary source facts"}], "dropped_failures": [{"row_id": "s1-row-2", "statement_id": "s1", "publisher": "indianexpress.com", "published_date": "2026-04-01", "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.", "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": false, "date_status": "in_order", "date_in_order": true, "kept": false, "failure_reason": "Quote not found word-for-word on page"}, {"row_id": "s1-row-3", "statement_id": "s1", "publisher": "testbook.com", "published_date": null, "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.", "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26", "is_primary": false, "link_live": true, "http_status": 200, "quote_matched_exact": false, "date_status": "unknown", "date_in_order": true, "kept": false, "failure_reason": "Quote not found word-for-word on page"}]}], "trace_events": [{"span_id": "db81a844fa71", "step": "01 Split", "kind": "agent", "name": "python:split_claim_simple", "status": "ok", "duration_ms": 27.47, "input_data": {"claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."}, "output_data": [{"id": "s1", "text": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "entities": ["Odisha"], "numbers_or_dates": ["1", "1936"], "key_quote": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."}], "metadata": {"user": "Adityakumar", "statement_count": 1}}, {"span_id": "0a56f4c7c056", "step": "02 Ledger", "kind": "retriever", "name": "tinyfish:search_and_fetch_ledger", "status": "ok", "duration_ms": 12937.09, "input_data": {"statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "target_rows": 6}, "output_data": [{"publisher": "impriindia.com", "date": "2025-04-04", "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/"}, {"publisher": "indianexpress.com", "date": "2026-04-01", "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/"}, {"publisher": "testbook.com", "date": null, "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"}, {"publisher": "rcscomp.odisha.gov.in", "date": null, "url": "https://rcscomp.odisha.gov.in/"}, {"publisher": "indiastatestory.in", "date": "2024-10-14", "url": "https://www.indiastatestory.in/post/the-story-of-odisha"}], "metadata": {"statement_id": "s1", "user": "Adityakumar", "row_count": 5}}, {"span_id": "a2e2c8eeedc6", "step": "03 Trace", "kind": "tool", "name": "tinyfish:trace_primary_source", "status": "ok", "duration_ms": 24406.23, "input_data": {"statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "ledger_count": 5}, "output_data": {"primary_publisher": "historyofodisha.in", "primary_date": "2024-02-28", "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/"}, "metadata": {"statement_id": "s1", "user": "Adityakumar", "citations": 6}}, {"span_id": "8df2b3ff44e7", "step": "04 Verify", "kind": "guardrail", "name": "verifier:plain_python", "status": "ok", "duration_ms": 23.43, "input_data": {"statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "candidates": 5}, "output_data": {"kept_urls": ["https://historyofodisha.in/creation-of-separate-province-of-odisha/", "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/", "https://rcscomp.odisha.gov.in/", "https://www.indiastatestory.in/post/the-story-of-odisha"], "dropped_reasons": ["Quote not found word-for-word on page", "Quote not found word-for-word on page"]}, "metadata": {"statement_id": "s1", "user": "Adityakumar", "kept": 4, "dropped": 2}}, {"span_id": "cfbf4df2d03c", "step": "05 Verdict", "kind": "evaluator", "name": "python:rule_verdict_simple", "status": "ok", "duration_ms": 0.86, "input_data": {"statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "verified_count": 4}, "output_data": {"verdict": "CHANGED", "confidence": 0.82, "summary": "Compared 4 TinyFish-verified sources; earliest is historyofodisha.in."}, "metadata": {"statement_id": "s1", "user": "Adityakumar", "verdict": "CHANGED"}}, {"span_id": "80bc758d4d82", "step": "06 Show", "kind": "pipeline", "name": "timeline:assemble_report", "status": "ok", "duration_ms": 0.23, "input_data": null, "output_data": {"verdicts": ["CHANGED"]}, "metadata": {"user": "Adityakumar"}}, {"span_id": "c1995b3b5529", "step": "00 Pipeline", "kind": "chain", "name": "reality_check_run", "status": "ok", "duration_ms": 38653.04, "input_data": {"claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.", "target_rows": 6}, "output_data": {"primary_verdict": "CHANGED", "verified_hops": 4, "dropped_failures": 2}, "metadata": {"claim_len": 109, "user": "Adityakumar"}}], "langfuse_trace_id": "c7d762ed8893682235a41192b370f911", "langfuse_trace_url": "https://us.cloud.langfuse.com/project/cmxc1l9ff02bhad0ev116kp8y/traces/c7d762ed8893682235a41192b370f911", "langfuse_enabled": true};
+      applyAuthUI({ username: "Adityakumar", full_name: "Aditya WIPRO", email: "adityawipro.com", role: "user", signature_text: "Aditya WIPRO" }, 1);
       claimInput.value = report.claim;
       updateCharCount();
       hideBanner();
       setPill("pill-tinyfish", "TINYFISH: READY", true);
-      setPill("pill-gemini", "ENGINE: TINYFISH LIVE", true);
-      setPill("pill-langfuse", "TRACE: WATERFALL", true);
+      setPill("pill-langfuse", report.langfuse_enabled ? "LANGFUSE: CONNECTED" : "LANGFUSE: LOCAL", Boolean(report.langfuse_enabled));
       document.querySelectorAll(".step-card").forEach((c) => {
         c.classList.add("done");
         const st = c.querySelector(".step-state");
@@ -1596,7 +3758,8 @@ btnExportPdf.addEventListener("click", triggerPdfDownload);
       });
       progressFill.style.width = "100%";
       runStatus.textContent = "COMPLETE";
-      renderReport(report);
+      renderReport(report, { skipPdfAuto: true });
+      if (pdfReadyBar) pdfReadyBar.classList.add("hidden");
     })();
   </script>
 </body>

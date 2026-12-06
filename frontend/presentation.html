@@ -9,387 +9,489 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F4EFE6;
-      --black: #0B0B0D;
+      --bg: #08090E;
+      --glass: rgba(17, 19, 27, 0.84);
+      --cream: #F5F1E8;
+      --muted: #A29E95;
       --orange: #FF5A1F;
-      --lime: #E7FF7A;
-      --ink: #111111;
+      --lime: #D9FF66;
+      --cyan: #5CE1E6;
+      --purple: #B892FF;
+      --border: rgba(255, 255, 255, 0.12);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Space Grotesk", system-ui, sans-serif;
-      background: #1A1A1F;
-      color: var(--ink);
+      background:
+        radial-gradient(700px circle at 15% 15%, rgba(255, 90, 31, 0.16), transparent 60%),
+        radial-gradient(640px circle at 85% 85%, rgba(92, 225, 230, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--cream);
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      overflow-x: hidden;
     }
     .mono {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-weight: 600;
     }
     .deck-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 24px;
-      background: var(--black);
-      color: var(--cream);
-      border-bottom: 1px solid #2C2C34;
+      padding: 13px 26px;
+      background: rgba(9, 10, 15, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .deck-progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--lime), var(--cyan));
+      transition: width 0.45s var(--spring);
+      z-index: 50;
     }
     .deck-controls {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .deck-btn {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       font-weight: 600;
-      padding: 6px 12px;
-      border: 1px solid #444;
-      background: #1B1B22;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--cream);
       cursor: pointer;
       text-decoration: none;
+      transition: transform 0.22s var(--spring), border-color 0.22s ease, background 0.22s ease;
     }
+    .deck-btn:hover { transform: translateY(-2px); border-color: var(--lime); }
     .deck-btn.primary {
-      background: var(--orange);
-      color: var(--black);
+      background: linear-gradient(135deg, var(--orange), #FF7D34);
+      color: #08090E;
       border-color: var(--orange);
     }
     .stage {
       flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 28px 24px 18px;
+      gap: 18px;
+    }
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     .slide {
       display: none;
       width: 100%;
-      max-width: 1080px;
-      min-height: 580px;
-      padding: 48px 54px;
-      border: 2px solid #000;
-      box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.5);
+      max-width: 1120px;
+      min-height: 590px;
+      padding: 46px 52px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(140%);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       flex-direction: column;
       justify-content: space-between;
     }
-    .slide.active { display: flex; }
-    .theme-dark { background: var(--black); color: var(--cream); }
-    .theme-cream { background: var(--cream); color: var(--ink); }
-    .theme-orange { background: var(--orange); color: var(--ink); }
-    .kicker { color: var(--orange); margin-bottom: 14px; }
-    .theme-dark .kicker { color: var(--lime); }
-    .theme-orange .kicker { color: var(--black); }
-    h1, h2 { margin: 0 0 18px; line-height: 1.04; letter-spacing: -0.025em; }
-    h1 { font-size: clamp(38px, 5vw, 60px); }
-    h2 { font-size: clamp(30px, 4vw, 46px); }
-    p.lead { font-size: 19px; max-width: 820px; line-height: 1.45; margin: 0 0 24px; opacity: 0.92; }
+    .slide.active {
+      display: flex;
+      animation: slideEnter 0.48s var(--spring) both;
+    }
+    .slide.theme-ember {
+      background:
+        radial-gradient(600px circle at 90% 10%, rgba(255, 90, 31, 0.22), transparent 55%),
+        var(--glass);
+      border-color: rgba(255, 90, 31, 0.35);
+    }
+    .slide.theme-lime {
+      background:
+        radial-gradient(600px circle at 88% 12%, rgba(217, 255, 102, 0.16), transparent 55%),
+        var(--glass);
+      border-color: rgba(217, 255, 102, 0.3);
+    }
+    .kicker { color: var(--lime); margin-bottom: 12px; display: inline-block; padding: 4px 10px; border-radius: 99px; background: rgba(217, 255, 102, 0.09); border: 1px solid rgba(217, 255, 102, 0.25); }
+    h1, h2 { margin: 0 0 16px; line-height: 1.04; letter-spacing: -0.025em; }
+    h1 { font-size: clamp(38px, 5vw, 58px); }
+    h2 { font-size: clamp(30px, 4vw, 44px); }
+    p.lead { font-size: 18px; max-width: 860px; line-height: 1.5; margin: 0 0 22px; color: #CCC8BE; }
     .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .tag {
-      padding: 8px 14px;
-      border: 1px solid currentColor;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
     }
-    .tag-lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
-    .grid-6 {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin: 12px 0;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin: 12px 0;
-    }
-    @media (max-width: 840px) {
+    .tag-lime { background: rgba(217, 255, 102, 0.16); color: var(--lime); border-color: rgba(217, 255, 102, 0.45); }
+    .tag-orange { background: rgba(255, 90, 31, 0.18); color: #FF9C6D; border-color: rgba(255, 90, 31, 0.48); }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 12px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 12px 0; }
+    @media (max-width: 880px) {
       .grid-6, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .slide { padding: 28px; min-height: auto; }
+      .slide { padding: 26px; min-height: auto; }
     }
     .card {
-      background: var(--cream);
-      color: var(--ink);
-      border: 1px solid var(--black);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
       padding: 18px;
+      transition: transform 0.26s var(--spring), border-color 0.26s ease;
     }
-    .card-dark {
-      background: var(--black);
-      color: var(--cream);
-      border: 1px solid var(--black);
-      padding: 18px;
-    }
-    .card h3, .card-dark h3 { margin: 8px 0; font-size: 20px; }
-    .card p, .card-dark p { margin: 0; font-size: 14px; line-height: 1.45; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.28); }
+    .card.accent-lime { background: rgba(217, 255, 102, 0.07); border-color: rgba(217, 255, 102, 0.34); }
+    .card.accent-orange { background: rgba(255, 90, 31, 0.09); border-color: rgba(255, 90, 31, 0.38); }
+    .card h3 { margin: 8px 0; font-size: 19px; color: var(--cream); }
+    .card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #C4C0B6; }
     pre {
-      background: #141418;
+      background: #0B0C11;
       color: var(--lime);
       padding: 16px;
-      border: 1px solid #333;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow-x: auto;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.55;
       margin: 0;
     }
     .slide-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 18px;
-      border-top: 1px solid currentColor;
-      opacity: 0.78;
-      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      margin-top: 22px;
     }
+    .dot-nav { display: flex; gap: 8px; align-items: center; }
+    .dot-btn {
+      width: 10px; height: 10px; border-radius: 99px; border: none;
+      background: rgba(255, 255, 255, 0.2); cursor: pointer;
+      transition: width 0.3s var(--spring), background 0.3s ease;
+    }
+    .dot-btn.active { width: 28px; background: var(--orange); }
     @media print {
-      body { background: #fff; }
-      .deck-bar { display: none; }
-      .stage { display: block; padding: 0; }
-      .slide { display: flex !important; page-break-after: always; box-shadow: none; margin: 0 auto 24px; }
+      body { background: #fff; color: #111; }
+      .deck-bar, .dot-nav, .deck-progress-line { display: none; }
+      .slide { display: flex !important; page-break-after: always; box-shadow: none; background: #fff; color: #111; border: 1px solid #ccc; }
+      .card p, p.lead { color: #333; }
     }
   </style>
 </head>
 <body>
+  <div class="deck-progress-line" id="deck-progress-line"></div>
   <header class="deck-bar">
-    <div class="mono">REALITY CHECK ENGINE · PRESENTATION</div>
+    <div class="mono">REALITY CHECK ENGINE · FLAGSHIP DECK</div>
     <div class="deck-controls">
       <button class="deck-btn" id="prev-btn">← PREV</button>
-      <span class="mono" id="slide-counter">1 / 8</span>
+      <span class="mono" id="slide-counter">1 / 10</span>
       <button class="deck-btn" id="next-btn">NEXT →</button>
       <button class="deck-btn" onclick="window.print()">PRINT / PDF</button>
-      <a class="deck-btn primary" href="./index.html">OPEN APP ↗</a>
+      <a class="deck-btn primary" href="./index.html">OPEN STUDIO ↗</a>
     </div>
   </header>
 
   <main class="stage">
     <!-- Slide 1 -->
-    <section class="slide theme-dark active">
+    <section class="slide theme-ember active">
       <div>
-        <div class="mono kicker">01 · OVERVIEW · TINYFISH × PLAIN PYTHON × ADK</div>
-        <h1>Reality Check Engine.<br /><span style="color: var(--orange)">Claim to Source.</span></h1>
+        <div class="mono kicker">01 · OVERVIEW · TINYFISH × PLAIN PYTHON × LANGFUSE V5 × RBAC</div>
+        <h1>Reality Check Engine.<br /><span style="color: var(--orange)">Claim to Source Intelligence.</span></h1>
         <p class="lead">
-          A forensic web-verification application that takes any headline, statistic, or quote,
-          collects repeating articles via TinyFish Search &amp; Fetch, traces citations back to the
-          earliest primary source, and verifies every hop in deterministic Python.
+          A full-stack forensic web-verification platform with Role-Based Access Control (Admin &amp; Analyst Dashboards),
+          live TinyFish Search &amp; Fetch retrieval, anti-hallucination Plain-Python guardrails, real-time Langfuse v5 Cloud observability,
+          and cryptographically signed PDF audit dossiers.
         </p>
         <div class="tags">
-          <span class="tag tag-lime">TINYFISH-FIRST LIVE RUNS</span>
+          <span class="tag tag-lime">TINYFISH LIVE SEARCH + FETCH</span>
+          <span class="tag tag-orange">LANGFUSE V5 CLOUD TRACES</span>
           <span class="tag">PLAIN-PYTHON VERIFIER</span>
-          <span class="tag">FASTAPI SSE STREAM</span>
-          <span class="tag">OPTIONAL GEMINI ADK + LANGFUSE</span>
+          <span class="tag">ADMIN RBAC + SIGNED PDF</span>
         </div>
       </div>
-      <div class="slide-foot mono"><span>REALITY CHECK ENGINE</span><span>SLIDE 01</span></div>
+      <div class="slide-foot mono"><span>REALITY CHECK ENGINE</span><span>SLIDE 01 / 10</span></div>
     </section>
 
     <!-- Slide 2 -->
-    <section class="slide theme-cream">
+    <section class="slide">
       <div>
-        <div class="mono kicker">02 · PROBLEM STATEMENT</div>
-        <h2>Paste any claim.<br /><span style="color: var(--orange)">Expose how wording drifted.</span></h2>
+        <div class="mono kicker">02 · WHY VERIFICATION MATTERS</div>
+        <h2>Stop viral drift &amp; off-topic hallucinations.</h2>
         <p class="lead">
-          Viral headlines frequently round exact benchmarks, broaden narrow qualifiers, or invert
-          original caveats as stories are re-reported across blogs and social threads.
+          Downstream articles round numbers, flip caveats, or accidentally surface wrong-city search matches
+          (for example, searching <em>Brahmapur</em> and drifting into Hyderabad snippets). Our engine stops both.
         </p>
         <div class="grid-2">
-          <div class="card-dark">
-            <div class="mono" style="color: var(--lime)">ORIGINAL PRIMARY SOURCE</div>
+          <div class="card accent-lime">
+            <div class="mono" style="color: var(--lime)">CASE A · BENCHMARK DRIFT</div>
             <h3>“47.3% lower cost on batch-cached coding tasks; errors still occur.”</h3>
-            <p>Measured benchmark scope with explicit caveats and exact figures.</p>
+            <p>Flagged downstream as <strong style="color:var(--lime)">ROUNDED</strong> (50%) and <strong style="color:#FF9999">MISQUOTED</strong> (“eliminated hallucinations”).</p>
           </div>
-          <div class="card">
-            <div class="mono" style="color: var(--orange)">DOWNSTREAM RE-REPORTING</div>
-            <h3>“Cut inference costs by 50% across every task and eliminated hallucinations.”</h3>
-            <p>Flagged automatically as <strong style="background: var(--lime); padding: 1px 5px">ROUNDED</strong> and <strong>MISQUOTED</strong>.</p>
+          <div class="card accent-orange">
+            <div class="mono" style="color: var(--orange)">CASE B · GEO-RELEVANCE GUARDRAIL</div>
+            <h3>“Brahmapur is renamed from Berhampur” &amp; “Odisha formed 1 April 1936”</h3>
+            <p>Entity/date token filters drop irrelevant Hyderabad/off-topic pages before quotes are ever rendered.</p>
           </div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>PROBLEM STATEMENT</span><span>SLIDE 02</span></div>
+      <div class="slide-foot mono"><span>PROBLEM &amp; GUARDRAILS</span><span>SLIDE 02 / 10</span></div>
     </section>
 
     <!-- Slide 3 -->
-    <section class="slide theme-orange">
+    <section class="slide theme-ember">
       <div>
-        <div class="mono kicker">03 · HOW IT WORKS · THE PIPELINE</div>
-        <h2>Six steps, claim to verdict.</h2>
+        <div class="mono kicker">03 · SIX-STEP FORENSIC PIPELINE</div>
+        <h2>Six deterministic steps, claim to signed PDF.</h2>
         <div class="grid-6">
-          <div class="card"><div class="mono" style="color:var(--orange)">01</div><h3>Split</h3><p>Breaks claim into atomic statements (Python or Gemini ADK).</p></div>
-          <div class="card"><div class="mono" style="color:var(--orange)">02</div><h3>Ledger</h3><p>TinyFish Search + Fetch builds the repeat ledger.</p></div>
-          <div class="card"><div class="mono" style="color:var(--orange)">03</div><h3>Trace</h3><p>Locates the earliest primary announcement or paper.</p></div>
-          <div class="card"><div class="mono" style="color:var(--orange)">04</div><h3>Verify</h3><p>Plain Python checks live links, exact quotes, &amp; dates.</p></div>
+          <div class="card"><div class="mono" style="color:var(--orange)">01</div><h3>Split</h3><p>Decomposes claim into atomic statements with numbers &amp; dates.</p></div>
+          <div class="card"><div class="mono" style="color:var(--orange)">02</div><h3>Ledger</h3><p>TinyFish Search + Fetch builds repeat coverage ledger.</p></div>
+          <div class="card"><div class="mono" style="color:var(--orange)">03</div><h3>Trace</h3><p>Locates earliest primary announcement or historical record.</p></div>
+          <div class="card"><div class="mono" style="color:var(--orange)">04</div><h3>Verify</h3><p>Plain Python validates links, exact quotes, relevance &amp; dates.</p></div>
           <div class="card"><div class="mono" style="color:var(--orange)">05</div><h3>Verdict</h3><p>Rules Matches, Rounded, Changed, Misquoted, or None.</p></div>
-          <div class="card-dark"><div class="mono" style="color:var(--lime)">06</div><h3>Show</h3><p>Timeline UI with drift diff &amp; span waterfall.</p></div>
+          <div class="card accent-lime"><div class="mono" style="color:var(--lime)">06</div><h3>Show</h3><p>Diff timeline, Langfuse v5 trace link &amp; signed PDF.</p></div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>6-STEP ARCHITECTURE</span><span>SLIDE 03</span></div>
+      <div class="slide-foot mono"><span>ARCHITECTURE</span><span>SLIDE 03 / 10</span></div>
     </section>
 
     <!-- Slide 4 -->
-    <section class="slide theme-cream">
+    <section class="slide theme-lime">
       <div>
-        <div class="mono kicker">04 · TINYFISH-FIRST DESIGN</div>
-        <h2>Live out of the box with TinyFish.</h2>
-        <p class="lead">
-          Prioritizes TinyFish’s fast, zero-credit Search and Fetch endpoints so live traces complete
-          in seconds using only <code>TINYFISH_API_KEY</code>.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <div class="mono" style="color:var(--orange)">GET /v1/search</div>
-            <h3>Discovery</h3>
-            <p>Finds repeating articles and official primary-source candidates with date hints.</p>
+        <div class="mono kicker">04 · RBAC · ADMIN PRIVILEGES &amp; USER WORKFLOWS</div>
+        <h2>Dedicated Admin Console &amp; Personal Dashboards.</h2>
+        <div class="grid-2">
+          <div class="card accent-orange">
+            <div class="mono" style="color: var(--orange)">ADMIN PRIVILEGES (admin / Admin@12345)</div>
+            <h3>Full User Governance &amp; Audit</h3>
+            <p>
+              • Create new analyst/admin accounts (e.g. <strong>Adityakumar</strong> / <em>Aditya WIPRO</em> / <code>adityawipro.com</code> / <code>user@123</code>)<br />
+              • Live search box + instant user dropdown selector<br />
+              • Edit roles, status, passwords &amp; PDF signature lines<br />
+              • Delete accounts &amp; audit every user's past fact-checks &amp; Langfuse traces
+            </p>
           </div>
-          <div class="card">
-            <div class="mono" style="color:var(--orange)">POST /v1/fetch</div>
-            <h3>Batch Extraction</h3>
-            <p>Renders up to 10 URLs in parallel into clean markdown for quote &amp; date extraction.</p>
-          </div>
-          <div class="card-dark">
-            <div class="mono" style="color:var(--lime)">OPTIONAL UPGRADE</div>
-            <h3>Gemini ADK</h3>
-            <p>Add <code>GEMINI_API_KEY</code> in <code>.env</code> anytime to switch Steps 01 &amp; 05 to <code>gemini-3.8-flash</code>.</p>
+          <div class="card accent-lime">
+            <div class="mono" style="color: var(--lime)">ANALYST DASHBOARD &amp; SIGNED PDF</div>
+            <h3>Attributed Evidence Dossiers</h3>
+            <p>
+              • Tracks total facts performed, verified hops &amp; latency per user<br />
+              • Searchable history table with one-click timeline reload<br />
+              • Exports single-run or full-list <strong>Signed PDF</strong> stamped with Full Name, <em>Logged in as</em>, Timestamp &amp; Signature block
+            </p>
           </div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>TINYFISH INTEGRATION</span><span>SLIDE 04</span></div>
+      <div class="slide-foot mono"><span>RBAC &amp; SIGNED EXPORTS</span><span>SLIDE 04 / 10</span></div>
     </section>
 
     <!-- Slide 5 -->
-    <section class="slide theme-dark">
+    <section class="slide">
       <div>
-        <div class="mono kicker">05 · DETERMINISTIC GUARDRAILS</div>
-        <h2>Plain-Python verification drops hallucinations.</h2>
+        <div class="mono kicker">05 · LIVE CASE STUDY · ADITYAKUMAR TRACE</div>
+        <h2>Odisha State Formation (1 April 1936).</h2>
         <p class="lead">
-          Before any verdict is ruled in Step 05, <code>backend/verifier.py</code> enforces three hard checks
-          without an LLM in the loop.
+          Executed live as user <strong>Adityakumar</strong> (<em>Aditya WIPRO</em>):
+          “Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.”
         </p>
         <div class="grid-3">
-          <div class="card">
-            <div class="mono" style="color:var(--orange)">CHECK 1</div>
-            <h3>Live Link</h3>
-            <p>Rejects 404/5xx or unreachable mirrors before they can appear in the timeline.</p>
+          <div class="card accent-lime">
+            <div class="mono" style="color: var(--lime)">HISTORICAL RECORD (1936)</div>
+            <h3>Orissa Province — 1 April 1936</h3>
+            <p>Constituted as a separate British Indian province under the Government of India Act 1935 — celebrated annually as <strong>Utkal Dibas (Odisha Day)</strong>.</p>
           </div>
           <div class="card">
-            <div class="mono" style="color:var(--orange)">CHECK 2</div>
-            <h3>Word-for-Word Quote</h3>
-            <p>Normalizes typography &amp; HTML to prove the cited sentence actually exists on the page.</p>
+            <div class="mono" style="color: var(--cyan)">LINGUISTIC MILESTONE</div>
+            <h3>First Linguistic State Pre-1947</h3>
+            <p>Carved out primarily on the basis of the Odia-speaking population from Bihar &amp; Orissa, Madras, and Central Provinces — 11 years before India's 1947 independence.</p>
           </div>
-          <div class="card">
-            <div class="mono" style="color:var(--orange)">CHECK 3</div>
-            <h3>Date Order</h3>
-            <p>Flags and drops repeat articles whose date precedes the claimed primary source.</p>
+          <div class="card accent-orange">
+            <div class="mono" style="color: var(--orange)">PLAIN-PYTHON GUARDRAIL</div>
+            <h3>Relevance + Date Verification</h3>
+            <p>Verifies exact historical sentences, checks live HTTP status (&lt; 400), and orders primary 1936 decrees ahead of secondary articles.</p>
           </div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>STEP 04 VERIFY</span><span>SLIDE 05</span></div>
+      <div class="slide-foot mono"><span>ELABORATED CASE STUDY</span><span>SLIDE 05 / 10</span></div>
     </section>
 
     <!-- Slide 6 -->
-    <section class="slide theme-cream">
+    <section class="slide theme-ember">
       <div>
-        <div class="mono kicker">06 · INTERACTIVE TIMELINE UI</div>
-        <h2>Visual drift inspection &amp; span waterfall.</h2>
-        <div class="grid-2">
+        <div class="mono kicker">06 · LANGFUSE V5 CLOUD OBSERVABILITY</div>
+        <h2>Full OpenTelemetry Spans, I/O Payloads &amp; Scores.</h2>
+        <p class="lead">
+          Connected live to <code>https://us.cloud.langfuse.com</code> via <code>langfuse==5.3.0</code> (`backend/observability.py`).
+          Every pipeline execution logs hierarchical spans, user attribution, evaluation scores, and a direct Cloud link.
+        </p>
+        <div class="grid-3">
           <div class="card">
-            <div class="mono" style="color:var(--orange)">FORENSIC INTERFACE</div>
-            <h3>What the UI Displays</h3>
-            <p>
-              • Live 6-step SSE progress bar &amp; streaming logs<br />
-              • Horizontal Primary → Hop citation flow graph<br />
-              • Inline word-by-word drift &amp; numeric highlights<br />
-              • Dropped verification failures box &amp; JSON/MD export
-            </p>
+            <div class="mono" style="color: var(--lime)">SEMANTIC AS_TYPE SPANS</div>
+            <h3>7 Observation Types</h3>
+            <p><code>00 Pipeline</code> (chain), <code>01 Split</code> (agent/generation), <code>02 Ledger</code> (retriever), <code>03 Trace</code> (tool), <code>04 Verify</code> (guardrail), <code>05 Verdict</code> (evaluator), <code>06 Show</code> (chain).</p>
           </div>
-          <div class="card-dark">
-            <div class="mono" style="color:var(--lime)">OBSERVABILITY</div>
-            <h3>Span Waterfall &amp; Langfuse</h3>
-            <p>
-              Every model, TinyFish tool, Python verifier, and pipeline phase records exact millisecond
-              duration into the waterfall view — and forwards spans to Langfuse when configured.
-            </p>
+          <div class="card">
+            <div class="mono" style="color: var(--cyan)">EVALUATION SCORES</div>
+            <h3>Automated Quality Metrics</h3>
+            <p>Calls <code>create_score</code> for <code>verdict</code> (categorical), <code>confidence</code>, <code>verified_hops</code>, and <code>dropped_failures</code> on every trace.</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="color: var(--orange)">CLICKABLE UI INSPECTOR</div>
+            <h3>OPEN IN LANGFUSE ↗</h3>
+            <p>Surfaces deep-linked <code>langfuse_trace_url</code> in both Checker &amp; Trace Explorer plus click-to-inspect JSON input/output payloads per span.</p>
           </div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>STEP 06 SHOW</span><span>SLIDE 06</span></div>
+      <div class="slide-foot mono"><span>LANGFUSE V5 TELEMETRY</span><span>SLIDE 06 / 10</span></div>
     </section>
 
     <!-- Slide 7 -->
-    <section class="slide theme-cream">
+    <section class="slide">
       <div>
-        <div class="mono kicker">07 · REPOSITORY &amp; CODE STRUCTURE</div>
-        <h2>Clean backend + standalone frontend.</h2>
+        <div class="mono kicker">07 · ANTI-HALLUCINATION VERIFIER</div>
+        <h2>Plain Python enforces 4 deterministic checks.</h2>
         <div class="grid-2">
-          <pre>backend/
-├── app.py              # FastAPI REST + SSE
-├── pipeline.py         # 6-step orchestrator
-├── tinyfish_client.py  # Search &amp; Fetch client
-├── adk_agents.py       # Simple + ADK Split/Verdict
-├── verifier.py         # Plain-Python checks
-├── observability.py    # Langfuse + local spans
-└── demo_data.py        # Instant demo timeline</pre>
-          <pre>frontend/
-├── index.html          # Command-center UI
-├── styles.css          # Editorial grid styling
-├── app.js              # SSE + diff + waterfall
-└── presentation.html   # This slide deck
-
-tests/
-├── test_api.py         # Health, demo, SSE, UI
-├── test_pipeline.py    # Live &amp; TinyFish-only
-└── test_verifier.py    # Quotes, links, dates</pre>
+          <div class="card"><div class="mono" style="color:var(--orange)">01 · LIVE HTTP CHECK</div><h3>No Dead / Hallucinated Links</h3><p>Drops 404/5xx URLs and unreachable mirrors before any timeline node is built.</p></div>
+          <div class="card"><div class="mono" style="color:var(--orange)">02 · EXACT QUOTE MATCH</div><h3>Typography-Normalized Substring</h3><p>Strips HTML/smart-quotes and proves the cited sentence exists verbatim on the page.</p></div>
+          <div class="card"><div class="mono" style="color:var(--lime)">03 · RELEVANCE FILTER</div><h3>Zero Off-Topic Drift</h3><p>Requires specific claim entities/numbers/years so unrelated city/topic matches (e.g. Hyderabad vs. Brahmapur) are automatically rejected.</p></div>
+          <div class="card"><div class="mono" style="color:var(--cyan)">04 · CHRONOLOGICAL ORDER</div><h3>Primary-First Timeline</h3><p>Flags and drops repeat hops whose publication date precedes the earliest primary record.</p></div>
         </div>
       </div>
-      <div class="slide-foot mono"><span>CODEBASE MAP</span><span>SLIDE 07</span></div>
+      <div class="slide-foot mono"><span>STEP 04 GUARDRAILS</span><span>SLIDE 07 / 10</span></div>
     </section>
 
     <!-- Slide 8 -->
-    <section class="slide theme-dark">
+    <section class="slide">
       <div>
-        <div class="mono kicker">08 · STEP-BY-STEP EXECUTION</div>
-        <h2>Run in two terminals.</h2>
+        <div class="mono kicker">08 · FLAGSHIP INTERFACE &amp; MOTION DESIGN</div>
+        <h2>Obsidian dark-glass command center.</h2>
         <div class="grid-2">
-          <div>
-            <div class="mono" style="color: var(--lime); margin-bottom: 8px">TERMINAL 1 — BACKEND (:8000)</div>
-            <pre>.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000</pre>
+          <div class="card accent-lime">
+            <div class="mono" style="color:var(--lime)">PRO MOTION SYSTEM</div>
+            <h3>Choreographed Micro-Interactions</h3>
+            <p>
+              • Spring-physics morphing nav pill glider<br />
+              • Cursor-tracking radial spotlights &amp; 3D card micro-tilt<br />
+              • Conic rotating rim lights &amp; pipeline laser scan beam<br />
+              • Ease-out-expo count-up KPIs &amp; animated SVG confidence rings
+            </p>
           </div>
-          <div>
-            <div class="mono" style="color: var(--orange); margin-bottom: 8px">TERMINAL 2 — FRONTEND (:3000)</div>
-            <pre>.\.venv\Scripts\python.exe -m http.server 3000 --bind 127.0.0.1 --directory frontend</pre>
+          <div class="card accent-orange">
+            <div class="mono" style="color:var(--orange)">EXPORTS &amp; DELIVERABLES</div>
+            <h3>Standalone Offline + Video</h3>
+            <p>
+              • <code>trail.html</code> self-contained interactive forensic report<br />
+              • <code>demo_video.mp4</code> AI-narrated 1080p HD walkthrough<br />
+              • <code>Reality_Check_Engine.pptx</code> updated slide deck<br />
+              • JSON, Markdown &amp; signed multi-check PDF exports
+            </p>
           </div>
         </div>
-        <p class="lead" style="margin-top: 22px">
-          Run <code>.\.venv\Scripts\pytest.exe -v</code> for the 11 automated tests, and see
-          <code>EXECUTION_GUIDE.md</code> for the full walkthrough.
-        </p>
       </div>
-      <div class="slide-foot mono"><span>EXECUTION &amp; TESTING</span><span>SLIDE 08</span></div>
+      <div class="slide-foot mono"><span>UI &amp; DELIVERABLES</span><span>SLIDE 08 / 10</span></div>
     </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div>
+        <div class="mono kicker">09 · REPOSITORY &amp; ARCHITECTURE MAP</div>
+        <h2>Clean Python backend + zero-build dark-glass UI.</h2>
+        <div class="grid-2">
+          <pre>backend/
+├── app.py              # FastAPI REST, SSE, Auth &amp; Admin API
+├── auth.py             # PBKDF2 + HMAC Bearer token auth
+├── database.py         # SQLite users, checks &amp; Langfuse URLs
+├── pipeline.py         # 6-step TinyFish + Langfuse v5 runner
+├── tinyfish_client.py  # Search &amp; parallel batch Fetch
+├── verifier.py         # Relevance, link, quote &amp; date checks
+├── observability.py    # Langfuse v5 spans, scores &amp; trace URLs
+└── pdf_report.py       # Signed dossier PDFs (fpdf2)</pre>
+          <pre>frontend/ &amp; scripts/ &amp; tests/
+├── frontend/index.html         # Auth, Checker, Dashboard, Traces, Admin
+├── frontend/styles.css         # Obsidian glass + spring choreography
+├── frontend/app.js             # Glider, spotlight, SSE &amp; span I/O UI
+├── frontend/presentation.html  # 10-slide interactive deck
+├── scripts/build_demo_video.py # AI-narrated 1080p HD demo generator
+├── scripts/export_trail_html.py# Live Odisha standalone trail.html
+└── tests/ (20 passing tests)   # API, RBAC, PDF, Verifier, Langfuse v5</pre>
+        </div>
+      </div>
+      <div class="slide-foot mono"><span>CODEBASE MAP</span><span>SLIDE 09 / 10</span></div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide theme-lime">
+      <div>
+        <div class="mono kicker">10 · RUN, VERIFY &amp; CREDENTIALS</div>
+        <h2>Ready to inspect live on localhost.</h2>
+        <div class="grid-2">
+          <div>
+            <div class="mono" style="color: var(--lime); margin-bottom: 8px">SERVERS &amp; TESTS (20/20 PASSING)</div>
+            <pre>Backend  : .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+Frontend : .\.venv\Scripts\python.exe -m http.server 3000 --bind 127.0.0.1 --directory frontend
+Pytest   : .\.venv\Scripts\pytest.exe -v   # 20 passed</pre>
+          </div>
+          <div>
+            <div class="mono" style="color: var(--orange); margin-bottom: 8px">DEMO ACCOUNTS</div>
+            <pre>Admin    : admin / Admin@12345 (Full RBAC privileges)
+User WIP : Adityakumar / user@123 (Aditya WIPRO · adityawipro.com)
+User #1  : aditya / Aditya@123
+User #2  : priya / Priya@123
+User #3  : rohan / Rohan@123</pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot mono"><span>GITHUB.COM/ADITYAKUMARPATTNAIK143/GOAVO</span><span>SLIDE 10 / 10</span></div>
+    </section>
+
+    <div class="dot-nav" id="dot-nav" aria-label="Slide selector"></div>
   </main>
 
   <script>
     const slides = Array.from(document.querySelectorAll(".slide"));
     const counter = document.getElementById("slide-counter");
+    const progressLine = document.getElementById("deck-progress-line");
+    const dotNav = document.getElementById("dot-nav");
     let current = 0;
+
+    slides.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.className = "dot-btn";
+      b.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+      b.addEventListener("click", () => showSlide(idx));
+      dotNav.appendChild(b);
+    });
+    const dots = Array.from(dotNav.querySelectorAll(".dot-btn"));
 
     function showSlide(index) {
       current = Math.max(0, Math.min(slides.length - 1, index));
       slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
       counter.textContent = `${current + 1} / ${slides.length}`;
+      progressLine.style.width = `${((current + 1) / slides.length) * 100}%`;
     }
 
     document.getElementById("prev-btn").addEventListener("click", () => showSlide(current - 1));
@@ -403,6 +505,7 @@ tests/
         showSlide(current - 1);
       }
     });
+    showSlide(0);
   </script>
 </body>
 </html>

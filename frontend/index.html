@@ -10,200 +10,540 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-auroras" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark"></span>
         <span class="mono-label">REALITY CHECK ENGINE</span>
-        <span class="brand-sub mono-label">TINYFISH × PLAIN PYTHON × ADK</span>
+        <span class="brand-sub mono-label">TINYFISH × LANGFUSE × RBAC</span>
       </div>
+
+      <nav class="nav-tabs hidden" id="nav-tabs">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
+        <button type="button" class="tab-btn active" data-view="checker">Fact Checker</button>
+        <button type="button" class="tab-btn" data-view="dashboard">My Dashboard</button>
+        <button type="button" class="tab-btn" data-view="traces">Langfuse Traces</button>
+        <button type="button" class="tab-btn admin-only hidden" data-view="admin" id="tab-admin">Admin Console</button>
+      </nav>
+
       <div class="topbar-right">
-        <a href="./presentation.html" target="_blank" class="nav-link mono-label">SLIDE DECK ↗</a>
+        <a href="./presentation.html" target="_blank" class="nav-link mono-label">DECK ↗</a>
         <div class="env-pills" id="env-pills">
           <span class="env-pill" id="pill-tinyfish">TINYFISH: …</span>
-          <span class="env-pill" id="pill-gemini">ENGINE: …</span>
           <span class="env-pill" id="pill-langfuse">TRACE: …</span>
+        </div>
+        <div class="user-badge hidden" id="user-badge">
+          <span class="mono-label" id="logged-in-label">LOGGED IN AS —</span>
+          <button type="button" class="btn-logout mono-label" id="btn-logout">Sign Out</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow mono-label">
-            <span class="pulse-dot"></span>
-            03 · FORENSIC CLAIM-TO-SOURCE ENGINE
-          </div>
-          <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="login-shell">
+      <div class="login-grid">
+        <div class="login-hero">
+          <div class="eyebrow mono-label"><span class="pulse-dot"></span> SECURE ACCESS · USER &amp; ADMIN PORTAL</div>
+          <h1>Sign in to trace claims &amp; audit trails.</h1>
           <p class="subtitle">
-            Follow every repeating article back to the earliest primary record. Inspect exact word-level drift,
-            prune unverified links in deterministic Python, and flag what was rounded, changed, or misquoted.
+            Log in with a <strong>User account</strong> to run TinyFish fact checks, track every fact performed on your personal dashboard, and download signed PDF dossiers — or sign in as <strong>Admin</strong> to manage all users and inspect system-wide Langfuse traces.
           </p>
 
-          <div class="preset-row">
-            <span class="mono-label preset-title">QUICK TRY:</span>
-            <button type="button" class="preset-chip" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
-            <button type="button" class="preset-chip" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
-            <button type="button" class="preset-chip" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
-          </div>
-        </div>
-
-        <aside class="hero-telemetry">
-          <div class="telemetry-card">
-            <div class="mono-label telemetry-kicker">VERDICT TAXONOMY</div>
-            <div class="taxonomy-stack">
-              <div class="tax-row"><span class="flag-tag flag-ORIGINAL">ORIGINAL</span><span>Earliest primary record</span></div>
-              <div class="tax-row"><span class="flag-tag flag-MATCHES">MATCHES</span><span>Faithful wording preserved</span></div>
-              <div class="tax-row"><span class="flag-tag flag-ROUNDED">ROUNDED</span><span>Numbers smoothed / widened</span></div>
-              <div class="tax-row"><span class="flag-tag flag-CHANGED">CHANGED</span><span>Scope or phrasing altered</span></div>
-              <div class="tax-row"><span class="flag-tag flag-MISQUOTED">MISQUOTED</span><span>Reversed or unsupported</span></div>
+          <div class="cred-box">
+            <div class="mono-label cred-head">QUICK-FILL DEMO CREDENTIALS</div>
+            <div class="cred-grid">
+              <button type="button" class="cred-chip" style="--stagger:0" data-user="admin" data-pass="Admin@12345">
+                <span class="mono-label">ADMIN · FULL PRIVILEGES</span>
+                <strong>admin</strong> / Admin@12345
+              </button>
+              <button type="button" class="cred-chip cred-chip-accent" style="--stagger:1" data-user="Adityakumar" data-pass="user@123">
+                <span class="mono-label">ADITYA WIPRO</span>
+                <strong>Adityakumar</strong> / user@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:2" data-user="aditya" data-pass="Aditya@123">
+                <span class="mono-label">USER #1</span>
+                <strong>aditya</strong> / Aditya@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:3" data-user="priya" data-pass="Priya@123">
+                <span class="mono-label">USER #2</span>
+                <strong>priya</strong> / Priya@123
+              </button>
+              <button type="button" class="cred-chip" style="--stagger:4" data-user="rohan" data-pass="Rohan@123">
+                <span class="mono-label">USER #3</span>
+                <strong>rohan</strong> / Rohan@123
+              </button>
             </div>
           </div>
-        </aside>
-      </div>
+        </div>
 
-      <div class="claim-box">
-        <div class="claim-box-head">
-          <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
-          <span class="mono-label char-count" id="char-count">0 chars</span>
-        </div>
-        <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
-        <div class="claim-actions">
-          <div class="controls-left">
-            <label class="mono-label inline-field">
-              MAX SOURCES
-              <select id="target-rows">
-                <option value="4">4</option>
-                <option value="6" selected>6</option>
-                <option value="8">8</option>
-                <option value="10">10</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
-            <label class="mono-label inline-check">
-              <input type="checkbox" id="chk-auto-pdf" checked />
-              AUTO-SAVE PDF
-            </label>
-          </div>
-          <div class="controls-right">
-            <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
-            <button type="button" class="btn btn-primary" id="btn-run">
-              <span class="btn-dot"></span>
-              Trace Claim (TinyFish)
-            </button>
-          </div>
-        </div>
-        <div id="config-banner" class="banner hidden"></div>
+        <form id="login-form" class="login-card">
+          <div class="mono-label" style="color: var(--orange); margin-bottom: 8px;">ACCOUNT SIGN IN</div>
+          <h2>Enter Credentials</h2>
+          <label class="field-group">
+            <span class="mono-label">USERNAME</span>
+            <input type="text" id="login-username" required placeholder="e.g. aditya or admin" />
+          </label>
+          <label class="field-group">
+            <span class="mono-label">PASSWORD</span>
+            <input type="password" id="login-password" required placeholder="Enter password" />
+          </label>
+          <div id="login-error" class="banner hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="btn-login-submit">Sign In</button>
+        </form>
       </div>
     </section>
 
-    <section class="pipeline-strip">
-      <div class="section-head">
-        <div class="pipeline-title">
-          <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="progress-fill"></div>
+    <!-- VIEW 1: FACT CHECKER -->
+    <section id="view-checker" class="app-view hidden">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow mono-label">
+              <span class="pulse-dot"></span>
+              03 · FORENSIC CLAIM-TO-SOURCE ENGINE
+            </div>
+            <h1>Paste any claim.<br /><span class="accent-orange">Trace it to the source.</span></h1>
+            <p class="subtitle">
+              Every fact check you run is saved to your personal dashboard and traced in the Langfuse span explorer,
+              with one-click signed PDF generation.
+            </p>
+
+            <div class="preset-row">
+              <span class="mono-label preset-title">QUICK TRY:</span>
+              <button type="button" class="preset-chip" style="--stagger:0" data-claim="Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.">Odisha 1936 Statehood</button>
+              <button type="button" class="preset-chip" style="--stagger:1" data-claim="brahmapur is just renamed from berhampur">Brahmapur / Berhampur</button>
+              <button type="button" class="preset-chip" style="--stagger:2" data-claim="Mistral Vibe is an open-source coding agent for your terminal.">Mistral Vibe CLI</button>
+              <button type="button" class="preset-chip" style="--stagger:3" data-claim="OpenAI raised $122 billion to accelerate the next phase of AI.">OpenAI Funding</button>
+              <button type="button" class="preset-chip" style="--stagger:4" data-claim="Python 3.14 was released with free-threaded support improvements.">Python 3.14</button>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry">
+            <div class="telemetry-card">
+              <div class="mono-label telemetry-kicker">SESSION ATTRIBUTION</div>
+              <div class="taxonomy-stack">
+                <div class="tax-row"><span class="mono-label">ANALYST</span><strong id="hero-analyst-name">—</strong></div>
+                <div class="tax-row"><span class="mono-label">LOGGED IN AS</span><strong id="hero-analyst-user">—</strong></div>
+                <div class="tax-row"><span class="mono-label">FACTS RUN</span><strong id="hero-analyst-count">0</strong></div>
+                <div class="tax-row"><span class="flag-tag flag-ROUNDED">AUTO-SAVED</span><span>Synced to Dashboard &amp; Traces</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="claim-box">
+          <div class="claim-box-head">
+            <label for="claim-input" class="mono-label">INPUT CLAIM OR HEADLINE</label>
+            <span class="mono-label char-count" id="char-count">0 chars</span>
+          </div>
+          <textarea id="claim-input" rows="3" placeholder="Paste any claim, headline, or stat to trace back to its earliest primary source..."></textarea>
+          <div class="claim-actions">
+            <div class="controls-left">
+              <label class="mono-label inline-field">
+                MAX SOURCES
+                <select id="target-rows">
+                  <option value="4">4</option>
+                  <option value="6" selected>6</option>
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-ghost" id="btn-sample">Load Demo Claim</button>
+              <label class="mono-label inline-check">
+                <input type="checkbox" id="chk-auto-pdf" checked />
+                AUTO-SAVE PDF
+              </label>
+            </div>
+            <div class="controls-right">
+              <button type="button" class="btn btn-secondary" id="btn-demo">Demo Mode</button>
+              <button type="button" class="btn btn-primary" id="btn-run">
+                <span class="btn-dot"></span>
+                Trace Claim (TinyFish)
+              </button>
+            </div>
+          </div>
+          <div id="config-banner" class="banner hidden"></div>
+        </div>
+      </section>
+
+      <section class="pipeline-strip">
+        <div class="section-head">
+          <div class="pipeline-title">
+            <span class="mono-label">HOW IT WORKS · 6-STEP PIPELINE</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="pipeline-right">
+            <span class="mono-label timer-pill" id="run-timer">0.00s</span>
+            <span class="mono-label status-badge" id="run-status">IDLE</span>
           </div>
         </div>
-        <span class="mono-label status-badge" id="run-status">IDLE</span>
-      </div>
 
-      <div class="steps-grid" id="steps-grid">
-        <article class="step-card" data-step="01 Split">
-          <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Split</h3>
-          <p>Breaks pasted claim into atomic checkable statements.</p>
-        </article>
-        <article class="step-card" data-step="02 Ledger">
-          <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Ledger</h3>
-          <p>TinyFish Search + Fetch gathers repeating coverage.</p>
-        </article>
-        <article class="step-card" data-step="03 Trace">
-          <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Trace</h3>
-          <p>Finds earliest primary announcement, repo, or report.</p>
-        </article>
-        <article class="step-card" data-step="04 Verify">
-          <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Verify</h3>
-          <p>Plain Python verifies live links, exact quotes, &amp; dates.</p>
-        </article>
-        <article class="step-card" data-step="05 Verdict">
-          <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Verdict</h3>
-          <p>Rules matches, rounded, changed, misquoted, or none.</p>
-        </article>
-        <article class="step-card step-card-dark" data-step="06 Show">
-          <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
-          <h3>Show</h3>
-          <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
-        </article>
-      </div>
+        <div class="steps-grid" id="steps-grid">
+          <article class="step-card" style="--stagger:0" data-step="01 Split">
+            <div class="step-top"><span class="step-num mono-label">01</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Split</h3>
+            <p>Breaks pasted claim into atomic checkable statements.</p>
+          </article>
+          <article class="step-card" style="--stagger:1" data-step="02 Ledger">
+            <div class="step-top"><span class="step-num mono-label">02</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Ledger</h3>
+            <p>TinyFish Search + Fetch gathers repeating coverage.</p>
+          </article>
+          <article class="step-card" style="--stagger:2" data-step="03 Trace">
+            <div class="step-top"><span class="step-num mono-label">03</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Trace</h3>
+            <p>Finds earliest primary announcement, repo, or report.</p>
+          </article>
+          <article class="step-card" style="--stagger:3" data-step="04 Verify">
+            <div class="step-top"><span class="step-num mono-label">04</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Verify</h3>
+            <p>Plain Python checks live links, exact quotes, &amp; dates.</p>
+          </article>
+          <article class="step-card" style="--stagger:4" data-step="05 Verdict">
+            <div class="step-top"><span class="step-num mono-label">05</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Verdict</h3>
+            <p>Rules matches, rounded, changed, misquoted, or none.</p>
+          </article>
+          <article class="step-card step-card-dark" style="--stagger:5" data-step="06 Show">
+            <div class="step-top"><span class="step-num mono-label">06</span><span class="step-state mono-label">WAIT</span></div>
+            <h3>Show</h3>
+            <p>Renders diff timeline, flow graph, &amp; span waterfall.</p>
+          </article>
+        </div>
 
-      <div id="live-logs" class="live-logs hidden"></div>
+        <div id="live-logs" class="live-logs hidden"></div>
+      </section>
+
+      <section id="results-section" class="results-section hidden">
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">STATEMENTS</div>
+            <div class="kpi-value" id="kpi-statements">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">VERIFIED HOPS</div>
+            <div class="kpi-value" id="kpi-kept">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">DROPPED FAILURES</div>
+            <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="mono-label kpi-label">PIPELINE LATENCY</div>
+            <div class="kpi-value" id="kpi-latency">0 ms</div>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <div>
+            <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
+            <h2 id="results-title">Statement Rulings</h2>
+          </div>
+          <div class="results-toolbar">
+            <div class="verdict-filters" id="verdict-filters">
+              <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+              <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
+              <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
+              <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
+              <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
+              <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
+              <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
+              <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
+          <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
+          <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+        </div>
+
+        <div id="verdicts-container" class="verdicts-container"></div>
+
+        <section class="trace-panel">
+          <div class="section-head">
+            <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
+            <div class="section-head-actions">
+              <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+              <a id="langfuse-open-link" class="langfuse-link mono-label hidden" href="#" target="_blank" rel="noopener noreferrer">OPEN IN LANGFUSE ↗</a>
+            </div>
+          </div>
+          <div class="waterfall-list" id="waterfall-list"></div>
+          <pre id="checker-span-io" class="trace-io hidden"></pre>
+        </section>
+      </section>
     </section>
 
-    <section id="results-section" class="results-section hidden">
-      <div class="kpi-grid" id="kpi-grid">
+    <!-- VIEW 2: USER DASHBOARD -->
+    <section id="view-dashboard" class="app-view hidden">
+      <div class="panel-header">
+        <div>
+          <div class="mono-label" style="color: var(--orange)">USER DASHBOARD · PERSONAL FACT-CHECK ARCHIVE</div>
+          <h2 id="dash-heading">My Fact-Check Activity</h2>
+          <p class="muted-note" id="dash-identity-line">Signed in as —</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" id="btn-dash-pdf">Download Signed List PDF</button>
+          <button type="button" class="btn btn-dark-outline" id="btn-dash-refresh">Refresh</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="mono-label kpi-label">STATEMENTS</div>
-          <div class="kpi-value" id="kpi-statements">0</div>
+          <div class="mono-label kpi-label">TOTAL FACTS PERFORMED</div>
+          <div class="kpi-value" id="dash-total-facts">0</div>
         </div>
         <div class="kpi-card">
           <div class="mono-label kpi-label">VERIFIED HOPS</div>
-          <div class="kpi-value" id="kpi-kept">0</div>
+          <div class="kpi-value" id="dash-total-hops">0</div>
         </div>
         <div class="kpi-card">
           <div class="mono-label kpi-label">DROPPED FAILURES</div>
-          <div class="kpi-value kpi-warn" id="kpi-dropped">0</div>
+          <div class="kpi-value kpi-warn" id="dash-total-dropped">0</div>
         </div>
         <div class="kpi-card">
-          <div class="mono-label kpi-label">PIPELINE LATENCY</div>
-          <div class="kpi-value" id="kpi-latency">0 ms</div>
+          <div class="mono-label kpi-label">AVG LATENCY</div>
+          <div class="kpi-value" id="dash-avg-latency">0 ms</div>
         </div>
       </div>
 
-      <div class="results-header">
+      <div class="filter-bar">
+        <input type="text" id="dash-search" placeholder="Filter your performed claims..." />
+        <select id="dash-verdict-filter">
+          <option value="">All Verdicts</option>
+          <option value="MATCHES">MATCHES</option>
+          <option value="ROUNDED">ROUNDED</option>
+          <option value="CHANGED">CHANGED</option>
+          <option value="MISQUOTED">MISQUOTED</option>
+          <option value="NO_SOURCE_FOUND">NO_SOURCE_FOUND</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>CLAIM</th>
+              <th>VERDICT</th>
+              <th>MODE</th>
+              <th>HOPS / DROPPED</th>
+              <th>LATENCY</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LANGFUSE & OBSERVABILITY TRACE EXPLORER -->
+    <section id="view-traces" class="app-view hidden">
+      <div class="panel-header">
         <div>
-          <div class="mono-label">VERDICT &amp; CITATION TIMELINE</div>
-          <h2 id="results-title">Statement Rulings</h2>
+          <div class="mono-label" style="color: var(--orange)">LANGFUSE-STYLE OBSERVABILITY · SPANS &amp; TELEMETRY</div>
+          <h2>Trace Explorer</h2>
+          <p class="muted-note" id="lf-status-line">Inspect model, TinyFish tool, and Python verification spans across runs.</p>
         </div>
-        <div class="results-toolbar">
-          <div class="verdict-filters" id="verdict-filters">
-            <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
-            <button type="button" class="filter-btn" data-filter="MATCHES">MATCHES</button>
-            <button type="button" class="filter-btn" data-filter="ROUNDED">ROUNDED</button>
-            <button type="button" class="filter-btn" data-filter="CHANGED">CHANGED</button>
-            <button type="button" class="filter-btn" data-filter="MISQUOTED">MISQUOTED</button>
-            <button type="button" class="filter-btn" data-filter="NO_SOURCE_FOUND">NO SOURCE</button>
-          </div>
-          <div class="export-actions">
-            <button type="button" class="btn btn-pdf" id="btn-export-pdf" disabled>Download PDF</button>
-            <button type="button" class="btn btn-dark-outline" id="btn-export-md">Export MD</button>
-            <button type="button" class="btn btn-dark-outline" id="btn-export-json">Export JSON</button>
-          </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-dark-outline" id="btn-traces-refresh">Refresh Traces</button>
         </div>
       </div>
 
-      <div id="pdf-ready-bar" class="pdf-ready-bar hidden">
-        <span class="mono-label" id="pdf-ready-text">GENERATING PDF REPORT…</span>
-        <a id="pdf-download-link" class="btn btn-primary" download="reality-check.pdf" href="#">Download PDF</a>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">TOTAL TRACES</div>
+          <div class="kpi-value" id="tr-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">TOTAL SPANS</div>
+          <div class="kpi-value" id="tr-spans">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">ERROR SPANS</div>
+          <div class="kpi-value kpi-warn" id="tr-errors">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-label kpi-label">AVG TRACE LATENCY</div>
+          <div class="kpi-value" id="tr-avg-ms">0 ms</div>
+        </div>
       </div>
 
-      <div id="verdicts-container" class="verdicts-container"></div>
-
-      <section class="trace-panel">
-        <div class="section-head">
-          <span class="mono-label">06 · EXECUTION &amp; LANGFUSE SPAN WATERFALL</span>
-          <span class="mono-label" id="langfuse-badge">LOCAL SPANS</span>
+      <div class="traces-split">
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>RUN ID</th>
+                <th>USER</th>
+                <th>CLAIM</th>
+                <th>VERDICT</th>
+                <th>LATENCY</th>
+              </tr>
+            </thead>
+            <tbody id="traces-tbody"></tbody>
+          </table>
         </div>
-        <div class="waterfall-list" id="waterfall-list"></div>
-      </section>
+
+        <div class="trace-panel" id="trace-inspector">
+          <div class="section-head">
+            <span class="mono-label">SPAN WATERFALL INSPECTOR</span>
+            <div class="section-head-actions">
+              <span class="mono-label" id="trace-inspector-id">SELECT A TRACE</span>
+              <a id="trace-inspector-link" class="langfuse-link mono-label hidden" href="#" target="_blank" rel="noopener noreferrer">OPEN IN LANGFUSE ↗</a>
+            </div>
+          </div>
+          <div class="waterfall-list" id="trace-inspector-waterfall"></div>
+          <pre id="trace-span-io" class="trace-io hidden"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN CONSOLE -->
+    <section id="view-admin" class="app-view hidden">
+      <div class="panel-header">
+        <div>
+          <div class="mono-label" style="color: var(--orange)">ADMINISTRATOR CONSOLE · RBAC USER MANAGEMENT</div>
+          <h2>Manage Users &amp; Audit Activity</h2>
+          <p class="muted-note">Search or pick any user from the dropdown, click to view/edit/delete details, or create new accounts.</p>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Left column: Search, Dropdown, User List & Create Form -->
+        <div class="admin-col">
+          <div class="card-box">
+            <div class="mono-label" style="margin-bottom: 10px;">SEARCH &amp; SELECT USER</div>
+            <div class="admin-search-controls">
+              <input type="text" id="admin-search-input" placeholder="Search username, full name, or email..." />
+              <select id="admin-user-dropdown">
+                <option value="">-- Jump to user via dropdown --</option>
+              </select>
+            </div>
+            <div id="admin-user-list" class="admin-user-list"></div>
+          </div>
+
+          <form id="admin-create-form" class="card-box">
+            <div class="mono-label" style="color: var(--orange); margin-bottom: 10px;">+ CREATE NEW USER</div>
+            <div class="form-grid-2">
+              <label class="field-group-light">
+                <span class="mono-label">USERNAME</span>
+                <input type="text" id="new-username" required placeholder="e.g. meera" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">FULL NAME</span>
+                <input type="text" id="new-fullname" required placeholder="e.g. Meera Nair" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">EMAIL</span>
+                <input type="text" id="new-email" required placeholder="adityawipro.com or user@domain.com" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PASSWORD</span>
+                <input type="password" id="new-password" required placeholder="Min 4 chars" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">ROLE</span>
+                <select id="new-role">
+                  <option value="user" selected>user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PDF SIGNATURE</span>
+                <input type="text" id="new-signature" placeholder="Optional (defaults to name)" />
+              </label>
+            </div>
+            <div id="admin-create-msg" class="mono-label" style="margin: 8px 0;"></div>
+            <button type="submit" class="btn btn-primary">Create User</button>
+          </form>
+        </div>
+
+        <!-- Right column: Selected User Details + Edit/Delete + Checks -->
+        <div class="admin-col">
+          <div id="admin-detail-empty" class="card-box">
+            <div class="mono-label">SELECT A USER FROM THE SEARCH LIST OR DROPDOWN TO VIEW, EDIT, OR DELETE.</div>
+          </div>
+
+          <div id="admin-detail-panel" class="card-box hidden">
+            <div class="detail-top">
+              <div>
+                <div class="mono-label" style="color: var(--orange)">USER RECORD #<span id="edit-user-id"></span></div>
+                <h3 id="edit-user-title" style="margin: 4px 0;">—</h3>
+              </div>
+              <span class="flag-tag flag-ROUNDED" id="edit-user-checks-badge">0 FACTS</span>
+            </div>
+
+            <form id="admin-edit-form" class="form-grid-2">
+              <label class="field-group-light">
+                <span class="mono-label">FULL NAME</span>
+                <input type="text" id="edit-fullname" required />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">EMAIL</span>
+                <input type="text" id="edit-email" required />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">ROLE</span>
+                <select id="edit-role">
+                  <option value="user">user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">STATUS</span>
+                <select id="edit-active">
+                  <option value="true">Active</option>
+                  <option value="false">Disabled</option>
+                </select>
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">PDF SIGNATURE TEXT</span>
+                <input type="text" id="edit-signature" />
+              </label>
+              <label class="field-group-light">
+                <span class="mono-label">RESET PASSWORD (OPTIONAL)</span>
+                <input type="password" id="edit-password" placeholder="Leave blank to keep" />
+              </label>
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-danger" id="btn-admin-delete">Delete User</button>
+              </div>
+            </form>
+            <div id="admin-edit-msg" class="mono-label" style="margin-top: 8px;"></div>
+
+            <div style="margin-top: 20px;">
+              <div class="mono-label" style="margin-bottom: 8px;">USER'S PERFORMED FACT CHECKS</div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>CLAIM</th>
+                      <th>VERDICT</th>
+                      <th>LATENCY</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-user-checks-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 

@@ -1,0 +1,484 @@
+{
+  "run_id": "afe08677e9fd",
+  "claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+  "mode": "live",
+  "created_at": "2026-12-06T16:55:13.571270+00:00",
+  "statements": [
+    {
+      "id": "s1",
+      "text": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+      "entities": [
+        "Odisha"
+      ],
+      "numbers_or_dates": [
+        "1",
+        "1936"
+      ],
+      "key_quote": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."
+    }
+  ],
+  "ledger_rows": [
+    {
+      "id": "s1-row-1",
+      "statement_id": "s1",
+      "publisher": "impriindia.com",
+      "published_date": "2025-04-04",
+      "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.",
+      "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-2",
+      "statement_id": "s1",
+      "publisher": "indianexpress.com",
+      "published_date": "2026-04-01",
+      "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.",
+      "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-3",
+      "statement_id": "s1",
+      "publisher": "testbook.com",
+      "published_date": null,
+      "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.",
+      "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-5",
+      "statement_id": "s1",
+      "publisher": "rcscomp.odisha.gov.in",
+      "published_date": null,
+      "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.",
+      "url": "https://rcscomp.odisha.gov.in/",
+      "source_kind": "repeat",
+      "notes": null
+    },
+    {
+      "id": "s1-row-6",
+      "statement_id": "s1",
+      "publisher": "indiastatestory.in",
+      "published_date": "2024-10-14",
+      "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.",
+      "url": "https://www.indiastatestory.in/post/the-story-of-odisha",
+      "source_kind": "repeat",
+      "notes": null
+    }
+  ],
+  "traces": [
+    {
+      "statement_id": "s1",
+      "primary_publisher": "historyofodisha.in",
+      "primary_date": "2024-02-28",
+      "primary_quote": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.",
+      "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+      "chain_summary": "Traced 6 on-topic TinyFish sources; primary candidate is historyofodisha.in (2024-02-28).",
+      "citations": [
+        "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+        "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+        "https://www.indiastatestory.in/post/the-story-of-odisha",
+        "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/",
+        "https://rcscomp.odisha.gov.in/",
+        "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"
+      ],
+      "research_run_id": null
+    }
+  ],
+  "verifications": [
+    {
+      "row_id": "s1-primary",
+      "statement_id": "s1",
+      "publisher": "historyofodisha.in",
+      "published_date": "2024-02-28",
+      "exact_wording": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.",
+      "url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+      "is_primary": true,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-1",
+      "statement_id": "s1",
+      "publisher": "impriindia.com",
+      "published_date": "2025-04-04",
+      "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.",
+      "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-2",
+      "statement_id": "s1",
+      "publisher": "indianexpress.com",
+      "published_date": "2026-04-01",
+      "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.",
+      "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": false,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": false,
+      "failure_reason": "Quote not found word-for-word on page"
+    },
+    {
+      "row_id": "s1-row-3",
+      "statement_id": "s1",
+      "publisher": "testbook.com",
+      "published_date": null,
+      "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.",
+      "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": false,
+      "date_status": "unknown",
+      "date_in_order": true,
+      "kept": false,
+      "failure_reason": "Quote not found word-for-word on page"
+    },
+    {
+      "row_id": "s1-row-5",
+      "statement_id": "s1",
+      "publisher": "rcscomp.odisha.gov.in",
+      "published_date": null,
+      "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.",
+      "url": "https://rcscomp.odisha.gov.in/",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "unknown",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    },
+    {
+      "row_id": "s1-row-6",
+      "statement_id": "s1",
+      "publisher": "indiastatestory.in",
+      "published_date": "2024-10-14",
+      "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.",
+      "url": "https://www.indiastatestory.in/post/the-story-of-odisha",
+      "is_primary": false,
+      "link_live": true,
+      "http_status": 200,
+      "quote_matched_exact": true,
+      "date_status": "in_order",
+      "date_in_order": true,
+      "kept": true,
+      "failure_reason": null
+    }
+  ],
+  "verdicts": [
+    {
+      "statement_id": "s1",
+      "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+      "verdict": "CHANGED",
+      "confidence": 0.82,
+      "summary": "Compared 4 TinyFish-verified sources; earliest is historyofodisha.in.",
+      "diff_notes": [
+        "impriindia.com: Partially reworded compared to primary source"
+      ],
+      "primary_source": {
+        "statement_id": "s1",
+        "primary_publisher": "historyofodisha.in",
+        "primary_date": "2024-02-28",
+        "primary_quote": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.",
+        "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+        "chain_summary": "Traced 6 on-topic TinyFish sources; primary candidate is historyofodisha.in (2024-02-28).",
+        "citations": [
+          "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+          "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+          "https://www.indiastatestory.in/post/the-story-of-odisha",
+          "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/",
+          "https://rcscomp.odisha.gov.in/",
+          "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"
+        ],
+        "research_run_id": null
+      },
+      "timeline_steps": [
+        {
+          "order": 1,
+          "role": "primary_source",
+          "publisher": "historyofodisha.in",
+          "published_date": "2024-02-28",
+          "exact_wording": "Because Odisha became a separate province on 1 April 1936, the first province formed on the basis of language.",
+          "url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+          "shift_flag": "ORIGINAL",
+          "shift_note": "Earliest verified source"
+        },
+        {
+          "order": 2,
+          "role": "repeat_article",
+          "publisher": "indiastatestory.in",
+          "published_date": "2024-10-14",
+          "exact_wording": "Odisha was officially formed on April 1, 1936, by unifying the Odia-speaking districts of the Madras Presidency, the Central Provinces, and the Bihar and Orissa regions.",
+          "url": "https://www.indiastatestory.in/post/the-story-of-odisha",
+          "shift_flag": "MATCHES",
+          "shift_note": "Consistent with primary source facts"
+        },
+        {
+          "order": 3,
+          "role": "repeat_article",
+          "publisher": "impriindia.com",
+          "published_date": "2025-04-04",
+          "exact_wording": "Utkala Dibasa, also known as Odisha Foundation Day, is celebrated annually on April 1st to mark the formation of the state of Odisha in 1936.",
+          "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+          "shift_flag": "CHANGED",
+          "shift_note": "Partially reworded compared to primary source"
+        },
+        {
+          "order": 4,
+          "role": "repeat_article",
+          "publisher": "rcscomp.odisha.gov.in",
+          "published_date": null,
+          "exact_wording": "Odisha became a separate province on 1 April 1936, formed on a linguistic basis by reorganizing areas from the Bihar & Orissa Province, the Madras Presidency and the Central Provinces, an event now celebrated annually as Odisha Day.",
+          "url": "https://rcscomp.odisha.gov.in/",
+          "shift_flag": "MATCHES",
+          "shift_note": "Consistent with primary source facts"
+        }
+      ],
+      "dropped_failures": [
+        {
+          "row_id": "s1-row-2",
+          "statement_id": "s1",
+          "publisher": "indianexpress.com",
+          "published_date": "2026-04-01",
+          "exact_wording": "Photo: Tashi Tobgyal Written by: Sujit Bisoyi 3 min read*Bhubaneswar*Apr 1, 2026 06:09 PM IST First published on: Apr 1, 2026 at 06:09 PM IST Odisha, the first state in India to be formed on a linguistic identity, turned 90 on Wednesday as the state celebrated Utkal Divas (Odisha Day) to commemorate its formation on April 1, 1936.",
+          "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/",
+          "is_primary": false,
+          "link_live": true,
+          "http_status": 200,
+          "quote_matched_exact": false,
+          "date_status": "in_order",
+          "date_in_order": true,
+          "kept": false,
+          "failure_reason": "Quote not found word-for-word on page"
+        },
+        {
+          "row_id": "s1-row-3",
+          "statement_id": "s1",
+          "publisher": "testbook.com",
+          "published_date": null,
+          "exact_wording": "* Odisha was formed on April 1, 1936 as the Province of Orissa under the Government of India Act 1935, carving out Odia-speaking areas from Bihar and Madras Presidency.",
+          "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26",
+          "is_primary": false,
+          "link_live": true,
+          "http_status": 200,
+          "quote_matched_exact": false,
+          "date_status": "unknown",
+          "date_in_order": true,
+          "kept": false,
+          "failure_reason": "Quote not found word-for-word on page"
+        }
+      ]
+    }
+  ],
+  "trace_events": [
+    {
+      "span_id": "db81a844fa71",
+      "step": "01 Split",
+      "kind": "agent",
+      "name": "python:split_claim_simple",
+      "status": "ok",
+      "duration_ms": 27.47,
+      "input_data": {
+        "claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."
+      },
+      "output_data": [
+        {
+          "id": "s1",
+          "text": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+          "entities": [
+            "Odisha"
+          ],
+          "numbers_or_dates": [
+            "1",
+            "1936"
+          ],
+          "key_quote": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."
+        }
+      ],
+      "metadata": {
+        "user": "Adityakumar",
+        "statement_count": 1
+      }
+    },
+    {
+      "span_id": "0a56f4c7c056",
+      "step": "02 Ledger",
+      "kind": "retriever",
+      "name": "tinyfish:search_and_fetch_ledger",
+      "status": "ok",
+      "duration_ms": 12937.09,
+      "input_data": {
+        "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+        "target_rows": 6
+      },
+      "output_data": [
+        {
+          "publisher": "impriindia.com",
+          "date": "2025-04-04",
+          "url": "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/"
+        },
+        {
+          "publisher": "indianexpress.com",
+          "date": "2026-04-01",
+          "url": "https://indianexpress.com/article/explained/explained-history/utkal-divas-odisha-day-formation-1936-10613810/"
+        },
+        {
+          "publisher": "testbook.com",
+          "date": null,
+          "url": "https://testbook.com/question-answer/odisha-was-founded-as-an-independent-state-in-whic--69981426582a3e28cd9c4a26"
+        },
+        {
+          "publisher": "rcscomp.odisha.gov.in",
+          "date": null,
+          "url": "https://rcscomp.odisha.gov.in/"
+        },
+        {
+          "publisher": "indiastatestory.in",
+          "date": "2024-10-14",
+          "url": "https://www.indiastatestory.in/post/the-story-of-odisha"
+        }
+      ],
+      "metadata": {
+        "statement_id": "s1",
+        "user": "Adityakumar",
+        "row_count": 5
+      }
+    },
+    {
+      "span_id": "a2e2c8eeedc6",
+      "step": "03 Trace",
+      "kind": "tool",
+      "name": "tinyfish:trace_primary_source",
+      "status": "ok",
+      "duration_ms": 24406.23,
+      "input_data": {
+        "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+        "ledger_count": 5
+      },
+      "output_data": {
+        "primary_publisher": "historyofodisha.in",
+        "primary_date": "2024-02-28",
+        "primary_url": "https://historyofodisha.in/creation-of-separate-province-of-odisha/"
+      },
+      "metadata": {
+        "statement_id": "s1",
+        "user": "Adityakumar",
+        "citations": 6
+      }
+    },
+    {
+      "span_id": "8df2b3ff44e7",
+      "step": "04 Verify",
+      "kind": "guardrail",
+      "name": "verifier:plain_python",
+      "status": "ok",
+      "duration_ms": 23.43,
+      "input_data": {
+        "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+        "candidates": 5
+      },
+      "output_data": {
+        "kept_urls": [
+          "https://historyofodisha.in/creation-of-separate-province-of-odisha/",
+          "https://www.impriindia.com/insights/policy-update/utkala-dibasa-the-formation-of-odisha/",
+          "https://rcscomp.odisha.gov.in/",
+          "https://www.indiastatestory.in/post/the-story-of-odisha"
+        ],
+        "dropped_reasons": [
+          "Quote not found word-for-word on page",
+          "Quote not found word-for-word on page"
+        ]
+      },
+      "metadata": {
+        "statement_id": "s1",
+        "user": "Adityakumar",
+        "kept": 4,
+        "dropped": 2
+      }
+    },
+    {
+      "span_id": "cfbf4df2d03c",
+      "step": "05 Verdict",
+      "kind": "evaluator",
+      "name": "python:rule_verdict_simple",
+      "status": "ok",
+      "duration_ms": 0.86,
+      "input_data": {
+        "statement": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+        "verified_count": 4
+      },
+      "output_data": {
+        "verdict": "CHANGED",
+        "confidence": 0.82,
+        "summary": "Compared 4 TinyFish-verified sources; earliest is historyofodisha.in."
+      },
+      "metadata": {
+        "statement_id": "s1",
+        "user": "Adityakumar",
+        "verdict": "CHANGED"
+      }
+    },
+    {
+      "span_id": "80bc758d4d82",
+      "step": "06 Show",
+      "kind": "pipeline",
+      "name": "timeline:assemble_report",
+      "status": "ok",
+      "duration_ms": 0.23,
+      "input_data": null,
+      "output_data": {
+        "verdicts": [
+          "CHANGED"
+        ]
+      },
+      "metadata": {
+        "user": "Adityakumar"
+      }
+    },
+    {
+      "span_id": "c1995b3b5529",
+      "step": "00 Pipeline",
+      "kind": "chain",
+      "name": "reality_check_run",
+      "status": "ok",
+      "duration_ms": 38653.04,
+      "input_data": {
+        "claim": "Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence.",
+        "target_rows": 6
+      },
+      "output_data": {
+        "primary_verdict": "CHANGED",
+        "verified_hops": 4,
+        "dropped_failures": 2
+      },
+      "metadata": {
+        "claim_len": 109,
+        "user": "Adityakumar"
+      }
+    }
+  ],
+  "langfuse_trace_id": "c7d762ed8893682235a41192b370f911",
+  "langfuse_trace_url": "https://us.cloud.langfuse.com/project/cmxc1l9ff02bhad0ev116kp8y/traces/c7d762ed8893682235a41192b370f911",
+  "langfuse_enabled": true
+}

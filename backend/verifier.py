@@ -1,4 +1,4 @@
-"""Step 04 (Verify): Plain-Python verification of links, word-for-word quotes, and dates."""
+"""Step 04 (Verify): Plain-Python verification of links, word-for-word quotes, dates, and relevance."""
 
 from __future__ import annotations
 
@@ -32,6 +32,44 @@ _DATE_FORMATS = (
     "%Y-%m-%dT%H:%M:%S%z",
 )
 
+_STOPWORDS = {
+    "the", "and", "that", "this", "with", "from", "just", "only", "also", "very",
+    "have", "has", "had", "was", "were", "are", "been", "being", "into", "about",
+    "which", "their", "there", "these", "those", "when", "where", "what", "will",
+    "would", "could", "should", "than", "then", "them", "they", "over", "under",
+    "across", "every", "for", "not", "but", "claimed", "says", "said", "according",
+}
+
+
+def extract_core_terms(text: str) -> list[str]:
+    """Extract distinctive lowercase subject keywords from a claim (works even on lowercase text)."""
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9.-]{2,}", text)
+    terms: list[str] = []
+    seen: set[str] = set()
+    for tok in tokens:
+        low = tok.lower().strip(".-")
+        if len(low) < 3 or low in _STOPWORDS or low in seen:
+            continue
+        seen.add(low)
+        terms.append(low)
+    return terms
+
+
+def check_claim_relevance(page_text: str, claim_text: str) -> tuple[bool, str | None]:
+    """Deterministic check that a fetched page actually contains the claim's core subject terms."""
+    terms = extract_core_terms(claim_text)
+    if not terms:
+        return True, None
+    visible = extract_visible_text(page_text).lower()
+    matched = [t for t in terms if re.search(rf"\b{re.escape(t)}\b", visible)]
+    min_needed = 1 if len(terms) == 1 else min(2, len(terms))
+    if len(terms) >= 4:
+        min_needed = min(4, max(2, (len(terms) + 1) // 2))
+    if len(matched) >= min_needed:
+        return True, None
+    missing = [t for t in terms if t not in matched][:4]
+    return False, f"Off-topic page (matched {len(matched)}/{len(terms)} core terms; missing {', '.join(missing)})"
+
 
 def normalize_text(text: str) -> str:
     """Normalize typography and whitespace for deterministic quote checks."""
@@ -58,7 +96,6 @@ def quote_exists_word_for_word(page_text: str, quote: str) -> bool:
     norm_page = extract_visible_text(page_text)
     if norm_quote in norm_page:
         return True
-    # Fall back to case-insensitive word-boundary match after punctuation normalization.
     return norm_quote.lower() in norm_page.lower()
 
 
@@ -133,6 +170,7 @@ async def verify_statement_sources(
     rows: Iterable[LedgerRow],
     trace: TraceSource | None,
     page_texts: dict[str, str] | None = None,
+    claim_text: str | None = None,
     timeout_seconds: float = 12.0,
 ) -> list[VerificationResult]:
     """Run Plain-Python verification across primary source + repeat ledger rows."""
@@ -174,18 +212,24 @@ async def verify_statement_sources(
                 status_code = 200
                 quote_ok = quote_exists_word_for_word(cached_texts[url], wording)
                 err = None if quote_ok else "Quote not found word-for-word on page"
+                rel_ok, rel_err = (
+                    check_claim_relevance(cached_texts[url], claim_text) if claim_text else (True, None)
+                )
             else:
                 live, status_code, quote_ok, err = await check_url_and_quote(client, url, wording)
+                rel_ok, rel_err = True, None
 
             date_status, date_ok = check_date_order(pub_date, primary_date, is_primary)
 
             reasons: list[str] = []
             if err:
                 reasons.append(err)
+            if not rel_ok and rel_err:
+                reasons.append(rel_err)
             if not date_ok:
                 reasons.append(f"Date {pub_date} precedes primary source date {primary_date}")
 
-            kept = live and quote_ok and date_ok
+            kept = live and quote_ok and rel_ok and date_ok
             results.append(
                 VerificationResult(
                     row_id=row_id,

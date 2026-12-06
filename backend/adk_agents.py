@@ -18,7 +18,7 @@ from backend.models import (
     VerificationResult,
 )
 from backend.tinyfish_client import parse_json_block
-from backend.verifier import normalize_text, parse_date
+from backend.verifier import extract_core_terms, normalize_text, parse_date
 
 
 class MissingCredentialsError(RuntimeError):
@@ -56,9 +56,12 @@ def _extract_numbers(text: str) -> list[str]:
 
 
 def _extract_entities(text: str) -> list[str]:
-    found = re.findall(r"\b[A-Z][A-Za-z0-9.-]{1,25}\b", text)
+    capitalized = re.findall(r"\b[A-Z][A-Za-z0-9.-]{1,25}\b", text)
     skip = {"The", "This", "That", "In", "On", "At", "Tech", "According"}
-    return list(dict.fromkeys([w for w in found if w not in skip]))[:4]
+    caps = [w for w in capitalized if w not in skip]
+    if caps:
+        return list(dict.fromkeys(caps))[:4]
+    return extract_core_terms(text)[:4]
 
 
 def split_claim_simple(claim: str) -> list[CheckableStatement]:
@@ -111,15 +114,15 @@ def _compare_texts(primary_text: str, candidate_text: str) -> tuple[str, str | N
     if ("eliminated" in c_neg or "never" in c_neg) and ("still" in p_neg or "occur" in p_neg):
         return "MISQUOTED", "Negation/qualifier reversed relative to primary source"
 
-    p_words = set(re.findall(r"[a-z0-9]{4,}", p_norm))
-    c_words = set(re.findall(r"[a-z0-9]{4,}", c_norm))
+    p_words = set(extract_core_terms(p_norm))
+    c_words = set(extract_core_terms(c_norm))
     denom = max(min(len(p_words), len(c_words)), 1)
     overlap = len(p_words & c_words) / denom
-    if overlap >= 0.45:
-        return "MATCHES", "Consistent with primary source wording"
+    if overlap >= 0.35:
+        return "MATCHES", "Consistent with primary source facts"
     if overlap >= 0.15:
         return "CHANGED", "Partially reworded compared to primary source"
-    return "MISQUOTED", "Very low wording overlap with primary source"
+    return "CHANGED", "Different framing or details compared to primary source"
 
 
 def rule_verdict_simple(

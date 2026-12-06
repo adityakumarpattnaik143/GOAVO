@@ -103,10 +103,12 @@ class TraceSpanEvent(BaseModel):
 
     span_id: str
     step: str
-    kind: Literal["model", "tool", "python", "pipeline"]
+    kind: Literal["model", "tool", "python", "pipeline", "agent", "retriever", "guardrail", "evaluator", "chain"]
     name: str
     status: Literal["ok", "error", "skipped"] = "ok"
     duration_ms: float = 0.0
+    input_data: Any = None
+    output_data: Any = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -124,4 +126,5 @@ class RealityCheckReport(BaseModel):
     verdicts: list[StatementVerdict] = Field(default_factory=list)
     trace_events: list[TraceSpanEvent] = Field(default_factory=list)
     langfuse_trace_id: str | None = None
+    langfuse_trace_url: str | None = None
     langfuse_enabled: bool = False

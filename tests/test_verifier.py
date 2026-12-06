@@ -7,8 +7,10 @@ import pytest
 
 from backend.models import LedgerRow, TraceSource
 from backend.verifier import (
+    check_claim_relevance,
     check_date_order,
     check_url_and_quote,
+    extract_core_terms,
     quote_exists_word_for_word,
     verify_statement_sources,
 )
@@ -126,3 +128,19 @@ async def test_verify_statement_sources_drops_failures(monkeypatch: pytest.Monke
     assert dropped[0].publisher == "Dead Link"
     assert dropped[0].date_in_order is False
     assert dropped[0].link_live is False
+
+
+def test_relevance_filter_rejects_offtopic_hyderabad_page() -> None:
+    terms = extract_core_terms("brahmapur is just renamed from berhampur")
+    assert "brahmapur" in terms
+    assert "berhampur" in terms
+
+    hyderabad_page = "<p>Hyderabad civic body renamed three junctions in Telangana yesterday.</p>"
+    ok, reason = check_claim_relevance(hyderabad_page, "brahmapur is just renamed from berhampur")
+    assert ok is False
+    assert "Off-topic" in (reason or "")
+
+    odisha_page = "<p>Berhampur in Ganjam district of Odisha is also spelled Brahmapur.</p>"
+    ok2, reason2 = check_claim_relevance(odisha_page, "brahmapur is just renamed from berhampur")
+    assert ok2 is True
+    assert reason2 is None

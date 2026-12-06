@@ -1,39 +1,59 @@
-# Reality Check Engine — Project Documentation
+# Reality Check Engine — Complete Technical Documentation
 
 **Paste any claim. Trace it to the source.**
 
-Reality Check Engine is a full-stack forensic verification web app that breaks a pasted headline or claim into atomic statements, collects repeating web coverage with **TinyFish Search & Fetch**, traces back to the earliest primary record, validates live links/quotes/dates in **Plain Python**, rules wording drift (`MATCHES`, `ROUNDED`, `CHANGED`, `MISQUOTED`, `NO SOURCE FOUND`), and exports downloadable **PDF**, **Markdown**, and **JSON** audit trails.
+Reality Check Engine is a full-stack forensic web-verification application combining **TinyFish Search & Fetch**, **Plain-Python anti-hallucination verification**, **Langfuse v5 Cloud telemetry (`https://us.cloud.langfuse.com`)**, **Role-Based Access Control (Admin & Analyst Dashboards)**, and **signed PDF audit dossiers**.
 
 ---
 
-## Six-Step Pipeline
+## 1. Six-Step Pipeline & Langfuse v5 Observability
 
-| Step | Stage | Engine | Purpose |
+| Step | Stage | Langfuse v5 `as_type` | Engine & Responsibility |
 | :--- | :--- | :--- | :--- |
-| **01** | **Split** | Python (`split_claim_simple`) or Google ADK (`gemini-3.8-flash`) | Splits the pasted claim into atomic checkable statements with numbers, dates, and entities. |
-| **02** | **Ledger** | TinyFish Search (`GET /v1/search`) + Fetch (`POST /v1/fetch`) | Collects repeating articles (`publisher`, `published_date`, `exact_wording`, `url`). |
-| **03** | **Trace** | TinyFish Primary-Source Search + Fetch | Locates the earliest primary announcement, paper, or official page and builds the citation chain. |
-| **04** | **Verify** | Plain Python (`backend/verifier.py`) | Checks live HTTP status (`< 400`), word-for-word quote existence, and chronological date order; drops failures. |
-| **05** | **Verdict** | Python (`rule_verdict_simple`) or Google ADK (`gemini-3.8-flash`) | Rules `MATCHES`, `ROUNDED`, `CHANGED`, `MISQUOTED`, or `NO_SOURCE_FOUND` with diff notes. |
-| **06** | **Show** | Timeline UI + `fpdf2` + Langfuse / Span Waterfall | Renders citation flow graph, inline word-drift diff, downloadable `.pdf`/`.md`/`.json`, and span timings. |
+| **00** | **Pipeline** | `chain` | Root trace propagating `user_id`, `session_id`, tags, `get_trace_url`, and evaluation scores. |
+| **01** | **Split** | `agent` / `generation` | Splits pasted claim into atomic checkable statements with numbers, dates, and entities. |
+| **02** | **Ledger** | `retriever` | TinyFish `GET /v1/search` + resilient micro-batch `POST /v1/fetch` gathers repeating coverage filtered for core-term relevance. |
+| **03** | **Trace** | `tool` | Locates the earliest primary announcement, official gazette, or historical record. |
+| **04** | **Verify** | `guardrail` | Plain Python (`backend/verifier.py`) checks live HTTP status (`< 400`), verbatim quote existence, core-term relevance (stopping off-topic city drift like Hyderabad for Brahmapur), and chronological date order; drops failures. |
+| **05** | **Verdict** | `evaluator` | Rules `MATCHES`, `ROUNDED`, `CHANGED`, `MISQUOTED`, or `NO_SOURCE_FOUND`, then logs Langfuse scores (`verdict`, `confidence`, `verified_hops`, `dropped_failures`). |
+| **06** | **Show** | `chain` | Renders obsidian dark-glass timeline, SVG confidence ring, interactive span waterfall with JSON I/O inspector, clickable **OPEN IN LANGFUSE ↗** link, and signed PDF report. |
 
 ---
 
-## API Endpoints (`backend/app.py`)
+## 2. RBAC, Admin Privileges & User Workflows
 
-- `GET /api/health` — Returns readiness (`tinyfish_configured`, `gemini_configured`, `langfuse_configured`).
-- `POST /api/check` — Runs the 6-step pipeline and returns `RealityCheckReport` JSON.
-- `POST /api/check/stream` — Streams real-time SSE events (`step_started`, `step_completed`, `log`, `report`, `error`).
-- `POST /api/demo` — Returns a deterministic demo report illustrating `ROUNDED`, `MISQUOTED`, and a dropped HTTP 404 mirror.
-- `POST /api/report/pdf` — Renders a `RealityCheckReport` into a downloadable `.pdf` attachment (`application/pdf`).
-- `GET /` & `GET /presentation.html` — Serves the Timeline UI and interactive HTML slide deck.
+- **Admin Console (`admin` / `Admin@12345`):**
+  - Full CRUD over user accounts (`POST /api/admin/users`, `PATCH /api/admin/users/{id}`, `DELETE /api/admin/users/{id}`).
+  - Live search filter + instant dropdown selector to inspect any user's profile, role, active status, PDF signature line, and past fact checks.
+- **Personal User Dashboard (`Adityakumar` / `user@123`, `aditya`, `priya`, `rohan`):**
+  - Displays personal **Total Facts Performed**, **Verified Hops**, **Dropped Failures**, **Avg Latency**, searchable claim table, and one-click **Signed List PDF** stamped with the analyst's Full Name, `Logged in as`, timestamp, and signature block.
 
 ---
 
-## Key Project Files
+## 3. Elaborated Live Verification: Odisha State Formation (1 April 1936)
 
-- **Backend**: [app.py](backend/app.py), [pipeline.py](backend/pipeline.py), [tinyfish_client.py](backend/tinyfish_client.py), [adk_agents.py](backend/adk_agents.py), [verifier.py](backend/verifier.py), [pdf_report.py](backend/pdf_report.py), [observability.py](backend/observability.py), [models.py](backend/models.py)
-- **Frontend**: [index.html](frontend/index.html), [styles.css](frontend/styles.css), [app.js](frontend/app.js), [presentation.html](frontend/presentation.html)
-- **Presentations & Docs**: [Reality_Check_Engine.pptx](Reality_Check_Engine.pptx), [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md), [STEPS_TO_DO.md](STEPS_TO_DO.md), [README.md](README.md)
-- **Trial Files**: `trial/trial_claims.txt`, `trial/sample_audit_trail.json`, `trial/sample_audit_trail.md`, `trial/sample_audit_trail.pdf`
-- **Tests**: `tests/test_api.py`, `tests/test_pdf.py`, `tests/test_pipeline.py`, `tests/test_verifier.py`
+- **Executed By:** `Adityakumar` (`Aditya WIPRO`, `adityawipro.com`)
+- **Claim:** *"Odisha state formed on 1st april 1936 , and became first indian state based on langauage before independence."*
+- **Run ID:** `afe08677e9fd` · **Langfuse Trace ID:** `c7d762ed8893682235a41192b370f911`
+- **Langfuse URL:** `https://us.cloud.langfuse.com/project/cmxc1l9ff02bhad0ev116kp8y/traces/c7d762ed8893682235a41192b370f911`
+- **Verdict Summary:** Verified across **4 primary & corroborating sources** (`historyofodisha.in`, `indiastatestory.in`, `impriindia.com`, and `rcscomp.odisha.gov.in`) confirming that Orissa Province was constituted on **1 April 1936** under the Government of India Act 1935 as India's first linguistic province 11 years before independence (celebrated annually as *Utkal Dibas*). Two secondary snippets (`indianexpress.com`, `testbook.com`) were rejected by Plain-Python verbatim quote checks.
+
+---
+
+## 4. API Endpoints (`backend/app.py`)
+
+- `GET /api/health` — Readiness (`tinyfish_configured`, `gemini_configured`, `langfuse_configured`, `langfuse_host`).
+- `POST /api/auth/login` & `GET /api/auth/me` — Bearer token sign-in and identity check.
+- `POST /api/check` & `POST /api/check/stream` — Synchronous & SSE streaming 6-step pipeline with SQLite + Langfuse v5 persistence.
+- `POST /api/demo` — Instant deterministic preview (`ROUNDED` + `MISQUOTED` + dropped HTTP 404).
+- `POST /api/report/pdf` & `POST /api/dashboard/pdf` — Signed single-run and full-list user PDF exports (`fpdf2`).
+- `GET /api/dashboard`, `GET /api/traces`, `GET/POST/PATCH/DELETE /api/admin/users` — Dashboard, Langfuse span explorer, and Admin RBAC APIs.
+
+---
+
+## 5. Key Project Files
+
+- **Backend:** `backend/app.py`, `backend/auth.py`, `backend/database.py`, `backend/pipeline.py`, `backend/tinyfish_client.py`, `backend/verifier.py`, `backend/observability.py`, `backend/pdf_report.py`, `backend/models.py`, `backend/config.py`
+- **Frontend:** `frontend/index.html`, `frontend/styles.css`, `frontend/app.js`, `frontend/presentation.html`
+- **Deliverables & Trial Data:** `demo_video.mp4`, `Reality_Check_Engine.pptx`, `trail.html`, `CREDENTIALS.md`, `EXECUTION_GUIDE.md`, `STEPS_TO_DO.md`, `trial/odisha_live_report.json`, `trial/odisha_signed_report.pdf`, `trial/adityakumar_dashboard_signed.pdf`
+- **Tests (20/20 Passing):** `tests/test_api.py`, `tests/test_auth_dashboard_admin.py`, `tests/test_observability.py`, `tests/test_pdf.py`, `tests/test_pipeline.py`, `tests/test_verifier.py`
